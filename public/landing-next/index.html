@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <title>Mega Engineering Suite</title>
+  <script type="module" crossorigin src="/landing-next/assets/index-DxKHWrpu.js"></script>
+  <link rel="stylesheet" crossorigin href="/landing-next/assets/index-B1XM6PwX.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><strong>MEGA</strong><span>Engineering Suite</span></div>
+    <a class="sign-in" id="sign-in" href="/?signin=1"><span>Sign in</span><span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="story">
+    <section id="returning" class="returning" hidden>
+      <h1>Welcome back</h1>
+      <a class="story-link" href="?story=full">Watch the story <span aria-hidden="true">↓</span></a>
+    </section>
+    <div id="track">
+      <div id="stage">
+        <canvas aria-hidden="true" hidden></canvas>
+        <p id="message" role="status" hidden></p>
+        <div id="drawing-surface">
+          <figure class="still" id="still">
+            <img src="/landing-next/assets/elevation-D2bCooHf.webp" alt="Illustrative general arrangement of the heat exchanger with a tube-sheet inset." width="1152" height="490">
+            <figcaption>General arrangement. Illustrative.</figcaption>
+          </figure>
+          <div id="drawing" aria-hidden="true" hidden>
+            <span id="sheet-heading">HEAT EXCHANGER GA <span>ILLUSTRATIVE</span></span>
+            <div id="annotations"></div>
+          </div>
+          <div id="sheet-finish">
+            <div class="sheet-border" aria-hidden="true"></div>
+            <div class="sheet-fields" role="group" aria-label="Illustrative drawing title block">
+              <dl class="sheet-plate">
+                <div><dt>TITLE</dt><dd data-value="HEAT EXCHANGER GA">HEAT EXCHANGER GA</dd></div>
+              </dl>
+              <dl class="sheet-plate">
+                <div><dt>DWG NO.</dt><dd data-value="25-005-F">25-005-F</dd></div>
+                <div><dt>REV</dt><dd data-value="A">A</dd></div>
+              </dl>
+              <dl class="sheet-plate initials">
+                <div><dt>PREPARED</dt><dd data-value="NSS">NSS</dd></div>
+                <div><dt>CHECKED</dt><dd data-value="ASK">ASK</dd></div>
+                <div><dt>APPROVED</dt><dd data-value="ASK">ASK</dd></div>
+              </dl>
+            </div>
+            <span class="sheet-qualifier" aria-hidden="true">ILLUSTRATIVE</span>
+            <div class="approval" aria-hidden="true">APPROVED</div>
+          </div>
+        </div>
+        <div id="loader" hidden role="status">
+          <span>Drawing the sheet</span>
+          <div><progress max="100"></progress><output></output></div>
+        </div>
+        <div class="captions" id="captions">
+          <section class="wall-cap">
+            <span class="sr-only">Beat 1 of 7: a drilled tube sheet fills the view.</span>
+            <h1>Your datasheet becomes a drawing.</h1>
+            <p>Enter equipment data once. Mega derives the geometry, writes the bill of materials, and resolves a fabrication-ready CAD set.</p>
+            <div class="actions">
+              <a class="inline-sign" href="/?signin=1">Sign in <span aria-hidden="true">↗</span></a>
+              <a class="story-link" id="watch" href="#bore">Watch the story <span aria-hidden="true">↓</span></a>
+            </div>
+          </section>
+          <section id="bore">
+            <span class="sr-only">Beat 2 of 7: the camera travels through a hole in the tube sheet.</span>
+            <h2>It starts as a hole in a plate.</h2>
+            <p>420 tubes, one tube sheet. <span class="illustrative">Illustrative.</span></p>
+          </section>
+          <section>
+            <span class="sr-only">Beat 3 of 7: the exchanger assembled from its parts.</span>
+            <h2>One input. One exchanger.</h2>
+            <p><span class="illustrative">Illustrative.</span></p>
+          </section>
+          <section>
+            <span class="sr-only">Beat 4 of 7: the exchanger separates into named parts, then the parts re-seat.</span>
+            <h2>Every part on the drawing is a line in the bill of materials.</h2>
+            <p><span class="illustrative">Illustrative.</span></p>
+            <span class="sr-only">N3 shell inlet, Tube bundle, Front tube sheet.</span>
+          </section>
+          <section class="morph-cap">
+            <span class="sr-only">Beat 5 of 7: the seated exchanger resolves into a front elevation. Illustrative dimensions are 4,215 mm overall length, 816 mm shell diameter and a 2,750 mm offset to the N3 shell inlet.</span>
+            <h2>Then it becomes a drawing.</h2>
+            <p>General arrangement. Illustrative.</p>
+          </section>
+          <section class="fields-cap">
+            <span class="sr-only">Beat 6 of 7: the illustrative title block fills with the title, drawing number, revision and initials.</span>
+            <h2>Every field lands on the sheet.</h2>
+          </section>
+          <section class="finale-cap">
+            <span class="sr-only">Beat 7 of 7: the drawing is stamped approved and the tube-sheet bore opens as a metal iris onto sign-in.</span>
+            <h2>Welcome back</h2>
+            <p>Sign in to Mega Engineering Suite</p>
+            <a class="inline-sign" id="finale-sign" href="/?signin=1">Sign in <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+        <dl class="title-block">
+          <div class="title-cell"><dt>TITLE</dt><dd>Mega Engineering Suite</dd></div>
+          <div class="drawing-cell"><dt>DRAWING</dt><dd id="drawing-name">Approved general arrangement</dd></div>
+          <div><dt>SHEET</dt><dd id="sheet-number">7 / 7</dd></div>
+          <div class="rev-cell"><dt>REV</dt><dd>A</dd></div>
+          <div class="scroll-cell"><dt><label for="scroll-progress">SCROLL</label></dt><dd><progress id="scroll-progress" value="1" max="1"></progress></dd></div>
+        </dl>
+        <output id="frame-time" aria-hidden="true" hidden></output>
+      </div>
+    </div>
+  </main>
+  <div id="sign-wipe" aria-hidden="true" hidden></div>
+</body>
+</html>

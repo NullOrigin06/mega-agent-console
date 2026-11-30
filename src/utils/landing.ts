@@ -1,7 +1,8 @@
 import { readUrlToken } from "./urlToken";
 
-/** Static marketing/welcome page shipped in public/. */
-export const LANDING_PATH = "/welcome.html";
+/** Default public landing page (cinematic scroll story), built from the mega-landing-next project into public/landing-next/.
+ *  The previous page is still served at /welcome.html. To roll back, set this to "/welcome.html". */
+export const LANDING_PATH = "/landing-next/";
 
 /** Query flag the welcome page's Sign in buttons use to ask for the login screen. */
 export const SIGN_IN_PARAM = "signin";
