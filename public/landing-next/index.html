@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0e14">
   <title>Mega Engineering Suite</title>
-  <script type="module" crossorigin src="/landing-next/assets/index-DNGRxCJn.js"></script>
-  <link rel="stylesheet" crossorigin href="/landing-next/assets/index-BngqcUUh.css">
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="/landing-next/assets/index-DgpMuJ5p.js"></script>
+  <link rel="stylesheet" crossorigin href="/landing-next/assets/index-D6xS8gxz.css">
 </head>
 <body>
   <header class="masthead">
@@ -24,8 +25,8 @@
         <div id="drawing-surface">
           <figure class="still" id="still">
             <picture>
-              <source media="(max-width: 700px)" srcset="/landing-next/assets/elevation-portrait-DZHy2PBo.webp" width="780" height="1000">
-              <img src="/landing-next/assets/elevation-D9hWWpZn.webp" alt="Illustrative general arrangement of the heat exchanger with a tube-sheet inset." width="1152" height="490">
+              <source media="(max-width: 700px)" srcset="/landing-next/assets/elevation-portrait-CLjeO3dB.webp" width="780" height="1000">
+              <img src="/landing-next/assets/elevation-BbKKgTfY.webp" alt="Illustrative general arrangement of the heat exchanger with a tube-sheet inset." width="1152" height="490">
             </picture>
             <figcaption>General arrangement. Illustrative.</figcaption>
           </figure>
@@ -34,8 +35,7 @@
             <div id="annotations"></div>
           </div>
           <div id="sheet-finish">
-            <div class="sheet-border" aria-hidden="true"></div>
-            <div class="sheet-fields" role="group" aria-label="Illustrative drawing title block">
+            <div class="sheet-fields" role="group" aria-label="Illustrative drawing title block" aria-describedby="sample-note">
               <dl class="sheet-plate">
                 <div><dt>TITLE</dt><dd data-value="HEAT EXCHANGER GA">HEAT EXCHANGER GA</dd></div>
               </dl>
@@ -46,11 +46,12 @@
               <dl class="sheet-plate initials">
                 <div><dt>PREPARED</dt><dd data-value="NSS">NSS</dd></div>
                 <div><dt>CHECKED</dt><dd data-value="ASK">ASK</dd></div>
-                <div><dt>APPROVED</dt><dd data-value="ASK">ASK</dd></div>
+                <div><dt>STATUS</dt><dd data-value="SAMPLE">SAMPLE</dd></div>
               </dl>
             </div>
             <span class="sheet-qualifier" aria-hidden="true">ILLUSTRATIVE</span>
-            <div class="approval" aria-hidden="true">APPROVED</div>
+            <div class="approval" aria-hidden="true">SAMPLE</div>
+            <span class="sr-only" id="sample-note">Illustrative sample only. Not an engineering approval.</span>
           </div>
         </div>
         <div id="loader" hidden role="status">
@@ -59,40 +60,58 @@
         </div>
         <div class="captions" id="captions">
           <section class="wall-cap">
-            <span class="sr-only">Beat 1 of 7: a drilled tube sheet fills the view.</span>
-            <h1>Your datasheet becomes a drawing.</h1>
+            <span class="sr-only">Beat 1 of 10: a drilled tube sheet fills the view.</span>
+            <h1><span class="wall-display"><span>Your datasheet</span> <span>becomes a drawing.</span></span></h1>
             <p>Enter equipment data once. Mega derives the geometry, writes the bill of materials, and resolves a fabrication-ready CAD set.</p>
             <div class="actions">
               <a class="inline-sign" href="/?signin=1">Sign in <span aria-hidden="true">↗</span></a>
             </div>
           </section>
           <section id="bore">
-            <span class="sr-only">Beat 2 of 7: the camera travels through a hole in the tube sheet.</span>
+            <div class="interlude tube-number"><span data-tube-count>420</span> <small>TUBES · ILLUSTRATIVE</small></div>
+            <span class="sr-only">Beat 2 of 10: the camera travels through a hole in the tube sheet.</span>
             <h2>It starts as a hole in a plate.</h2>
             <p>420 tubes, one tube sheet. <span class="illustrative">Illustrative.</span></p>
           </section>
-          <section>
-            <span class="sr-only">Beat 3 of 7: the exchanger assembled from its parts.</span>
+          <section class="product-cap reveal-cap">
+            <span class="sr-only">Beat 3 of 10. The focus shifts from the bore rim to the Heat Exchanger on the shop floor.</span>
+            <h2>Heat Exchanger</h2>
+            <p>Shell, nozzles and saddles. <span class="illustrative">Illustrative.</span></p>
+          </section>
+          <section class="product-cap">
+            <span class="sr-only">Beat 4 of 10: the exchanger assembled from its parts.</span>
             <h2>One input. One exchanger.</h2>
             <p><span class="illustrative">Illustrative.</span></p>
           </section>
-          <section>
-            <span class="sr-only">Beat 4 of 7: the exchanger separates into named parts, then the parts re-seat.</span>
+          <section class="texture-cap">
+            <span class="sr-only">Beat 5 of 10. Close views of a threaded stud, an engraved nameplate and a heat-tinted weld.</span>
+            <div class="interlude bolt-number"><span data-bolt-count>28</span> <small>BOLTS · ILLUSTRATIVE</small></div>
+            <h2>Surface details</h2>
+            <p>Flange bolting, engraved nameplate and weld bead. <span class="illustrative">Illustrative.</span></p>
+          </section>
+          <section class="product-cap">
+            <span class="sr-only">Beat 6 of 10: the exchanger separates into named parts, then the parts re-seat.</span>
             <h2>Every part on the drawing is a line in the bill of materials.</h2>
             <p><span class="illustrative">Illustrative.</span></p>
             <span class="sr-only">N3 shell inlet, Tube bundle, Front tube sheet.</span>
           </section>
+          <section class="tube-cap">
+            <span class="sr-only">Beat 7 of 10. The camera follows the copper bore and swings out towards the shell.</span>
+            <h2>Inside the tube bundle</h2>
+            <p>One tube within the Heat Exchanger. <span class="illustrative">Illustrative.</span></p>
+          </section>
           <section class="morph-cap">
-            <span class="sr-only">Beat 5 of 7: the seated exchanger resolves into a front elevation. Illustrative dimensions are 4,215 mm overall length, 816 mm shell diameter and a 2,750 mm offset to the N3 shell inlet.</span>
+            <div class="interlude dimension-number">4,215 <small>MM OVERALL · ILLUSTRATIVE</small></div>
+            <span class="sr-only">Beat 8 of 10: the seated exchanger resolves into a front elevation. Illustrative dimensions are 4,215 mm overall length, 816 mm shell diameter and a 2,750 mm offset to the N3 shell inlet.</span>
             <h2>Then it becomes a drawing.</h2>
             <p>General arrangement. Illustrative.</p>
           </section>
           <section class="fields-cap">
-            <span class="sr-only">Beat 6 of 7: the illustrative title block fills with the title, drawing number, revision and initials.</span>
+            <span class="sr-only">Beat 9 of 10: the illustrative title block fills with the title, drawing number, revision and initials.</span>
             <h2>Every field lands on the sheet.</h2>
           </section>
           <section class="finale-cap">
-            <span class="sr-only">Beat 7 of 7: the drawing is stamped approved and the tube-sheet bore opens as a metal iris onto sign-in.</span>
+            <span class="sr-only">Beat 10 of 10: the drawing is stamped as a sample and the tube-sheet bore opens as a metal iris onto sign-in.</span>
             <h2>Welcome back</h2>
             <p>Sign in to Mega Engineering Suite</p>
             <a class="inline-sign" id="finale-sign" href="/?signin=1">Sign in <span aria-hidden="true">↗</span></a>
@@ -100,11 +119,12 @@
         </div>
         <dl class="title-block">
           <div class="title-cell"><dt>TITLE</dt><dd>Mega Engineering Suite</dd></div>
-          <div class="drawing-cell"><dt>DRAWING</dt><dd id="drawing-name">Approved general arrangement</dd></div>
-          <div><dt>SHEET</dt><dd id="sheet-number">7 / 7</dd></div>
+          <div class="drawing-cell"><dt>DRAWING</dt><dd id="drawing-name">Illustrative general arrangement</dd></div>
+          <div><dt>SHEET</dt><dd id="sheet-number">10 / 10</dd></div>
           <div class="scroll-cell"><dt><label for="scroll-progress">SCROLL</label></dt><dd><progress id="scroll-progress" value="1" max="1"></progress></dd></div>
         </dl>
         <output id="frame-time" aria-hidden="true" hidden></output>
+        <p id="finish-label" hidden></p>
       </div>
     </div>
   </main>
