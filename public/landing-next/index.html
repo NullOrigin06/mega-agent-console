@@ -5,19 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0e14">
   <title>Mega Engineering Suite</title>
-  <script type="module" crossorigin src="/landing-next/assets/index-DxKHWrpu.js"></script>
-  <link rel="stylesheet" crossorigin href="/landing-next/assets/index-B1XM6PwX.css">
+  <script type="module" crossorigin src="/landing-next/assets/index-DqmIRGUt.js"></script>
+  <link rel="stylesheet" crossorigin href="/landing-next/assets/index-BywcTlND.css">
 </head>
 <body>
   <header class="masthead">
     <div class="brand"><strong>MEGA</strong><span>Engineering Suite</span></div>
-    <a class="sign-in" id="sign-in" href="/?signin=1"><span>Sign in</span><span aria-hidden="true">↗</span></a>
+    <div class="masthead-actions">
+      <a class="sign-in" id="sign-in" href="/?signin=1"><span>Sign in</span><span aria-hidden="true">↗</span></a>
+      <button id="view-toggle" type="button" aria-pressed="false" aria-label="Switch to still version" hidden>Still version</button>
+    </div>
   </header>
   <main id="story">
-    <section id="returning" class="returning" hidden>
-      <h1>Welcome back</h1>
-      <a class="story-link" href="?story=full">Watch the story <span aria-hidden="true">↓</span></a>
-    </section>
     <div id="track">
       <div id="stage">
         <canvas aria-hidden="true" hidden></canvas>
@@ -62,7 +61,6 @@
             <p>Enter equipment data once. Mega derives the geometry, writes the bill of materials, and resolves a fabrication-ready CAD set.</p>
             <div class="actions">
               <a class="inline-sign" href="/?signin=1">Sign in <span aria-hidden="true">↗</span></a>
-              <a class="story-link" id="watch" href="#bore">Watch the story <span aria-hidden="true">↓</span></a>
             </div>
           </section>
           <section id="bore">
@@ -101,7 +99,6 @@
           <div class="title-cell"><dt>TITLE</dt><dd>Mega Engineering Suite</dd></div>
           <div class="drawing-cell"><dt>DRAWING</dt><dd id="drawing-name">Approved general arrangement</dd></div>
           <div><dt>SHEET</dt><dd id="sheet-number">7 / 7</dd></div>
-          <div class="rev-cell"><dt>REV</dt><dd>A</dd></div>
           <div class="scroll-cell"><dt><label for="scroll-progress">SCROLL</label></dt><dd><progress id="scroll-progress" value="1" max="1"></progress></dd></div>
         </dl>
         <output id="frame-time" aria-hidden="true" hidden></output>

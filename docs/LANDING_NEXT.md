@@ -10,11 +10,16 @@ A single-canvas WebGL scroll story (three.js): metal tube-sheet wall, dive throu
 ## Contracts with the app
 - Every Sign in link goes to `/?signin=1` (`SIGN_IN_PARAM`); the page never collects credentials.
 - It loads the 3D model from `/models/hx-bem-2pass.glb` (in `public/models/`).
-- Returning visitors (localStorage key `mega:seen-landing`) get a compact "Welcome back" view with a "Watch the story" link.
+- Everyone gets the animated story by default, returning visitors included. The only stored preference is `mega:landing-view` (`still` or `story`), set by the "Still version" / "Animated story" button in the masthead.
+
+## Motion and fallbacks
+- Default: the full animated story.
+- If the OS asks for reduced motion: the story still runs, but in a **calm** mode driven only by the visitor's own scrolling (no idle sweep, no timed opening, no pointer effects, no scroll easing, no trailing effects).
+- The static "still" page is shown only when the visitor chooses it (masthead button, or `?view=still`) or when it is unavoidable: no WebGL2, a software renderer, a data-saver setting, graphics-context loss or a load error.
 
 ## Query flags
-- `?story=full` shows the full story even for returning visitors.
-- `?motion=full` ignores the OS reduce-motion setting (review aid only). By default the page honours the OS setting and shows a static composition.
+- `?view=still` / `?view=story` force a view (overrides the saved preference).
+- `?motion=full` forces full motion even when the OS asks for reduced motion; `?motion=calm` forces calm motion.
 - `?review=1` shows a CPU timing readout (review aid only).
 
 ## Where the source is
