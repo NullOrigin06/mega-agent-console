@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/welcome.html", "destination": "/landing-next/", "permanent": false },
+    { "source": "/welcome", "destination": "/landing-next/", "permanent": false },
+    { "source": "/landing.html", "destination": "/landing-next/", "permanent": false }
+  ]
+}

@@ -1,2 +1,8 @@
+# Old landing pages were removed; send any old links to the current landing page (Cloudflare Pages).
+# These must stay ABOVE the SPA fallback. The Vercel equivalent is the "redirects" block in vercel.json.
+/welcome.html /landing-next/ 302
+/welcome /landing-next/ 302
+/landing.html /landing-next/ 302
+
 # SPA fallback for Cloudflare Pages
 /* /index.html 200

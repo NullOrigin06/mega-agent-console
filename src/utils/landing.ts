@@ -1,7 +1,7 @@
 import { readUrlToken } from "./urlToken";
 
-/** Default public landing page (cinematic scroll story), built from the mega-landing-next project into public/landing-next/.
- *  The previous page is still served at /welcome.html. To roll back, set this to "/welcome.html". */
+/** The public landing page (cinematic scroll story), built from the mega-landing-next project into public/landing-next/.
+ *  Older landing pages were removed; their URLs redirect here (vercel.json, public/_redirects). See docs/LANDING_NEXT.md. */
 export const LANDING_PATH = "/landing-next/";
 
 /** Query flag the welcome page's Sign in buttons use to ask for the login screen. */

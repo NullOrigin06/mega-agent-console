@@ -1,13 +1,15 @@
 # Public landing page: "One Continuous Sheet"
 
-The default public landing page is a static bundle in `public/landing-next/` (served at `/landing-next/`). Signed-out visitors to `/` are redirected there by `src/utils/landing.ts` (`LANDING_PATH`). The previous page is unchanged at `/welcome.html`.
+This is the only public landing page. It is a static bundle in `public/landing-next/` (served at `/landing-next/`). Signed-out visitors to `/` are redirected there by `src/utils/landing.ts` (`LANDING_PATH`), and the login screen's "Back to home" link points to it too. The redirect does NOT happen for signed-in users, for `/?signin=...` links (they open the login screen), for password-reset and email-verification links, or when `VITE_LANDING=off` is set; expect the auth screen on those URLs.
+
+The earlier landing pages (the dark scroll page at `/welcome.html` and the unreleased light editorial page) were removed. Old URLs redirect here: `/welcome.html`, `/welcome` and `/landing.html` (see `vercel.json` for Vercel and `public/_redirects` for Cloudflare Pages; keep them in sync, and delete `vercel.json` at the Cloudflare cutover described in `DEPLOYMENT.md`).
 
 ## What it is
 A single-canvas WebGL scroll story (three.js): metal tube-sheet wall, dive through the bore, assembled and exploded exchanger, morph into the general-arrangement drawing, title block, APPROVED stamp, and an iris that opens onto "Welcome back / Sign in". Everything is labelled "Illustrative".
 
 ## Contracts with the app
 - Every Sign in link goes to `/?signin=1` (`SIGN_IN_PARAM`); the page never collects credentials.
-- It loads the 3D model from `/models/hx-bem-2pass.glb` (already in `public/models/`).
+- It loads the 3D model from `/models/hx-bem-2pass.glb` (in `public/models/`).
 - Returning visitors (localStorage key `mega:seen-landing`) get a compact "Welcome back" view with a "Watch the story" link.
 
 ## Query flags
@@ -24,8 +26,15 @@ npx vite build --config slice/vite.config.build.js     # writes dist-landing/
 # then copy dist-landing/* into public/landing-next/ here
 ```
 
-## Roll back
-Set `LANDING_PATH` in `src/utils/landing.ts` back to `"/welcome.html"`.
+## Getting the removed pages back
+**Dark page (`public/welcome.html` plus its scripts and fonts in `public/welcome/`):** in git history. Restore both the HTML and the folder from the parent of the commit that removed them:
 
-## Known open items (not blockers for this release)
+```
+git log --diff-filter=D --oneline -- public/welcome.html      # find the removing commit
+git checkout <parent-of-that-commit> -- public/welcome.html public/welcome
+```
+
+**Light editorial page (`public/landing.html` plus `public/landing/`):** it was never committed, so git cannot restore it. The only copy is the archive outside the repo at `C:\Users\PARTH\source\repos\_archive\landing-previous-2026-12-01\` (`landing.html`, `landing/`). That archive also holds a convenience copy of the dark page and the author's one-line local `landing.ts` edit as a patch.
+
+## Known open items
 Real-hardware frame pacing and Safari/Firefox are untested; the serif headline uses a Georgia fallback until a licensed font file is added; copy awaits Mega EPC approval; the tube fly-through and the module gallery are not built yet.
