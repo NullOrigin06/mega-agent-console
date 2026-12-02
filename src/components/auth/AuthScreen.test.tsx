@@ -65,3 +65,9 @@ describe("handoff consumption",()=>{
  it.each([{jpeg:"data:image/png;base64,YQ=="},{jpeg:"data:image/jpeg;base64,"+"A".repeat(210000)},{t:-130000},{w:"640"},{w:9999},{t:200000},null])("rejects invalid frames %s",patch=>{sessionStorage.setItem(key,JSON.stringify(patch===null?null:{...frame,...patch}));expect(readHandoff(1001)).toBeNull();expect(sessionStorage.getItem(key)).toBeNull();});
  it("tolerates unavailable storage",()=>{const spy=vi.spyOn(Storage.prototype,"getItem").mockImplementation(()=>{throw Error("blocked");});expect(readHandoff()).toBeNull();spy.mockRestore();});
 });
+
+ it("keeps verification on its own footer row without punctuation",()=>{
+  render(<AuthScreen onLoginSuccess={vi.fn()}/>);
+  expect(screen.getByRole("button",{name:"Resend verification"}).parentElement).toHaveClass("verification-link");
+  expect(screen.getByRole("button",{name:"Create an account"}).parentElement?.textContent).not.toContain("·");
+ });

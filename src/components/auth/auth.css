@@ -302,10 +302,8 @@
 .auth-experience { position:relative; isolation:isolate; min-height:100dvh; }
 .auth-experience .plate {opacity:1;}
 .auth-experience .plate-title:focus {outline:none;}
-.auth-experience .dimension {position:absolute;left:0;right:0;top:-30px;border-top:1px solid #74d8ff88;text-align:center;color:#b9e9ff;font:11px var(--mono);padding:4px;}
 .auth-experience .dossier-sheet {position:fixed;inset:20px;border:1px solid #74d8ff44;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 47px,#74d8ff08 48px),repeating-linear-gradient(90deg,transparent 0 47px,#74d8ff08 48px);}
 .auth-experience[data-motion="calm"] *, .auth-experience[data-motion="calm"] *::after {animation:none!important;transition:none!important;}
-@media(max-width:760px){.auth-experience .dimension{display:none}}
 
 .auth-experience.key-dialog { min-height:0; background:linear-gradient(112deg,#c4a673,#dec998 40%,#c4a673);color:#17110a;border:3px double #594024;box-shadow:0 0 0 5px #0d0f13,0 30px 60px #000c; }
 .auth-experience.key-dialog .modal-title {font:400 38px "Instrument Serif",serif;color:#17110a;}
@@ -319,14 +317,7 @@
 
 .auth-stage .arrival-stamp {position:absolute;z-index:2;top:24%;left:50%;transform:translateX(-50%) rotate(-7deg);border:5px double #4a0900;padding:12px 18px;color:#4a0900;background:#d6bb83;font:700 22px "JetBrains Mono",monospace;animation:auth-stamp .14s ease-out;}
 @keyframes auth-stamp {from{transform:translateX(-50%) rotate(-7deg) scale(1.5)}to{transform:translateX(-50%) rotate(-7deg) scale(1)}}
-.auth-experience .dimension-height {position:absolute;top:0;bottom:0;right:-30px;border-right:1px solid #74d8ff88;color:#b9e9ff;font:11px var(--mono);writing-mode:vertical-rl;text-align:center;padding:4px;}
-@media(max-width:760px){.auth-experience .dimension-height{display:none}}
 
-/* Drawing dimensions sit outside the functional plate, as in the approved sheet. */
-.auth-experience .dimension::before, .auth-experience .dimension::after { content:"";position:absolute;top:-4px;border-top:3px solid transparent;border-bottom:3px solid transparent; }
-.auth-experience .dimension::before {left:0;border-right:8px solid #74d8ff88;}
-.auth-experience .dimension::after {right:0;border-left:8px solid #74d8ff88;}
-.auth-stage #backdrop::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - .5px),#74d8ff22 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#74d8ff22 50%,transparent calc(50% + .5px));}
 
 .auth-stage .arrival-mount {position:relative;width:var(--plate-w);}
 /* The app beneath must not widen the mobile visual viewport during arrival. */
@@ -335,3 +326,13 @@ html:has(.auth-stage.is-opening), body:has(.auth-stage.is-opening), #root:has(.a
 .auth-stage .arrival-plate {animation:arrival-plate-out 1.1s ease-in forwards;}
 @keyframes arrival-plate-out {0%,40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
 @media(max-width:600px){.auth-stage .arrival-mount .arrival-stamp{top:52px;right:20px;font-size:14px;padding:6px 8px;}}
+
+/* Required real-app recovery action, separate from the approved signup row. */
+.auth-experience .verification-link {display:block;}
+.auth-experience .plate-foot {position:relative;}
+.auth-experience .verification-link {position:absolute;top:100%;left:0;right:0;padding-top:26px;}
+.auth-experience .verification-link .plate-link {color:#d9d1c3;text-shadow:0 1px 2px #000;}
+
+.auth-experience #annotations {position:fixed;}
+
+.auth-experience .plate-mount {position:relative;z-index:10;}

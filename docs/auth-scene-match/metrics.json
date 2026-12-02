@@ -1,0 +1,60 @@
+{
+  "method": "Full-resolution raw WebGL scene RGB MAE (0\u00e2\u20ac\u201c255) and mean 8x8 luminance SSIM; prototype plate bounds +10px excluded. Contact sheets downsampled to max 640px / 700px high per side and 5-bit RGB for size only. Contact sheets additionally use an adaptive 256-color PNG palette; full-resolution inputs are not quantized.",
+  "renderer": "ANGLE Intel Iris Xe D3D11, headless Chrome, deviceScaleFactor=1",
+  "rows": [
+    {
+      "size": "1440x900",
+      "mae": 0,
+      "ssim": 1,
+      "bytes": 138361
+    },
+    {
+      "size": "1920x1080",
+      "mae": 0,
+      "ssim": 1,
+      "bytes": 128295
+    },
+    {
+      "size": "1366x768",
+      "mae": 0,
+      "ssim": 1,
+      "bytes": 122370
+    },
+    {
+      "size": "768x1024",
+      "mae": 0,
+      "ssim": 1,
+      "bytes": 153433
+    },
+    {
+      "size": "375x812",
+      "mae": 0,
+      "ssim": 1,
+      "bytes": 77079
+    }
+  ],
+  "sceneSourceAudit": {
+    "atmosphere.js": "identical",
+    "bore.js": "identical",
+    "compose.js": "identical",
+    "film.js": "identical",
+    "finishes.js": "identical",
+    "governor.js": "identical",
+    "index.js": "React unmount cancellation guard only (existing port safeguard)",
+    "probe.js": "identical",
+    "studio.js": "identical"
+  },
+  "plateBounds": "Exact match at all five sizes (x, y, width, height).",
+  "exceptions": [
+    "Real DOM auth, recovery link, app state copy and session behavior retained; no mock authentication imported. Recovery link is below plate to preserve approved sign-in bounds; punctuation removed.",
+    "Height dimension moved beyond outer bezel, hidden when insufficient viewport room. Width dimension and grid use approved geometry.",
+    "Annotations use React SVG elements to respect the app no-insertion-sinks policy; static dimensions replace prototype count-up animation.",
+    "Existing React unmount cancellation and versioned/time-limited handoff validation retained. Existing reduced-effects preference storage key retained.",
+    "Non-signin real-app form content differs from mocked prototype; shared camera/compose math unchanged across states."
+  ],
+  "versions": {
+    "three": "0.186.1",
+    "postprocessing": "6.39.6",
+    "vite": "8.4.0"
+  }
+}

@@ -63,6 +63,10 @@ export function AuthScreen({ onLoginSuccess, initialToken }: { onLoginSuccess: (
     // The ref protects single-use tokens during StrictMode effect replay.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    const mood = busy ? "auth" : limited && cooldown ? "hold" : screen === "revoked" ? "hold" : ["pending", "verify-sent", "forgot-sent", "verify-failed"].includes(screen) ? "review" : error ? "fail" : "idle";
+    window.dispatchEvent(new CustomEvent("mega:auth-mood", { detail: mood }));
+  }, [screen, busy, limited, cooldown, error]);
   const entry = screen === "login" || screen === "signup";
   const newPassword = screen === "signup" || screen === "reset-password";
   const mail = entry || screen === "forgot-password" || screen === "verify-failed" || screen === "verify-sent";
@@ -120,7 +124,7 @@ export function AuthScreen({ onLoginSuccess, initialToken }: { onLoginSuccess: (
         {cooldown > 0 && (limited || !entry) && <div className="drain"><span className="drain-label">Try again in {cooldown}s</span><progress max={60} value={cooldown} aria-label="Cooldown" /></div>}
         <button className="press" type="submit" disabled={busy || Boolean(cooldown && (limited || !entry))}><span className="press-face">{busy ? "Please wait" : screen === "login" ? "Sign in" : screen === "signup" ? "Create account" : screen === "reset-password" ? "Update password" : screen === "forgot-password" ? "Send reset link" : screen === "forgot-sent" ? "Send again" : "Resend email"}</span></button>
       </form>}
-      <p className="plate-foot">{screen === "login" ? <>New to Mega? {button("Create an account", () => move("signup"))} · {button("Resend verification", () => move("verify-sent"))}</> : button("Back to sign in", () => move("login"))}</p>
+      <p className="plate-foot">{screen === "login" ? <>New to Mega? {button("Create an account", () => move("signup"))}<span className="verification-link">{button("Resend verification", () => move("verify-sent"))}</span></> : button("Back to sign in", () => move("login"))}</p>
     </InstrumentPlate></main>
   </div>;
 }
