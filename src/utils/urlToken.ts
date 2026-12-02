@@ -19,5 +19,11 @@ export function readUrlToken(): { mode: UrlTokenMode; token: string } | null {
 }
 
 export function clearUrlToken(): void {
-  window.history.replaceState({}, "", window.location.pathname);
+  const url = new URL(window.location.href);
+  url.searchParams.delete("resetToken");
+  url.searchParams.delete("verifyToken");
+  window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
 }
+
+/** Capture once before React mounts (including StrictMode), then remove tokens. */
+export function captureUrlToken() { const token = readUrlToken(); clearUrlToken(); return token; }

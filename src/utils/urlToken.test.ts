@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { readUrlToken, clearUrlToken } from "./urlToken";
+import { readUrlToken, clearUrlToken, captureUrlToken } from "./urlToken";
 
 function setSearch(search: string) {
   window.history.replaceState({}, "", `/${search}`);
@@ -42,4 +42,11 @@ describe("clearUrlToken", () => {
     clearUrlToken();
     expect(window.location.search).toBe("");
   });
+});
+
+it("captures a stable token and scrubs immediately while preserving other URL state",()=>{
+ history.replaceState({keep:true},"","/?resetToken=private&verifyToken=other&signin#section");
+ const captured=captureUrlToken();expect(captured).toEqual({mode:"reset-password",token:"private"});
+ expect(location.search).toBe("?signin=");expect(location.hash).toBe("#section");expect(history.state).toEqual({keep:true});
+ expect(readUrlToken()).toBeNull();expect(captured?.token).toBe("private");
 });

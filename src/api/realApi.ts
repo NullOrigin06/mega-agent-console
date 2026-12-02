@@ -1,3 +1,5 @@
+import { recordAuthReason } from "../utils/authReason";
+import { AuthHttpError, authContractV2 } from "./authContract";
 import type { DrawingKind } from "../utils/drawingSelection";
 import type {
   JobDetail,
@@ -103,7 +105,7 @@ export function getApiRootUrl(): string {
 
 function authHeaders(extra?: Record<string, string>): Record<string, string> {
   const session = getAuthSession();
-  const apiKey = session?.apiKey || (import.meta.env.VITE_API_KEY as string | undefined);
+  const apiKey = session?.apiKey;
   return {
     ...(apiKey ? { "X-Api-Key": apiKey } : {}),
     ...extra,
@@ -118,6 +120,7 @@ async function apiFetch(input: string, init?: RequestInit): Promise<Response> {
   });
 
   if (res.status === 401) {
+    recordAuthReason("credential-invalid");
     clearAuthSession();
     throw new Error("Unauthorized: Session expired or invalid credentials.");
   }
@@ -377,7 +380,7 @@ export async function recalculateJob(jobId: string, request: RecalculateRequest)
   const url = `${REAL_API_BASE_URL.replace(/\/+$/, "")}/${encodeURIComponent(jobId)}/recalculate`;
   const res = await apiFetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json", ...(authContractV2() ? { "X-Mega-Auth-Contract": "2" } : {}) },
     body: JSON.stringify(request),
   });
   if (!res.ok) {
@@ -407,7 +410,7 @@ export async function editEstimated(jobId: string, request: EditEstimatedRequest
   const url = `${REAL_API_BASE_URL.replace(/\/+$/, "")}/${encodeURIComponent(jobId)}/estimated`;
   const res = await apiFetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json", ...(authContractV2() ? { "X-Mega-Auth-Contract": "2" } : {}) },
     body: JSON.stringify(request),
   });
   if (!res.ok) {
@@ -646,19 +649,22 @@ export async function login(request: LoginRequest): Promise<AuthResponse> {
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
+      ...(authContractV2() ? { "X-Mega-Auth-Contract": "2" } : {}),
     },
     body: JSON.stringify(request),
   });
 
   if (!res.ok) {
     let errorText = "";
+    let authCode: string | undefined;
     try {
-      const data = await res.json();
+      const data = await res.clone().json();
       errorText = data.error || data.message || "";
+      authCode = typeof data.code === "string" ? data.code : undefined;
     } catch {
       errorText = await res.text().catch(() => "");
     }
-    throw new Error(errorText || `Login failed (${res.status} ${res.statusText})`);
+    throw new AuthHttpError(res.status, errorText || `Login failed (${res.status} ${res.statusText})`, res.headers.get("Retry-After"), authCode);
   }
 
   const data = (await res.json()) as AuthResponse;
@@ -676,21 +682,29 @@ export async function signup(request: SignupRequest): Promise<AuthResponse> {
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
+      ...(authContractV2() ? { "X-Mega-Auth-Contract": "2" } : {}),
     },
     body: JSON.stringify(request),
   });
 
   if (!res.ok) {
     let errorText = "";
+    let authCode: string | undefined;
     try {
-      const data = await res.json();
+      const data = await res.clone().json();
       errorText = data.error || data.message || "";
+      authCode = typeof data.code === "string" ? data.code : undefined;
     } catch {
       errorText = await res.text().catch(() => "");
     }
-    throw new Error(errorText || `Signup failed (${res.status} ${res.statusText})`);
+    throw new AuthHttpError(res.status, errorText || `Signup failed (${res.status} ${res.statusText})`, res.headers.get("Retry-After"), authCode);
   }
 
+  if (authContractV2() && res.status === 202) {
+    const acknowledgment = await res.json();
+    if (acknowledgment?.code === "signup_pending") throw new AuthHttpError(202, "", null, "signup_pending");
+    throw new AuthHttpError(502, "Invalid signup acknowledgment");
+  }
   const data = (await res.json()) as AuthResponse;
   return {
     userId: String(data.userId),
@@ -702,7 +716,7 @@ export async function signup(request: SignupRequest): Promise<AuthResponse> {
 async function postAuth(path: string, body: unknown): Promise<Response> {
   return fetchApi(`${getApiRootUrl()}/auth/${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json", ...(authContractV2() ? { "X-Mega-Auth-Contract": "2" } : {}) },
     body: JSON.stringify(body),
   });
 }
@@ -710,13 +724,15 @@ async function postAuth(path: string, body: unknown): Promise<Response> {
 async function throwIfNotOk(res: Response, fallbackMessage: string): Promise<void> {
   if (res.ok) return;
   let errorText = "";
+    let authCode: string | undefined;
   try {
-    const data = await res.json();
+    const data = await res.clone().json();
     errorText = data.error || data.message || "";
+      authCode = typeof data.code === "string" ? data.code : undefined;
   } catch {
     errorText = await res.text().catch(() => "");
   }
-  throw new Error(errorText || `${fallbackMessage} (${res.status} ${res.statusText})`);
+  throw new AuthHttpError(res.status, errorText || `${fallbackMessage} (${res.status} ${res.statusText})`, res.headers.get("Retry-After"), authCode);
 }
 
 export async function forgotPassword(email: string): Promise<{ message: string }> {
@@ -761,7 +777,7 @@ export async function listAgents(): Promise<PairedAgentInfo[]> {
     throw new Error(`Failed to list agents (${res.status}): ${res.statusText}`);
   }
 
-  const data = await res.json();
+  const data = await res.clone().json();
   if (!Array.isArray(data)) {
     return [];
   }
@@ -807,7 +823,7 @@ export async function getMe(): Promise<MeInfo> {
 export async function openAdminSession(password: string): Promise<AdminSessionInfo> {
   const res = await apiFetch(`${getApiRootUrl()}/admin-session`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json", ...(authContractV2() ? { "X-Mega-Auth-Contract": "2" } : {}) },
     body: JSON.stringify({ password }),
   });
   await throwIfNotOk(res, "Could not open admin mode");
@@ -859,7 +875,7 @@ function toAdminUser(item: Record<string, unknown>): AdminUser {
 
 export async function adminListUsers(adminToken: string, status: AdminUserFilter): Promise<AdminUser[]> {
   const res = await adminFetch(`/users?status=${encodeURIComponent(status)}`, adminToken);
-  const data = await res.json();
+  const data = await res.clone().json();
   return Array.isArray(data) ? data.map((u: Record<string, unknown>) => toAdminUser(u)) : [];
 }
 

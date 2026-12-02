@@ -14,13 +14,16 @@ import App from './App.tsx'
 import { queryClient } from './queryClient'
 import { refreshRuntimeApiBaseUrl } from './api/realApi'
 
+import { captureUrlToken } from "./utils/urlToken";
+const startupToken = captureUrlToken();
+
 // Resolve the API address before the first query fires, so no request is
 // ever sent to a stale build-time URL.
 void refreshRuntimeApiBaseUrl().finally(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>
-        <App />
+        <App initialToken={startupToken} />
         <Toaster theme="dark" position="top-right" richColors />
       </QueryClientProvider>
     </StrictMode>,

@@ -1,0 +1,1 @@
+export function createDossier(canvas:HTMLCanvasElement,options:{animate:boolean}): {dispose():void};

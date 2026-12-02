@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/check-production-key.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
@@ -34,7 +34,10 @@
     "recharts": "^3.10.1",
     "sonner": "^2.0.8",
     "three": "^0.186.0",
-    "zod": "^4.6.5"
+    "zod": "^4.6.5",
+    "gsap": "^3.15.1",
+    "postprocessing": "^6.39.6",
+    "@fontsource/instrument-serif": "^5.3.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",

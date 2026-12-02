@@ -33,3 +33,6 @@ dist-ssr
 *.sw?
 
 .vercel
+
+# Local authentication browser review artifacts
+.qa/

@@ -1,0 +1,2 @@
+export interface BoreScene { ready: Promise<unknown>; setMood(mood: string):void; setSuccess(u:number):void; arrive(kind?:string):void; resize():void; pause():void; resume():void; dispose():void; }
+export function createBoreScene(options: {canvas:HTMLCanvasElement;context:WebGL2RenderingContext;tier:number;onLost:()=>void;onRestored:()=>void;onError:()=>void}):BoreScene;

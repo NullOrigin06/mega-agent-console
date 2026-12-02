@@ -1,3 +1,4 @@
+import "./auth.css";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { rotateApiKey } from "../../api";
@@ -17,6 +18,9 @@ interface RotateKeyModalProps {
  * Local Agent using the old key will need the new one re-entered there too.
  */
 export function RotateKeyModal({ session, onClose, onKeyRotated }: RotateKeyModalProps) {
+  const [copied, setCopied] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,10 +47,10 @@ export function RotateKeyModal({ session, onClose, onKeyRotated }: RotateKeyModa
   };
 
   return (
-    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+    <Dialog.Root open onOpenChange={(open) => !open && (!newKey || saved) && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="modal-backdrop" />
-        <Dialog.Content className="modal-container" style={{ maxWidth: 480 }} onOpenAutoFocus={(e) => {
+        <Dialog.Content className="modal-container auth-experience key-dialog" style={{ maxWidth: 480 }} onOpenAutoFocus={(e) => {
           // Keep the password field's own autoFocus in charge instead of
           // Radix's default (the dialog container itself).
           if (newKey) e.preventDefault();
@@ -77,20 +81,25 @@ export function RotateKeyModal({ session, onClose, onKeyRotated }: RotateKeyModa
                 <div className="auth-input-wrapper">
                   <input
                     type="text"
+                    aria-label="New API key"
                     className="form-input text-mono"
                     value={newKey}
                     readOnly
                     onFocus={(e) => e.currentTarget.select()}
                   />
                 </div>
+                <button type="button" className="btn btn-secondary" onClick={async () => {try {await navigator.clipboard.writeText(newKey);setCopied(true);setCopyStatus("Copied.");}catch{setCopyStatus("Copy unavailable. Select and copy the key above.");}}}>{copied ? "Copied" : "Copy key"}</button>
+                <p role="status">{copyStatus}</p>
+                <label className="confirm-copy"><input type="checkbox" checked={saved} onChange={e=>setSaved(e.target.checked)}/>I have copied it</label>
                 <Dialog.Close asChild>
-                  <button type="button" className="btn btn-secondary">
+                  <button type="button" className="btn btn-secondary" disabled={!saved}>
                     Done
                   </button>
                 </Dialog.Close>
               </>
             ) : (
               <form onSubmit={handleSubmit} className="auth-form">
+                <input type="text" name="username" autoComplete="username" value={session.email} readOnly className="visually-hidden" tabIndex={-1} aria-label="Account email"/>
                 <div className="form-group">
                   <label htmlFor="rotate-password" className="form-label">Confirm Password</label>
                   <div className="auth-input-wrapper">
