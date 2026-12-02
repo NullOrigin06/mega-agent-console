@@ -16,6 +16,12 @@ export function AuthBackdrop({ reduced, mood, success = false }: { reduced: bool
   const dossier = useRef<HTMLCanvasElement>(null);
   const scene = useRef<BoreScene | null>(null);
   const [frame] = useState(readHandoff);
+  useEffect(() => {
+    const early = document.getElementById('handoff-bootstrap');
+    const image = document.getElementById('handoff') as HTMLImageElement | null;
+    if (image) void image.decode().catch(() => {}).then(() => early?.remove());
+    else early?.remove();
+  }, [frame]);
   const [frameOut, setFrameOut] = useState(false);
   const [live, setLive] = useState(false);
   const [fallback, setFallback] = useState(reduced);
