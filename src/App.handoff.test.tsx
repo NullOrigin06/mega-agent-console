@@ -1,3 +1,4 @@
+vi.mock('./components/modules/ModulesHome',()=>({ModulesHome:()=>null}));
 import {render,cleanup} from '@testing-library/react';
 import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
 import {afterEach,it,expect,vi} from 'vitest';

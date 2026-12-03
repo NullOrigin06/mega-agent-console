@@ -165,6 +165,9 @@ export interface JobSummary {
   completedAt?: string; // ISO 8601
   errorMessage?: string;
   /** Fabrication drawing for HeatExchangerFab jobs; the (only) GA drawing for legacy GeneralArrangement jobs. */
+  /** Raw payload field presence; presentation evidence only. Undefined means unavailable. */
+  drawingStatusReported?: boolean;
+  gaDrawingStatusReported?: boolean;
   drawingStatus: DrawingStatus;
   /** HeatExchangerFab only: the General Arrangement drawing (default "not_generated"). */
   gaDrawingStatus?: DrawingStatus;
@@ -183,7 +186,7 @@ export interface JobDetail extends JobSummary {
   /** Why the drawing cannot be made with the current values (Tube Sheet); absent when nothing stands in the way. */
   drawingChecks?: string[];
   /** Heat Exchanger: the Tube Sheet ("ts") and Bonnet Flange ("bf") drawings; a kind is absent until it was asked for. */
-  extraDrawings?: Partial<Record<"ts" | "bf", { status: DrawingStatus; url?: string; error?: string }>>;
+  extraDrawings?: Partial<Record<"ts" | "bf", { status: DrawingStatus; statusReported?: boolean; url?: string; error?: string }>>;
 }
 
 /**

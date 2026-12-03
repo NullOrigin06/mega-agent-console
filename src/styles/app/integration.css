@@ -1,0 +1,4 @@
+/* P4: recover room taken by the now-populated session title block at short desktop heights. */
+@media (min-width:1101px) and (max-height:800px) {
+  .mega-app .app-command-center .app-reference-art { height:128px; }
+}
