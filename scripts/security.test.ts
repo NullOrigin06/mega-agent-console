@@ -28,7 +28,7 @@ it('scopes the preview inline script hash and data fonts without relaxing global
  expect(preview).toBeDefined();
  const policy=preview.headers.find((h:{key:string})=>h.key==='Content-Security-Policy').value;
  expect(policy).toContain(`'sha256-${hash}'`);expect(policy).toContain("font-src 'self' data:");
- expect(readFileSync('public/_headers','utf8')).toContain(`/auth-preview/*\n  Content-Security-Policy: ${policy}`);
+ expect(readFileSync('public/_headers','utf8').replace(/\r\n/g,'\n')).toContain(`/auth-preview/*\n  Content-Security-Policy: ${policy}`);
 });
 
 it('keeps the signed-in document policy enforced with explicit frame protection',()=>{

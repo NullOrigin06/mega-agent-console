@@ -1,0 +1,28 @@
+{
+  "owners": {
+    "P1": [
+      "src/components/layout/AppShell.tsx",
+      "src/components/layout/Sidebar.tsx",
+      "src/components/layout/Header.tsx",
+      "src/components/layout/PipelineStatusRail.tsx",
+      "src/components/common/CommandPalette.tsx",
+      "src/components/common/CommandPalette.test.tsx"
+    ],
+    "P2": [
+      "src/components/modules/ModulesHome.tsx",
+      "src/components/modules/DurationTrendChart.tsx"
+    ],
+    "P3": [
+      "src/components/jobs/JobList.tsx",
+      "src/components/jobs/RunningJobPanel.tsx"
+    ],
+    "P4": [
+      "src/App.tsx",
+      "src/styles/app/index.css",
+      "docs/REDESIGN_OWNERSHIP.md",
+      "docs/redesign-p0/REPORT.md"
+    ]
+  },
+  "allExist": true,
+  "disjoint": true
+}

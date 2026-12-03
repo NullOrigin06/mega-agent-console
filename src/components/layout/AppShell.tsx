@@ -1,3 +1,9 @@
+import {useAmbientBus} from "../ambient/useAmbientBus";
+import { PortalScopes } from "../../theme/PortalScopes";
+import { ThemeProvider } from "../../theme/ThemeProvider";
+import {useTheme} from "../../theme/useTheme";
+import { lazy, Suspense } from "react";
+const Gallery = import.meta.env.DEV ? lazy(() => import("../ui/Gallery")) : null;
 import { useEffect, useState, type ReactNode } from "react";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import type { JobSummary, ModuleKind } from "../../types/engineering";
@@ -42,7 +48,7 @@ interface AppShellProps {
   children: ReactNode;
 }
 
-export function AppShell({
+function AppShellContent({
   page,
   workspaceModule,
   detailModule = null,
@@ -63,6 +69,8 @@ export function AppShell({
   pendingRequests = 0,
   children,
 }: AppShellProps) {
+  const { theme } = useTheme();
+  const { motionPref } = useAmbientBus();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [showRotateKey, setShowRotateKey] = useState(false);
@@ -112,8 +120,12 @@ export function AppShell({
   // should also close it again, same as a click on the backdrop.
   const closeMobileNav = () => setMobileNavOpen(false);
 
+  if (Gallery && new URLSearchParams(location.search).has("ui-gallery")) return <Tooltip.Provider><PortalScopes/><div className="mega-app" data-theme={theme} data-motion={motionPref}><Suspense fallback={null}><Gallery/></Suspense></div></Tooltip.Provider>;
+
   return (
     <Tooltip.Provider delayDuration={300}>
+      <PortalScopes/>
+      <div className="mega-app" data-theme={theme} data-motion={motionPref}>
       <div className="app-shell">
         <AmbientBackground
           page={page}
@@ -185,6 +197,9 @@ export function AppShell({
           onKeyRotated={(updated) => onSessionUpdate?.(updated)}
         />
       )}
+      </div>
     </Tooltip.Provider>
   );
 }
+
+export function AppShell(props: AppShellProps) { return <ThemeProvider><AppShellContent {...props} /></ThemeProvider>; }

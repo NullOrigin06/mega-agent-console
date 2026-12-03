@@ -1,0 +1,1 @@
+.mega-app{--app-motion:180ms}.mega-app[data-motion="off"]{--app-motion:0ms}@media(prefers-reduced-motion:reduce){.mega-app:not([data-motion="on"]){--app-motion:0ms}}.mega-app .p0-button{transition:background var(--app-motion),border-color var(--app-motion)}
