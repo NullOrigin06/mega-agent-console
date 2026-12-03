@@ -1,0 +1,69 @@
+{
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "timings": [
+    {
+      "count": 100,
+      "reactRenderMs": 231.70000000298023,
+      "observedCommitMs": 3766.5,
+      "scroll": {
+        "meanFrameMs": 17.719999999925495,
+        "maxFrameMs": 103.5,
+        "p95FrameMs": 17
+      }
+    },
+    {
+      "count": 1000,
+      "reactRenderMs": 192.39999997615814,
+      "observedCommitMs": 3717.2000000029802,
+      "scroll": {
+        "meanFrameMs": 18.781666666641833,
+        "maxFrameMs": 115,
+        "p95FrameMs": 17.100000001490116
+      }
+    }
+  ],
+  "contrast": [
+    {
+      "theme": "dark",
+      "token": "--app-text",
+      "ratio": 8.072377743193485
+    },
+    {
+      "theme": "dark",
+      "token": "--app-muted",
+      "ratio": 6.48585331242299
+    },
+    {
+      "theme": "dark",
+      "token": "--app-blue",
+      "ratio": 7.407064272981774
+    },
+    {
+      "theme": "dark",
+      "token": "--app-red",
+      "ratio": 7.662969451584816
+    },
+    {
+      "theme": "light",
+      "token": "--app-text",
+      "ratio": 7.442584445690923
+    },
+    {
+      "theme": "light",
+      "token": "--app-muted",
+      "ratio": 5.6865256128263555
+    },
+    {
+      "theme": "light",
+      "token": "--app-blue",
+      "ratio": 6.543513741095851
+    },
+    {
+      "theme": "light",
+      "token": "--app-red",
+      "ratio": 6.6282831518525125
+    }
+  ],
+  "issues": [],
+  "externalRequests": []
+}

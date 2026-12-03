@@ -1,0 +1,9 @@
+# P3 Jobs Dashboard
+
+Built the engineering register with loaded-dataset statistics and sparklines, per-running-job submission rulers, independent calculation/drawing badges, persistent search/module/status/drawing/date filters, sorting, density, page and scroll restoration, keyboard navigation, visible actions, title-block expansions, and named deletion . Confirmed file fields gate the unchanged authenticated download function. Running panels make no CAD-readiness inference.
+
+Preserved view, expansion, error-message search, module grouping, delete callback, new-job navigation, refresh, submission, download and polling behavior. All **453 tests / 55 files** pass, including P0 regression suites and 14 dashboard tests. Typecheck, lint and production build pass; lint retains the six baseline warnings.
+
+Evidence: real mock-app captures in both themes at six required sizes; supplemental injected component fixtures cover errors/stale/offline/loading/empty and large datasets. Intel Iris Xe / ANGLE D3D11; no browser exceptions or external requests. Each PNG <143 KB. Measured text contrast: minimum 5.69:1. Initial unpaginated 1,000-row browser run stalled; datasets above 200 now use 100-row pages. Final React render: 100 records 231.7 ms; 1,000 records 192.4 ms; scroll p95 17.0/17.1 ms. Single dev samples; commit latency includes CDP scheduling.
+
+Integration gaps: P4 must pass `queryEvidence` and `onRetry` from the jobs query and render JobList during loading. Query success cannot establish live provenance. P1 must remove shell-mounted JobStreamBackground/AmbientBackground and shell CAD-readiness claims; P3 only suspends/hides them. Raw drawing-presence evidence remains erased by existing adapters (P0 DATA_LIMITATIONS.md); no frozen/API files changed. Unknown badge wording is locally adapted to “Not reported.” CSS imports directly from JobList. No push, merge or deployment. Server stopped.
