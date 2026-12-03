@@ -1,19 +1,23 @@
-# Auth scene comparison
+# Locked auth comparison
 
-The source audit and intentional integration exceptions are recorded in `docs/auth-scene-match/metrics.json`. All PBR finishes, materials, lighting, lens/framing, grade, exposure, effects, atmosphere and tier defaults are identical to the approved prototype. The pre-existing scene index differs only in its React unmount cancellation guard. Dossier differs only in its relative import path. Pointer sheen is copied from the approved source with complete listener cleanup.
+The authoritative rerun is `docs/lock-match/metrics.json`. It supersedes the older scene-only comparison in `docs/auth-scene-match/`, which excluded the plate. No regions are excluded in the new measurements. All 37 requested state/viewport combinations use the approved mockup PNGs directly, real headless Chrome, Intel Iris Xe ANGLE D3D11, and deviceScaleFactor=1. SSIM is the mean of 8x8 luminance windows with population variance (C1=6.5025, C2=58.5225). Full-resolution RGB inputs are never resized or quantized for metrics.
 
-Still review URL: `http://127.0.0.1:5390/?signin=1&still=1`. This freezes the existing renderer at its approved 4.2-second pose, disables pointer effects and freezes Dossier animation. It does not choose a mock account or bypass real authentication. Without the flag, the dark room fades into the live scene at its approved exposure.
+Reproduce from this worktree in PowerShell:
 
-Reproduce from the worktree root with dependencies installed:
+1. `$env:AUTH_RELEASE_NO_ENV='1'; node src/components/auth/review/lock-server.mjs`
+2. In a second terminal: `node src/components/auth/review/lock-capture.mjs`
+3. `node src/components/auth/review/lock-metrics.mjs`
+4. `python src/components/auth/review/lock-compress.py`
+5. `python src/components/auth/review/lock-report.py`
+6. `node src/components/auth/review/check.mjs`
+7. Stop the server with Ctrl+C.
 
-1. `node src/components/auth/review/server.mjs --prototype`
-2. In another terminal, `node src/components/auth/review/capture.mjs prototype`; stop the server.
-3. `AUTH_RELEASE_NO_ENV=1 node src/components/auth/review/server.mjs` (PowerShell: set `$env:AUTH_RELEASE_NO_ENV='1'` first).
-4. `node src/components/auth/review/capture.mjs console`
-5. `node src/components/auth/review/metrics.mjs`
-6. `python src/components/auth/review/compress.py`
-7. `node src/components/auth/review/check.mjs`; stop the server.
+The review-only Vite plugin initializes state fixtures and supplies local login/rotation responses; it is never imported into the application or production build. Mock API mode is the default with environment-file loading disabled. Chrome blocks all HTTP(S) requests outside http://127.0.0.1:5390. No real accounts or credentials are used. Profiles, capture metadata and unmodified full-frame captures remain ignored under review/.qa/lock/. This harness exercises the actual React components; it does not substitute prototype markup or reference screenshots.
 
-The capture helper uses the prototype's real Chrome/ANGLE D3D11 driver, with off-origin HTTPS blocked. Browser profiles and raw PNGs stay in ignored `.qa/`. No application endpoints are submitted to. Contact sheets have prototype left and console right, downsampled/palettized to stay under 400 KB; metrics use unmodified full-resolution raw WebGL pixels outside the plate, not those compressed sheets. The five sign-in pairs cover all requested sizes; other state content is intentionally the real application's, with the same shared framing math.
+For success, the actual console handoff is paused at CSS animation positions 0.30/0.75s and iris success values 0.30/0.75; the timeout is held by the review-only transform. This is **not equivalent** to the prototype's coordinated GSAP timeline. That timing discrepancy is included in the measured error, not masked. Command and key-rotation captures show the console's actual workspace/dialog, which remain different from the prototype demo. They are failures against the requested visual target.
 
-Validation: typecheck, lint (existing warnings), all 336 Vitest tests and production build with environment files disabled. The footer test fails with the original separator markup and passes with the fix. Browser check covers mobile signup/back, no punctuation, GPU context loss/restoration and reduced motion with zero WebGL contexts. Viewports emulate devices on the desktop GPU; these are not physical phone/tablet captures.
+Only five Sign in contact sheets plus states above MAE 1.0 are retained. Sheets alone are downsampled, labeled and palette-compressed below 400KB. The JSON includes per-state min/max summaries, plate/outside-plate diagnostics and the twelve largest-error 8x8 tiles for each capture. Region diagnostics do not affect whole-frame metrics.
+
+Known differences and reasons are enumerated in metrics.json. The source of the approved PNGs' bright one-pixel frame perimeter remains unresolved. This is not an authorized design deviation. Neither are missing annotation details, differing layouts or the real-app transition/dialog differences. The requested MAE/SSIM gate has not passed.
+
+Validation: typecheck via `tsc -b`, `npm run lint`, full `npm test`, production `npm run build` with environment files disabled; browser signup/back navigation, GPU context loss/restoration, and reduced motion without allocating WebGL. No prototype, landing, backend or other repository files were changed. Git staging/commit failed because the worktree index.lock is outside the writable workspace and returned Permission denied; changes remain uncommitted.

@@ -17,7 +17,7 @@ import {
   subscribeAuth,
   type AuthSession,
 } from "./utils/authSession";
-import { authReason } from "./utils/authReason";
+import { authReason, recordAuthReason } from "./utils/authReason";
 import { readUrlToken } from "./utils/urlToken";
 
 type Page = "modules" | "jobs";
@@ -34,7 +34,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
   useEffect(() => {
     if (!arrival) return;
     const skip = () => setArrival(false);
-    const target = document.querySelector<HTMLElement>("main h1, main");
+    const target = document.querySelector<HTMLElement>(".main-content h1, .main-content");
     target?.setAttribute("tabindex", "-1");
     target?.focus();
     const timer = window.setTimeout(skip, 1100);
@@ -149,6 +149,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
   };
 
   const handleLogout = () => {
+    recordAuthReason("signed-out");
     clearAuthSession();
   };
 

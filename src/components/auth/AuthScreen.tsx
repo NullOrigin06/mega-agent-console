@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { login, signup, forgotPassword, resetPassword, verifyEmail, resendVerification } from "../../api";
 import { adaptAuthError, type AuthOperation } from "../../api/authContract";
 import { setAuthSession, getAuthSession, type AuthSession } from "../../utils/authSession";
@@ -10,17 +10,18 @@ import { InstrumentPlate } from "./InstrumentPlate";
 import "./auth.css";
 
 type Screen = "login" | "signup" | "forgot-password" | "forgot-sent" | "reset-password" | "reset-done" | "verify-email" | "verify-ok" | "verify-failed" | "verify-sent" | "pending" | "revoked";
-const titles: Record<Screen, string> = { login: "Sign in", signup: "Create account", "forgot-password": "Reset password", "forgot-sent": "Check your email", "reset-password": "New password", "reset-done": "Password updated", "verify-email": "Verifying your email", "verify-ok": "Email verified", "verify-failed": "Link did not work", "verify-sent": "Check your email", pending: "Account not active", revoked: "Access restricted" };
-export function AuthScreen({ onLoginSuccess, initialToken }: { onLoginSuccess: (session: AuthSession) => void; initialToken?: ReturnType<typeof readUrlToken> }) {
+const titles: Record<Screen, string> = { login: "Sign in", signup: "Create account", "forgot-password": "Reset password", "forgot-sent": "Check your email", "reset-password": "New password", "reset-done": "Password updated", "verify-email": "Verifying your email", "verify-ok": "Email verified", "verify-failed": "Link expired", "verify-sent": "Check your email", pending: "Pending approval", revoked: "Access restricted" };
+export function AuthScreen({ onLoginSuccess, initialToken, granted = false }: { granted?: boolean; onLoginSuccess: (session: AuthSession) => void; initialToken?: ReturnType<typeof readUrlToken> }) {
   const [token] = useState(() => initialToken === undefined ? readUrlToken() : initialToken);
   useEffect(() => { if (token) clearUrlToken(); }, [token]);
   const [screen, setScreen] = useState<Screen>(token?.mode ?? requestedAuthMode());
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(() => granted ? getAuthSession()?.email || "" : "");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [reveal, setReveal] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [unverified, setUnverified] = useState(false);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
   const [deadline, setDeadline] = useState(0);
@@ -42,16 +43,16 @@ export function AuthScreen({ onLoginSuccess, initialToken }: { onLoginSuccess: (
   useEffect(() => { if (!deadline) return; const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, [deadline]);
   useEffect(() => { root.current?.querySelector<HTMLElement>(".plate-title")?.focus(); }, [screen]);
   useEffect(() => { if (error) root.current?.querySelector<HTMLElement>('[aria-invalid="true"], [role="alert"]')?.focus(); }, [error, fields]);
-  function move(next: Screen) { clearUrlToken(); setScreen(next); setError(""); setNotice(""); setFields({}); setPassword(""); setConfirm(""); setReveal(false); }
+  function move(next: Screen) { clearUrlToken(); setScreen(next); setError(""); setUnverified(false); setNotice(""); setFields({}); setPassword(""); setConfirm(""); setReveal(false); }
   function wait(seconds: number) { setNow(Date.now()); setDeadline(Date.now() + seconds * 1000); }
   function failure(err: unknown, op: AuthOperation) {
     const result = adaptAuthError(err, op);
     if (result.code === "approval_pending") { setScreen("pending"); setPassword(""); }
-    else if (result.code === "email_unverified") { setScreen("verify-sent"); setPassword(""); wait(30); }
+    else if (result.code === "email_unverified") { setUnverified(true); setError("Your email is not verified. Confirm your address to continue."); setPassword(""); }
     else if (result.code === "account_revoked") { setScreen("revoked"); setPassword(""); }
     else if (result.code === "rate_limited") { setLimited(true); if (op === "verify") setScreen("verify-failed"); wait(result.retrySeconds); setError("Too many attempts. Please wait before trying again."); }
     else if (op === "verify") { setScreen("verify-failed"); setError("This link may have expired or already been used."); }
-    else if (result.code === "invalid_credentials") { setFields({ email: "Check email or password.", password: "Check email or password." }); setError("That email and password did not match. Check both and try again."); }
+    else if (result.code === "invalid_credentials") { setFields({}); setError("That email and password did not match. Check both and try again."); }
     else if (result.code === "artifact_invalid") setError("This link may have expired or already been used. Request a new link.");
     else if (result.code === "invalid_request") setError("Please check your entries and try again. If you already registered, sign in or recover your password.");
     else setError("Unable to complete the request. Please try again.");
@@ -69,10 +70,10 @@ export function AuthScreen({ onLoginSuccess, initialToken }: { onLoginSuccess: (
   }, [screen, busy, limited, cooldown, error]);
   const entry = screen === "login" || screen === "signup";
   const newPassword = screen === "signup" || screen === "reset-password";
-  const mail = entry || screen === "forgot-password" || screen === "verify-failed" || screen === "verify-sent";
+  const mail = entry || screen === "forgot-password" || screen === "verify-failed";
   async function submit(e: React.FormEvent) {
-    e.preventDefault(); if (busy || (limited && cooldown)) return;
-    setError(""); setFields({}); setNotice("");
+    e.preventDefault(); if (granted || busy || (limited && cooldown)) return;
+    setError(""); setUnverified(false); setFields({}); setNotice("");
     const errs: Record<string, string> = {};
     if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = "Enter a valid email address.";
     if ((entry || newPassword) && (!password || (newPassword && password.length < 8))) errs.password = newPassword ? "Use at least 8 characters." : "Enter your password.";
@@ -99,32 +100,41 @@ export function AuthScreen({ onLoginSuccess, initialToken }: { onLoginSuccess: (
   }
   function field(id: string, label: string, value: string, set: (v: string) => void, type = "password") {
     const pw = type === "password";
-    return <div className="cell"><label className="cell-label" htmlFor={id}><span className="cell-index" />{label}</label><div className="cell-well"><input id={id} name={id === "email" ? "username" : id} type={pw && reveal ? "text" : type} value={value} onChange={e => set(e.target.value)} autoComplete={pw ? (newPassword ? "new-password" : "current-password") : entry ? "username" : "email"} autoCapitalize="none" spellCheck={false} readOnly={busy} required aria-invalid={Boolean(fields[id])} aria-describedby={fields[id] ? `${id}-error` : pw && newPassword ? "password-hint" : undefined} />{pw && id === "password" && <button type="button" className="reveal" aria-label={reveal ? "Hide password" : "Show password"} aria-pressed={reveal} onClick={() => setReveal(!reveal)}>{reveal ? "Hide" : "Show"}</button>}<span className="cell-trace" /></div>{fields[id] && <p className="cell-error" id={`${id}-error`}>{fields[id]}</p>}</div>;
+    return <div className="cell"><label className="cell-label" htmlFor={id}><span className="cell-index" />{label}</label><div className="cell-well"><input id={id} name={id === "email" ? "username" : id} type={pw && reveal ? "text" : type} value={value} onChange={e => {set(e.target.value); if (id === "email") setUnverified(false);}} autoComplete={pw ? (newPassword ? "new-password" : "current-password") : entry ? "username" : "email"} autoCapitalize="none" spellCheck={false} readOnly={busy || granted} required aria-invalid={Boolean(fields[id]) || (entry && !unverified && error.startsWith("That email and password"))} aria-describedby={fields[id] ? `${id}-error` : pw && newPassword ? "password-hint" : undefined} />{pw && id === "password" && <button type="button" className="reveal" aria-label={reveal ? "Hide password" : "Show password"} aria-pressed={reveal} onClick={() => setReveal(!reveal)}>{reveal ? "Hide" : "Show"}</button>}<span className="cell-trace" /></div>{pw && id === "password" && newPassword && <p className="cell-hint" id="password-hint">{screen === "signup" ? "At least 8 characters. A passphrase works well." : "At least 8 characters."}</p>}{fields[id] && <p className="cell-error" id={`${id}-error`}>{fields[id]}</p>}</div>;
   }
-  const button = (text: string, action: () => void) => <button type="button" className="plate-link" onClick={action}>{text}</button>;
-  return <div ref={root} className="auth-experience" data-motion={reduced ? "calm" : "full"}>
+  const button = (text: string, action: () => void) => <button disabled={text === "Resend verification" && (busy || Boolean(limited && cooldown))} type="button" className="plate-link" onClick={action}>{text}</button>;
+  const drain = () => <div className="drain" style={{"--drain": cooldown / (screen === "forgot-sent" ? 60 : limited ? 45 : 30)} as React.CSSProperties}><span className="drain-line" aria-hidden="true"><i/></span><span className="drain-label">{screen === "forgot-sent" ? "SEND AGAIN IN" : limited ? "RETRY IN" : "RESEND AVAILABLE IN"} <b className="drain-clock">{String(Math.floor(cooldown / 60)).padStart(2,"0")}:{String(cooldown % 60).padStart(2,"0")}</b><span className="visually-hidden">Try again in {cooldown}s</span></span></div>;
+  const press = (label: string) => <button className="press" type="submit"><span className="press-face"><span className="press-text">{label}</span><span className="press-spinner" aria-hidden="true"/></span><span className="press-bead" aria-hidden="true"/></button>;
+  const note = (code: string, title: string, body: ReactNode, tone="info") => <div className={`note note-${tone}`} role={tone === "alert" ? "alert" : "status"}><span className="note-code" aria-hidden="true">{code}</span><div><p className="note-title">{title}</p><div className="note-body">{body}</div></div></div>;
+  const gauge = (value: string) => {const score=value.length<8?0:value.length<12?1:value.length<16?2:3;return <div className="gauge" data-score={score}><span className="gauge-label">STRENGTH</span><span className="gauge-bar" aria-hidden="true">{[1,2,3,4].map(i=><i key={i} className={`seg${i<=score?" on":""}`}/>)}</span><span className="gauge-value">{score}/4 · {value ? ["TOO SHORT","WEAK","FAIR","GOOD"][score] : "EMPTY"}</span><span className="gauge-hint">{value ? value.length<8?`${8-value.length} more characters needed.`:"Longer passphrases are stronger than symbols.":"Use at least 8 characters."}</span></div>;};
+  return <div ref={root} className="auth-experience" data-still={new URLSearchParams(location.search).has("still") ? "1" : undefined} data-motion={reduced ? "calm" : "full"}>
 
     <header className="masthead"><a href={LANDING_PATH} className="wordmark"><b>MEGA</b><span>Engineering Suite</span></a><button className="tool" aria-pressed={reduced} onClick={() => { const v = !effects; setEffects(v); try { localStorage.setItem("mega:reduce-effects", v ? "1" : "0"); } catch {/* unavailable */ } window.dispatchEvent(new Event("mega:effects")); }}>Reduce effects</button></header>
-    <main className="auth"><InstrumentPlate title={titles[screen]}>
-      {reason && screen === "login" && <p className="note" role="status">{reason === "expired" ? "Your session expired. Sign in again to continue." : "Your session ended because your access key changed or is no longer valid. Sign in again."}</p>}
-      {error && <div className="plate-alert" role="alert" tabIndex={-1}>{error}</div>}
-      <div aria-live="polite">{notice && <p className="note">{notice}</p>}{busy && <p className="plate-copy">Working…</p>}</div>
-      {screen === "pending" && <p className="plate-copy" role="status">Your account is not active and is awaiting administrator access. Contact your workspace administrator. There is no need to register again.</p>}
-      {screen === "revoked" && <p className="plate-copy" role="status">This account cannot sign in at the moment. Contact your workspace administrator to review your access.</p>}
-      {screen === "verify-ok" && <p className="plate-copy" role="status">Your email is confirmed. Sign in to continue. Your workspace may still require administrator approval.</p>}
-      {screen === "reset-done" && <p className="plate-copy" role="status">Password updated, sign in with your new password.</p>}
-      {screen === "forgot-sent" && <p className="plate-copy" role="status">If an account exists for that address, a reset link is on its way.</p>}
-      {screen === "forgot-password" && <p className="plate-copy">If your email matches an account, we will send a reset link.</p>}
-      {screen === "verify-sent" && <p className="plate-copy">Open the verification link in your inbox. Check spam or quarantine folders if it does not arrive.</p>}
-      {(mail || screen === "reset-password" || screen === "forgot-sent") && <form className="plate-form" noValidate onSubmit={submit} aria-busy={busy}>
-        {mail && field("email", entry ? "Email" : "Email address", email, setEmail, "email")}
-        {(entry || screen === "reset-password") && field("password", newPassword ? "New password" : "Password", password, setPassword)}
-        {newPassword && <><p className="cell-hint" id="password-hint">At least 8 characters. A long passphrase works well.</p><div className="gauge" role="status">Strength: {password.length < 8 ? "Too short" : password.length < 12 ? "Fair" : password.length < 16 ? "Good" : "Strong"}</div>{field("confirm", "Confirm password", confirm, setConfirm)}</>}
+    <main className="auth"><InstrumentPlate state={busy ? "authenticating" : limited && cooldown ? "rate-limited" : error ? "auth-failed" : reason ? "session-expired" : ({login:"signin", "forgot-sent":"forgot-sent"} as Record<string,string>)[screen] || screen} granted={granted} title={reason && screen === "login" ? (reason === "signed-out" ? "Signed out" : "Welcome back") : titles[screen]} kicker={limited && cooldown ? "Paused for a moment" : reason === "expired" ? "Sign in to continue" : reason === "signed-out" ? "Sign in again any time" : screen === "signup" ? "Join your workspace" : ["forgot-password", "forgot-sent", "reset-password"].includes(screen) ? "Account recovery" : screen === "reset-done" ? "Sign in to continue" : screen === "verify-sent" ? "One step left" : screen === "verify-ok" ? "Address confirmed" : screen === "verify-failed" ? "Verification" : screen === "pending" ? "Account review" : screen === "revoked" ? "Account status" : "Mega Engineering Suite"}>
+      {reason && screen === "login" && note("NOTE 1", reason === "signed-out" ? "You signed out" : "Your session ended", reason === "signed-out" ? "You signed out of Mega Engineering Suite on this device. Other devices stay signed in until you rotate your key." : "Sessions close after 30 days or when your access key changes. Nothing was lost. Sign in again to continue where you left off.")}
+      {entry && limited && cooldown > 0 && note("HOLD", "Too many attempts", <>For your security, sign-in is paused. You can try again when the timer runs out.{drain()}</>, "hold")}
+      <div aria-live="polite">{notice && <p className="note">{notice}</p>}</div>
+      {screen === "pending" && <><dl className="tb-row tb-status"><div><dt>STATUS</dt><dd><span className="pulse" aria-hidden="true" />Under review</dd></div><div><dt>ACCOUNT</dt><dd className="mono-break">{email}</dd></div></dl><div className="revision" role="status"><span className="rev-tri" aria-hidden="true">B</span><p>An administrator approves new accounts for this workspace. You will get an email when access is granted. There is no need to register again.</p></div><form className="plate-form" onSubmit={e => {e.preventDefault();move("login");}}>{press("Check again")}</form></>}
+      {screen === "revoked" && <>{note("NC-03", "Access is restricted", "This account cannot sign in at the moment. Access may have been revoked or limited by an administrator.", "alert")}<p className="plate-copy">If you think this is a mistake, contact your workspace administrator or <b>support@example.test</b> and mention reference <b>MES-AUTH-403</b>.</p></>}
+      {screen === "verify-ok" && <><div className="awaiting is-ok"><dl className="tb-row"><div><dt>STATUS</dt><dd>Address confirmed</dd></div><div><dt>CHECKED</dt><dd>Link valid</dd></div></dl></div><p className="plate-copy" role="status">Your email is confirmed. Sign in to continue. If your workspace requires approval, an administrator will review the account first.</p><form className="plate-form" onSubmit={e=>{e.preventDefault();move("login");}}>{press("Continue to sign in")}</form></>}
+      {screen === "reset-done" && <>{note("REV", "Password updated", "Your new password is set. For your security you are not signed in automatically.")}<form className="plate-form" onSubmit={e=>{e.preventDefault();move("login");}}>{press("Sign in")}</form></>}
+      {screen === "forgot-sent" && note("NOTE 2", "Check your inbox", "If an account exists for that address, a reset link is on its way. The link works once and expires in 30 minutes.")}
+      {screen === "forgot-password" && <p className="plate-copy">Enter the email you use for Mega. If it matches an account, we will send a reset link.</p>}
+      {screen === "reset-password" && <p className="plate-copy">Choose a new password for <b>your account</b>. You will sign in with it afterwards.</p>}
+      {screen === "verify-failed" && note("NC-02", "This link did not work", "It may have expired or already been used. Enter your email and we will send a fresh link if the address needs one.", "alert")}
+      {screen === "verify-sent" && <><div className="awaiting"><span className="hatch" aria-hidden="true"/><dl className="tb-row"><div><dt>STATUS</dt><dd>Awaiting confirmation</dd></div><div><dt>SENT TO</dt><dd className="mono-break">{email || "your inbox"}</dd></div></dl></div><p className="plate-copy">Open the link we sent to confirm your address. It expires in 24 hours. Check spam or quarantine folders if it does not arrive within a few minutes.</p></>}
+      {(mail || screen === "reset-password" || screen === "forgot-sent" || screen === "verify-sent") && <form className="plate-form" noValidate onSubmit={submit} aria-busy={busy}>
+        {mail && field("email", screen === "signup" ? "Work email" : "Email", email, setEmail, "email")}
+        {(entry || screen === "reset-password") && field("password", screen === "signup" ? "Create password" : newPassword ? "New password" : "Password", password, setPassword)}
+        {newPassword && <>{gauge(password)}{field("confirm", screen === "signup" ? "Confirm password" : "Confirm new password", confirm, setConfirm)}</>}
+        {error && !(entry && limited && cooldown > 0 && !unverified) && <div className="plate-alert" role="alert" tabIndex={-1}>{!unverified && <b>Check email or password. </b>}{error}{unverified && button("Resend verification", async () => { if (busy || (limited && cooldown)) return; setBusy(true); try { await resendVerification(email.trim()); move("verify-sent"); wait(30); } catch (err) { failure(err, "resend"); } finally { setBusy(false); } })}</div>}
+        {entry && !error && <div className="plate-alert" role="alert" />}
         {screen === "login" && <div className="form-row">{button("Forgot password?", () => move("forgot-password"))}</div>}
-        {cooldown > 0 && (limited || !entry) && <div className="drain"><span className="drain-label">Try again in {cooldown}s</span><progress max={60} value={cooldown} aria-label="Cooldown" /></div>}
-        <button className="press" type="submit" disabled={busy || Boolean(cooldown && (limited || !entry))}><span className="press-face">{busy ? "Please wait" : screen === "login" ? "Sign in" : screen === "signup" ? "Create account" : screen === "reset-password" ? "Update password" : screen === "forgot-password" ? "Send reset link" : screen === "forgot-sent" ? "Send again" : "Resend email"}</span></button>
+        {cooldown > 0 && !entry && drain()}
+        <button className="press" type="submit" aria-busy={busy || granted} disabled={busy || Boolean(cooldown && (limited || !entry))}><span className="press-face"><span className="press-text">{granted ? "Access granted" : busy ? "Signing in" : screen === "login" ? "Sign in" : screen === "signup" ? "Create account" : screen === "reset-password" ? "Update password" : screen === "forgot-password" ? "Send reset link" : screen === "forgot-sent" ? "Send again" : screen === "verify-failed" ? "Send a new link" : "Resend email"}</span><span className="press-spinner" aria-hidden="true" /></span><span className="press-bead" aria-hidden="true" /></button>
       </form>}
-      <p className="plate-foot">{screen === "login" ? <>New to Mega? {button("Create an account", () => move("signup"))}<span className="verification-link">{button("Resend verification", () => move("verify-sent"))}</span></> : button("Back to sign in", () => move("login"))}</p>
+      {screen === "reset-password" && error && <p className="plate-foot">{button("Request a new reset link", () => move("forgot-password"))}</p>}
+      {!["reset-password", "reset-done", "verify-ok"].includes(screen) && <p className="plate-foot">{screen === "verify-sent" ? <>Wrong address? {button("Use a different email", () => move("signup"))} · {button("Back to sign in", () => move("login"))}</> : screen === "forgot-password" ? <>Remembered it? {button("Back to sign in", () => move("login"))}</> : ["pending", "revoked"].includes(screen) ? button("Use a different account", () => move("login")) : screen === "signup" ? <>Already registered? {button("Sign in", () => move("login"))}</> : screen === "login" ? <>New to Mega? {button("Create an account", () => move("signup"))}</> : button("Back to sign in", () => move("login"))}</p>}
     </InstrumentPlate></main>
   </div>;
 }

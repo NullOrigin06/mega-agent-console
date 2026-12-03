@@ -7,7 +7,7 @@ try{
  assert.equal(await b.evaluate("document.querySelector('.plate-foot').textContent.includes('·')"),false);
  await b.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent==='Create an account').click()");await b.until("document.querySelector('h1').textContent==='Create account'");
  assert.equal(await b.evaluate("!!document.querySelector('#confirm')"),true);
- await b.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent==='Back to sign in').click()");
+ await b.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent==='Sign in').click()");
  await b.until("document.querySelector('h1').textContent==='Sign in'");
  await b.evaluate("window.loss=__contexts[0].getExtension('WEBGL_lose_context');loss.loseContext()");await b.until("!!document.querySelector('.dossier-sheet')");
  await b.evaluate("loss.restoreContext()");await b.until("document.querySelector('#scene')?.dataset.ready==='1'",400);

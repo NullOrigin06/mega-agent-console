@@ -37,8 +37,10 @@ export async function launch({ swiftshader = process.argv.includes('--swiftshade
   let seq = 0;
   const pending = new Map();
   const issues = [], requests = [], responses = [];
+  const listeners=[];
   ws.addEventListener('message', event => {
     const msg = JSON.parse(event.data);
+    for(const listener of listeners) void listener(msg);
     if (msg.id && pending.has(msg.id)) {
       const { resolve, reject, timer } = pending.get(msg.id);
       pending.delete(msg.id); clearTimeout(timer);
@@ -94,6 +96,6 @@ export async function launch({ swiftshader = process.argv.includes('--swiftshade
   const media = (reduce) => cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduce ? 'reduce' : 'no-preference' }] });
   const navigate = url => cdp('Page.navigate', { url: new URL(url, BASE).href });
   const shot = async () => Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64');
-  return { cdp, evaluate, until, viewport, media, navigate, shot, issues, requests, responses, swiftshader,
+  return { onEvent(fn){listeners.push(fn);}, cdp, evaluate, until, viewport, media, navigate, shot, issues, requests, responses, swiftshader,
     close() { try { ws.close(); } catch {} browser.kill(); } };
 }
