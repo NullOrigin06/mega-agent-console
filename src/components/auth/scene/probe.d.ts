@@ -1,0 +1,2 @@
+export function readSignals(canvas:HTMLCanvasElement, preferences: {saveData:boolean}): {signals:Record<string, unknown>;context:WebGL2RenderingContext|null};
+export function chooseTier(signals:Record<string,unknown>, override?:number): {tier:number;mode:string;reason:string};

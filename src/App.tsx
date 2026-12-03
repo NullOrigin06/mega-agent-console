@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { claimHandoff } from "./utils/handoff";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { JobSummary, ModuleKind } from "./types/engineering";
 import { listJobs, deleteJob, listAgents, getMe, type PairedAgentInfo } from "./api";
@@ -8,6 +9,7 @@ import { JobDetailView } from "./components/jobs/JobDetailView";
 import { ModulesHome } from "./components/modules/ModulesHome";
 import { ModuleWorkspace } from "./components/modules/ModuleWorkspace";
 import { IconLoader } from "./components/common/Icon";
+import { AuthStage } from "./components/auth/AuthStage";
 import { AuthScreen } from "./components/auth/AuthScreen";
 import { LANDING_PATH, shouldShowLanding } from "./utils/landing";
 import {
@@ -16,6 +18,7 @@ import {
   subscribeAuth,
   type AuthSession,
 } from "./utils/authSession";
+import { authReason, recordAuthReason } from "./utils/authReason";
 import { readUrlToken } from "./utils/urlToken";
 
 type Page = "modules" | "jobs";
@@ -25,10 +28,30 @@ const JOBS_QUERY_KEY = ["jobs"] as const;
 const EMPTY_JOBS: JobSummary[] = [];
 const EMPTY_AGENTS: PairedAgentInfo[] = [];
 
-export function App() {
+export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnType<typeof readUrlToken> } = {}) {
+  const [handoff, setHandoff] = useState<string | null>(null);
+  const claimedHandoff = useRef(false);
+  useLayoutEffect(() => { if (!claimedHandoff.current) { claimedHandoff.current=true; setHandoff(claimHandoff()); } }, []);
+  const [tokenFlow, setTokenFlow] = useState(initialToken);
   const queryClient = useQueryClient();
-  const [session, setSession] = useState<AuthSession | null>(() => getAuthSession());
-  const showLanding = shouldShowLanding(Boolean(session));
+  const [arrival, setArrival] = useState(false);
+  useEffect(() => {
+    if (!arrival) return;
+    const skip = () => setArrival(false);
+    const target = document.querySelector<HTMLElement>(".main-content h1, .main-content");
+    target?.setAttribute("tabindex", "-1");
+    target?.focus();
+    const timer = window.setTimeout(skip, 1100);
+    window.addEventListener("keydown", skip);
+    window.addEventListener("pointerdown", skip);
+    return () => {clearTimeout(timer);window.removeEventListener("keydown",skip);window.removeEventListener("pointerdown",skip);};
+  },[arrival]);
+  const [session, setSession] = useState<AuthSession | null>(() => {
+    const stored = getAuthSession();
+    if (!stored && authReason() && !tokenFlow && new URLSearchParams(location.search).get("signin") !== "reset") window.history.replaceState({}, "", `${window.location.pathname}?signin`);
+    return stored;
+  });
+  const showLanding = !tokenFlow && shouldShowLanding(Boolean(session));
   useEffect(() => {
     if (showLanding) window.location.replace(LANDING_PATH);
   }, [showLanding]);
@@ -38,12 +61,13 @@ export function App() {
 
   useEffect(() => {
     return subscribeAuth((newSession) => {
+      if (!newSession && authReason() && !tokenFlow && new URLSearchParams(location.search).get("signin") !== "reset") window.history.replaceState({}, "", `${window.location.pathname}?signin`);
       setSession(newSession);
       if (!newSession) {
         queryClient.removeQueries({ queryKey: JOBS_QUERY_KEY });
       }
     });
-  }, [queryClient]);
+  }, [queryClient, tokenFlow]);
 
   const {
     data: jobs = EMPTY_JOBS,
@@ -54,7 +78,7 @@ export function App() {
   } = useQuery({
     queryKey: JOBS_QUERY_KEY,
     queryFn: listJobs,
-    enabled: Boolean(session),
+    enabled: Boolean(session) && !tokenFlow,
     meta: { errorMessage: "Failed to load jobs" },
     // Poll fast only while something is in flight, so status changes (and the
     // ambient background's job events) arrive promptly; never while hidden.
@@ -69,7 +93,7 @@ export function App() {
   const { data: agents = EMPTY_AGENTS } = useQuery({
     queryKey: ["agents"],
     queryFn: listAgents,
-    enabled: Boolean(session),
+    enabled: Boolean(session) && !tokenFlow,
     refetchInterval: 15000,
   });
 
@@ -79,7 +103,7 @@ export function App() {
   const { data: me } = useQuery({
     queryKey: ["me", session?.userId],
     queryFn: getMe,
-    enabled: Boolean(session),
+    enabled: Boolean(session) && !tokenFlow,
     refetchInterval: 60000,
     refetchIntervalInBackground: false,
     retry: false,
@@ -129,6 +153,7 @@ export function App() {
   };
 
   const handleLogout = () => {
+    recordAuthReason("signed-out");
     clearAuthSession();
   };
 
@@ -137,8 +162,8 @@ export function App() {
   // auto-logs in - the verification email sent during that same signup
   // still needs to work when clicked).
   if (showLanding) return null; // redirecting to the welcome page
-  if (!session || readUrlToken()) {
-    return <AuthScreen onLoginSuccess={setSession} />;
+  if (!session || tokenFlow || new URLSearchParams(location.search).get("signin") === "reset") {
+    return <AuthStage frame={handoff} active success={false}><AuthScreen initialToken={tokenFlow} onLoginSuccess={(next) => {const url = new URL(location.href);url.searchParams.set("signin", "1");window.history.replaceState({}, "", url.pathname + url.search + url.hash);setTokenFlow(null);setPage("modules");setWorkspaceModule(null);setSelectedJobId(null);setSession(next);setArrival(true);}} /></AuthStage>;
   }
 
   let content: React.ReactNode;
@@ -190,6 +215,7 @@ export function App() {
   }
 
   return (
+    <AuthStage frame={handoff} active={arrival} success={arrival}>
     <AppShell
       page={page}
       workspaceModule={workspaceModule}
@@ -212,8 +238,8 @@ export function App() {
     >
       {content}
     </AppShell>
+    </AuthStage>
   );
 }
 
 export default App;
-

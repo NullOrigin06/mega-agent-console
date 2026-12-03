@@ -1,3 +1,4 @@
+import { recordAuthReason } from "./authReason";
 export interface AuthSession {
   userId: string;
   apiKey: string;
@@ -22,6 +23,7 @@ export function getAuthSession(): AuthSession | null {
     if (!raw) return null;
     const session = JSON.parse(raw) as Partial<AuthSession>;
     if (!session.expiresAt || Date.now() > session.expiresAt) {
+      recordAuthReason("expired");
       localStorage.removeItem(AUTH_STORAGE_KEY);
       return null;
     }

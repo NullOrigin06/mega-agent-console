@@ -1,7 +1,59 @@
 {
   "redirects": [
-    { "source": "/welcome.html", "destination": "/landing-next/", "permanent": false },
-    { "source": "/welcome", "destination": "/landing-next/", "permanent": false },
-    { "source": "/landing.html", "destination": "/landing-next/", "permanent": false }
+    {
+      "source": "/welcome.html",
+      "destination": "/landing-next/",
+      "permanent": false
+    },
+    {
+      "source": "/welcome",
+      "destination": "/landing-next/",
+      "permanent": false
+    },
+    {
+      "source": "/landing.html",
+      "destination": "/landing-next/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: https://*.trycloudflare.com http://localhost:5299; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/auth-preview/:path*",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-1PU0DNHO+hNdxfRuQMDkubDHz4sOwn7xnNN2Yq9y8L8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: https://*.trycloudflare.com http://localhost:5299; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    }
   ]
 }

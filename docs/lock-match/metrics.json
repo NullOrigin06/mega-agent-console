@@ -1,0 +1,5251 @@
+{
+  "method": "Whole frame RGB mean absolute difference (0\u00e2\u20ac\u201c255); mean 8\u00c3\u20148 luminance SSIM (population variance, C1=6.5025 C2=58.5225). No pixel masks, crops, alignment or exclusions. Metrics use original full-resolution PNGs. Side-by-sides alone resized and palette compressed.",
+  "excludedRegions": [],
+  "rows": [
+    {
+      "state": "signin",
+      "size": "1440x900",
+      "mae": 0.43414840534979426,
+      "ssim": 0.9735021537713572,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 242352
+        },
+        "outsidePlate": {
+          "mae": 0.5340078786590335,
+          "pixels": 1053648
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 888,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.78125
+        },
+        {
+          "x": 536,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.395833333333336
+        },
+        {
+          "x": 512,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.333333333333336
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.09375
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.84375
+        },
+        {
+          "x": 520,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.78125
+        },
+        {
+          "x": 976,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.510416666666664
+        },
+        {
+          "x": 544,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.427083333333336
+        },
+        {
+          "x": 504,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.28125
+        },
+        {
+          "x": 968,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.197916666666664
+        },
+        {
+          "x": 456,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.177083333333336
+        },
+        {
+          "x": 880,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.145833333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "1440x900-signin.png",
+      "plateBounds": {
+        "x": 456,
+        "y": 236.65625,
+        "width": 528,
+        "height": 458.671875
+      },
+      "consoleSha256": "3a32b7e17c17d18a9acfecebba827c9260e592b680f1e52572ee1a7e4f055967",
+      "approvedSha256": "4234768aaffdf5e83a4efde6ed513d820f73cee8c44726305f7671de6a28bf25",
+      "sideBySideBytes": 151724,
+      "sideBySideSha256": "6fb15037e8c790c6af6042b2011b524c372fed0fc398f3071984578a897c32ab"
+    },
+    {
+      "state": "signup",
+      "size": "1440x900",
+      "mae": 0.5506828703703703,
+      "ssim": 0.9695745209492984,
+      "regions": {
+        "plate": {
+          "mae": 0.38560472918996647,
+          "pixels": 300432
+        },
+        "outsidePlate": {
+          "mae": 0.6004984089484596,
+          "pixels": 995568
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 552,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 62.880208333333336
+        },
+        {
+          "x": 1064,
+          "y": 560,
+          "width": 8,
+          "height": 8,
+          "mae": 61
+        },
+        {
+          "x": 576,
+          "y": 528,
+          "width": 8,
+          "height": 8,
+          "mae": 60.03125
+        },
+        {
+          "x": 592,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 52.682291666666664
+        },
+        {
+          "x": 760,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 52.447916666666664
+        },
+        {
+          "x": 544,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 51.630208333333336
+        },
+        {
+          "x": 704,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 50.208333333333336
+        },
+        {
+          "x": 616,
+          "y": 528,
+          "width": 8,
+          "height": 8,
+          "mae": 50.114583333333336
+        },
+        {
+          "x": 632,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 49.46875
+        },
+        {
+          "x": 568,
+          "y": 528,
+          "width": 8,
+          "height": 8,
+          "mae": 49.395833333333336
+        },
+        {
+          "x": 744,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 48.84375
+        },
+        {
+          "x": 1064,
+          "y": 552,
+          "width": 8,
+          "height": 8,
+          "mae": 48.208333333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 181.640625,
+        "width": 528,
+        "height": 568.703125
+      },
+      "consoleSha256": "f44a79145c94e6891b0109a0fd20fe83824078d0b7448b380dc4ec67476293dd",
+      "approvedSha256": "f8d4f94491d964bafe705f376d4cfc60ed000fc62fc9583483fc0ecd6a8a6e28"
+    },
+    {
+      "state": "forgot",
+      "size": "1440x900",
+      "mae": 0.43531121399176953,
+      "ssim": 0.9734924026265224,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 210672
+        },
+        "outsidePlate": {
+          "mae": 0.5198090654008127,
+          "pixels": 1085328
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 888,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 35.03125
+        },
+        {
+          "x": 536,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.645833333333336
+        },
+        {
+          "x": 512,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.583333333333336
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.34375
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.09375
+        },
+        {
+          "x": 520,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.03125
+        },
+        {
+          "x": 976,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.760416666666664
+        },
+        {
+          "x": 544,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.677083333333336
+        },
+        {
+          "x": 504,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.53125
+        },
+        {
+          "x": 968,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.447916666666664
+        },
+        {
+          "x": 456,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.427083333333336
+        },
+        {
+          "x": 880,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.395833333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 266.75,
+        "width": 528,
+        "height": 398.484375
+      },
+      "consoleSha256": "d271ab7c4b6ed8fe6d9c98a332c2d74defdb4fcb7162f3f6ccb8f47aa9bb8f1d",
+      "approvedSha256": "029aa12f9b24d5bba2ee0deb93ae08e9767ac0b1e5788d512b62d1710f8d8274"
+    },
+    {
+      "state": "forgot-sent",
+      "size": "1440x900",
+      "mae": 0.4669377572016461,
+      "ssim": 0.9726796614911165,
+      "regions": {
+        "plate": {
+          "mae": 0.18346481850131485,
+          "pixels": 217008
+        },
+        "outsidePlate": {
+          "mae": 0.5239501312335958,
+          "pixels": 1078992
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 864,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 64.796875
+        },
+        {
+          "x": 848,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 60.739583333333336
+        },
+        {
+          "x": 840,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 57.28125
+        },
+        {
+          "x": 872,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 55.854166666666664
+        },
+        {
+          "x": 856,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 53.479166666666664
+        },
+        {
+          "x": 832,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 47.161458333333336
+        },
+        {
+          "x": 824,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 42.453125
+        },
+        {
+          "x": 880,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 39.880208333333336
+        },
+        {
+          "x": 824,
+          "y": 456,
+          "width": 8,
+          "height": 8,
+          "mae": 36.744791666666664
+        },
+        {
+          "x": 888,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 35.166666666666664
+        },
+        {
+          "x": 536,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.739583333333336
+        },
+        {
+          "x": 512,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.65625
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 260.15625,
+        "width": 528,
+        "height": 411.6875
+      },
+      "consoleSha256": "75a3febc9b1c92e4ef80f06da9a455a993cfa5913743049003734c8c4c221f5d",
+      "approvedSha256": "35670f9e5cc49bdf2f5bc8e3970a1bfc5e75faa6dce6cac42e9fee3cd2152252"
+    },
+    {
+      "state": "reset",
+      "size": "1440x900",
+      "mae": 0.6682286522633745,
+      "ssim": 0.9680340779733003,
+      "regions": {
+        "plate": {
+          "mae": 1.1460768218969015,
+          "pixels": 265584
+        },
+        "outsidePlate": {
+          "mae": 0.5450659410050569,
+          "pixels": 1030416
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 800,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 82.94791666666667
+        },
+        {
+          "x": 784,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 78.265625
+        },
+        {
+          "x": 824,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 71.93229166666667
+        },
+        {
+          "x": 760,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 69.80729166666667
+        },
+        {
+          "x": 840,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 69.796875
+        },
+        {
+          "x": 544,
+          "y": 384,
+          "width": 8,
+          "height": 8,
+          "mae": 68
+        },
+        {
+          "x": 752,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 66.05208333333333
+        },
+        {
+          "x": 920,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 64.90625
+        },
+        {
+          "x": 744,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 64.88541666666667
+        },
+        {
+          "x": 792,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 64.859375
+        },
+        {
+          "x": 776,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 63.130208333333336
+        },
+        {
+          "x": 832,
+          "y": 360,
+          "width": 8,
+          "height": 8,
+          "mae": 61.09375
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 214.734375,
+        "width": 528,
+        "height": 502.515625
+      },
+      "consoleSha256": "71824976e0d454504a5337fd08786e750762b0b4666a4f89c318b8ea91013fd3",
+      "approvedSha256": "7d419afee3a7dfb01ee402326ef3e2cdef9324762b5d875f8503b224d36589d6"
+    },
+    {
+      "state": "reset-done",
+      "size": "1440x900",
+      "mae": 0.4321900720164609,
+      "ssim": 0.9735062640697606,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 167376
+        },
+        "outsidePlate": {
+          "mae": 0.49628426591436414,
+          "pixels": 1128624
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 888,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 35.03125
+        },
+        {
+          "x": 536,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.645833333333336
+        },
+        {
+          "x": 512,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.583333333333336
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.34375
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.09375
+        },
+        {
+          "x": 520,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.03125
+        },
+        {
+          "x": 976,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.75
+        },
+        {
+          "x": 544,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.677083333333336
+        },
+        {
+          "x": 504,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.53125
+        },
+        {
+          "x": 968,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.447916666666664
+        },
+        {
+          "x": 456,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.427083333333336
+        },
+        {
+          "x": 880,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.395833333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 307.796875,
+        "width": 528,
+        "height": 316.390625
+      },
+      "consoleSha256": "02361a5c6cca69e1e0292129ec55698867e3f49c5d89b2e461c15b0ef5a13b88",
+      "approvedSha256": "698709a85f3f60629faf94607b12173dff708a81ddadc457792d80fdb226f584"
+    },
+    {
+      "state": "verify-sent",
+      "size": "1440x900",
+      "mae": 0.47334902263374484,
+      "ssim": 0.9727486920957791,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 243408
+        },
+        "outsidePlate": {
+          "mae": 0.5828092302937257,
+          "pixels": 1052592
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1104,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 57.822916666666664
+        },
+        {
+          "x": 1064,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 44.484375
+        },
+        {
+          "x": 1056,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 38.234375
+        },
+        {
+          "x": 1088,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 37.739583333333336
+        },
+        {
+          "x": 1072,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 37.697916666666664
+        },
+        {
+          "x": 1104,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 37.333333333333336
+        },
+        {
+          "x": 888,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.916666666666664
+        },
+        {
+          "x": 536,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.489583333333336
+        },
+        {
+          "x": 512,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.40625
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.260416666666664
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.927083333333336
+        },
+        {
+          "x": 520,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.916666666666664
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 235.265625,
+        "width": 528,
+        "height": 461.46875
+      },
+      "consoleSha256": "74a67ef90598c689f669dcb3775fd33df575b79599b42df16f6c44b77ccb1fff",
+      "approvedSha256": "7ea3a8c85eba374c2de19d400e9d99fa58e3d225d35033eb12dedd44fa708c02"
+    },
+    {
+      "state": "verify-ok",
+      "size": "1440x900",
+      "mae": 0.4348307613168724,
+      "ssim": 0.9734967008291233,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 181104
+        },
+        "outsidePlate": {
+          "mae": 0.505464784757203,
+          "pixels": 1114896
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 888,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 35.03125
+        },
+        {
+          "x": 536,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.645833333333336
+        },
+        {
+          "x": 512,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.583333333333336
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.34375
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.09375
+        },
+        {
+          "x": 520,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.03125
+        },
+        {
+          "x": 976,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.760416666666664
+        },
+        {
+          "x": 544,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.677083333333336
+        },
+        {
+          "x": 504,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.53125
+        },
+        {
+          "x": 968,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.447916666666664
+        },
+        {
+          "x": 456,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.427083333333336
+        },
+        {
+          "x": 880,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.395833333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 294.15625,
+        "width": 528,
+        "height": 343.671875
+      },
+      "consoleSha256": "57efbbdd54871e6b05e0b9817ab06bf87c7b95f71c1e02f2de8e65aa4f1c46a5",
+      "approvedSha256": "fa16db5b17c6aa3241631c76213f72e50c82ae567dfe9891e8915430ea1c7883"
+    },
+    {
+      "state": "verify-failed",
+      "size": "1440x900",
+      "mae": 0.43356661522633744,
+      "ssim": 0.9734646947176658,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 232848
+        },
+        "outsidePlate": {
+          "mae": 0.5285249271349095,
+          "pixels": 1063152
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 888,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 35.166666666666664
+        },
+        {
+          "x": 536,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.739583333333336
+        },
+        {
+          "x": 512,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.65625
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.510416666666664
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.177083333333336
+        },
+        {
+          "x": 520,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.166666666666664
+        },
+        {
+          "x": 976,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.875
+        },
+        {
+          "x": 544,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.802083333333336
+        },
+        {
+          "x": 504,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.666666666666664
+        },
+        {
+          "x": 456,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.583333333333336
+        },
+        {
+          "x": 880,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.5625
+        },
+        {
+          "x": 968,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.552083333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 245.203125,
+        "width": 528,
+        "height": 441.578125
+      },
+      "consoleSha256": "45a24354fe7cd30b57480b3d7cf686c7eaaf626dfbad5d9a986ff7d3afb6fa4f",
+      "approvedSha256": "2f5a9c6fcb6ebed6911ca846ffba57ffa721d3be073030fff60aea0a671c7771"
+    },
+    {
+      "state": "pending",
+      "size": "1440x900",
+      "mae": 0.43642541152263375,
+      "ssim": 0.9734541941486979,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 212784
+        },
+        "outsidePlate": {
+          "mae": 0.5221556303944304,
+          "pixels": 1083216
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 888,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 35.166666666666664
+        },
+        {
+          "x": 536,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.739583333333336
+        },
+        {
+          "x": 512,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.65625
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.510416666666664
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.177083333333336
+        },
+        {
+          "x": 520,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.166666666666664
+        },
+        {
+          "x": 976,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.875
+        },
+        {
+          "x": 544,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.802083333333336
+        },
+        {
+          "x": 504,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.666666666666664
+        },
+        {
+          "x": 456,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.583333333333336
+        },
+        {
+          "x": 880,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.5625
+        },
+        {
+          "x": 968,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.552083333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 264.15625,
+        "width": 528,
+        "height": 403.671875
+      },
+      "consoleSha256": "1525de3a1c39a01bd867c7fe4f27c4cabebff2ae41df3de4a9654b763a1edf08",
+      "approvedSha256": "3fcdb2d7bf9d378ec3af758ef3d82bbde5eeb1426e253572e7747489ac7b8eb8"
+    },
+    {
+      "state": "revoked",
+      "size": "1440x900",
+      "mae": 5.28523945473251,
+      "ssim": 0.8760229030850145,
+      "regions": {
+        "plate": {
+          "mae": 18.15293694737746,
+          "pixels": 186384
+        },
+        "outsidePlate": {
+          "mae": 3.1238314275689367,
+          "pixels": 1109616
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 632,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 172.08333333333334
+        },
+        {
+          "x": 680,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 172.078125
+        },
+        {
+          "x": 672,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 171.9375
+        },
+        {
+          "x": 640,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 171.54166666666666
+        },
+        {
+          "x": 624,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 171.19791666666666
+        },
+        {
+          "x": 648,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 171.04166666666666
+        },
+        {
+          "x": 688,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 170.45833333333334
+        },
+        {
+          "x": 696,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 170.38541666666666
+        },
+        {
+          "x": 616,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 170.13541666666666
+        },
+        {
+          "x": 608,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 170.07291666666666
+        },
+        {
+          "x": 664,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 169.78645833333334
+        },
+        {
+          "x": 480,
+          "y": 640,
+          "width": 8,
+          "height": 8,
+          "mae": 169.59895833333334
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "1440x900-revoked.png",
+      "plateBounds": {
+        "x": 456,
+        "y": 289.296875,
+        "width": 528,
+        "height": 353.390625
+      },
+      "consoleSha256": "b28ed4f409af7ecfe5e23e6a284bfe43b4c1d92dc39c9e8bacd444ba457130c3",
+      "approvedSha256": "b740b8b91d91601275923a73f485c697fd4a2b7f3d0d16e1aa28d571fd46dc5d",
+      "sideBySideBytes": 203270,
+      "sideBySideSha256": "79ba8275d4dbb5caa4851f42d10b4ed8ecfe7c984442e84e7b101b388b67b3ca"
+    },
+    {
+      "state": "rate-limited",
+      "size": "1440x900",
+      "mae": 1.635695730452675,
+      "ssim": 0.9345833710053708,
+      "regions": {
+        "plate": {
+          "mae": 4.239079209715425,
+          "pixels": 323664
+        },
+        "outsidePlate": {
+          "mae": 0.7691007360967128,
+          "pixels": 972336
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 648,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 82.60416666666667
+        },
+        {
+          "x": 576,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 79.10416666666667
+        },
+        {
+          "x": 680,
+          "y": 736,
+          "width": 8,
+          "height": 8,
+          "mae": 77.22916666666667
+        },
+        {
+          "x": 544,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 75.9375
+        },
+        {
+          "x": 592,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 67.21354166666667
+        },
+        {
+          "x": 744,
+          "y": 736,
+          "width": 8,
+          "height": 8,
+          "mae": 61.979166666666664
+        },
+        {
+          "x": 656,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 60.598958333333336
+        },
+        {
+          "x": 720,
+          "y": 736,
+          "width": 8,
+          "height": 8,
+          "mae": 59.479166666666664
+        },
+        {
+          "x": 728,
+          "y": 736,
+          "width": 8,
+          "height": 8,
+          "mae": 57.052083333333336
+        },
+        {
+          "x": 624,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 55.947916666666664
+        },
+        {
+          "x": 848,
+          "y": 624,
+          "width": 8,
+          "height": 8,
+          "mae": 54.984375
+        },
+        {
+          "x": 752,
+          "y": 736,
+          "width": 8,
+          "height": 8,
+          "mae": 54.880208333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "1440x900-rate-limited.png",
+      "plateBounds": {
+        "x": 456,
+        "y": 159.96875,
+        "width": 528,
+        "height": 612.0625
+      },
+      "consoleSha256": "ad6c6c8444551eb6d29fb1d6d04edb822b12aa6d777af1d85d84d82195fafbc6",
+      "approvedSha256": "5d3d14a2075cfa1b9beac572151f85cf2f682b0daeeb39351ab8cf058f31afbf",
+      "sideBySideBytes": 169117,
+      "sideBySideSha256": "14d7e741a59259b8e5cbb66f8b01b12a37e14d4db0cc6fac67dd3897da5e7673"
+    },
+    {
+      "state": "session-expired",
+      "size": "1440x900",
+      "mae": 0.5205558127572016,
+      "ssim": 0.9711697550677627,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 306768
+        },
+        "outsidePlate": {
+          "mae": 0.6819839363600585,
+          "pixels": 989232
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1144,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 68.03645833333333
+        },
+        {
+          "x": 1112,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 62.4375
+        },
+        {
+          "x": 1136,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 62.411458333333336
+        },
+        {
+          "x": 1152,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 59.994791666666664
+        },
+        {
+          "x": 1088,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 57.703125
+        },
+        {
+          "x": 1072,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 57.59375
+        },
+        {
+          "x": 1104,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 57.041666666666664
+        },
+        {
+          "x": 1080,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 56.838541666666664
+        },
+        {
+          "x": 1096,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 55.265625
+        },
+        {
+          "x": 1160,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 55.010416666666664
+        },
+        {
+          "x": 1064,
+          "y": 272,
+          "width": 8,
+          "height": 8,
+          "mae": 49.697916666666664
+        },
+        {
+          "x": 688,
+          "y": 136,
+          "width": 8,
+          "height": 8,
+          "mae": 46.791666666666664
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 175.46875,
+        "width": 528,
+        "height": 581.0625
+      },
+      "consoleSha256": "353100499b0fb4cfca4fb2612c0e6ce1a6513c7ad69b3f3f14d40f5417de1a59",
+      "approvedSha256": "c4d090feeedf5cd3b1714f6146282cf40e65af61146f80794a405622cac59519"
+    },
+    {
+      "state": "signed-out",
+      "size": "1440x900",
+      "mae": 0.49153086419753084,
+      "ssim": 0.9718688244256517,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 296208
+        },
+        "outsidePlate": {
+          "mae": 0.63715652855794,
+          "pixels": 999792
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1112,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 50.822916666666664
+        },
+        {
+          "x": 1144,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 50.291666666666664
+        },
+        {
+          "x": 1136,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 45.916666666666664
+        },
+        {
+          "x": 1080,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 45.625
+        },
+        {
+          "x": 1160,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 45.145833333333336
+        },
+        {
+          "x": 1152,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 45.052083333333336
+        },
+        {
+          "x": 1072,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 44.963541666666664
+        },
+        {
+          "x": 1136,
+          "y": 288,
+          "width": 8,
+          "height": 8,
+          "mae": 44.890625
+        },
+        {
+          "x": 1144,
+          "y": 288,
+          "width": 8,
+          "height": 8,
+          "mae": 44.677083333333336
+        },
+        {
+          "x": 1088,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 43.911458333333336
+        },
+        {
+          "x": 1104,
+          "y": 280,
+          "width": 8,
+          "height": 8,
+          "mae": 43.78125
+        },
+        {
+          "x": 1112,
+          "y": 288,
+          "width": 8,
+          "height": 8,
+          "mae": 42.130208333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 185.609375,
+        "width": 528,
+        "height": 560.765625
+      },
+      "consoleSha256": "e7171794b02a628905ea109bef6859745def9551ac07b1f29719b7649406319c",
+      "approvedSha256": "d999d9e12c763645e41e9a4838f79429a8140e6b572a861ecf56f5fe6957b0b4"
+    },
+    {
+      "state": "auth-failed",
+      "size": "1440x900",
+      "mae": 0.7139904835390947,
+      "ssim": 0.9645428179310918,
+      "regions": {
+        "plate": {
+          "mae": 0.8191139822237383,
+          "pixels": 281424
+        },
+        "outsidePlate": {
+          "mae": 0.6848312332770865,
+          "pixels": 1014576
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1224,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 87.265625
+        },
+        {
+          "x": 1240,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 84.72395833333333
+        },
+        {
+          "x": 1232,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 82.27604166666667
+        },
+        {
+          "x": 1128,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 78.75520833333333
+        },
+        {
+          "x": 1216,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 71.71875
+        },
+        {
+          "x": 1208,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 70.40625
+        },
+        {
+          "x": 1080,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 67.73958333333333
+        },
+        {
+          "x": 1168,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 65.44791666666667
+        },
+        {
+          "x": 1136,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 62.505208333333336
+        },
+        {
+          "x": 1088,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 62.421875
+        },
+        {
+          "x": 1072,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 59.3125
+        },
+        {
+          "x": 1192,
+          "y": 400,
+          "width": 8,
+          "height": 8,
+          "mae": 59.223958333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 199.65625,
+        "width": 528,
+        "height": 532.671875
+      },
+      "consoleSha256": "4d1e51a242d2f662e5831584dc3dd6558276170e24e7de57601f229782fa1246",
+      "approvedSha256": "5896cfef7036524863052b1795eaeefeac14bcee5a93bb7042ff21a78814646a"
+    },
+    {
+      "state": "authenticating",
+      "size": "1440x900",
+      "mae": 0.6344691358024691,
+      "ssim": 0.9719290828121504,
+      "regions": {
+        "plate": {
+          "mae": 1.0945484254307785,
+          "pixels": 242352
+        },
+        "outsidePlate": {
+          "mae": 0.5286452401561053,
+          "pixels": 1053648
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 728,
+          "y": 608,
+          "width": 8,
+          "height": 8,
+          "mae": 37.953125
+        },
+        {
+          "x": 696,
+          "y": 608,
+          "width": 8,
+          "height": 8,
+          "mae": 36.145833333333336
+        },
+        {
+          "x": 888,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.3125
+        },
+        {
+          "x": 536,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.895833333333336
+        },
+        {
+          "x": 512,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.864583333333336
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.59375
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.479166666666664
+        },
+        {
+          "x": 520,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.322916666666664
+        },
+        {
+          "x": 976,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.208333333333336
+        },
+        {
+          "x": 544,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.020833333333336
+        },
+        {
+          "x": 456,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.854166666666664
+        },
+        {
+          "x": 968,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.802083333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 456,
+        "y": 236.65625,
+        "width": 528,
+        "height": 458.671875
+      },
+      "consoleSha256": "2914ff248b036c396d45807f7ded7af2360279c94ea65358fb2d0d8e800b3fbe",
+      "approvedSha256": "c6c3a1058b702e45930dfbead9cac6c53e42d03a2fb6b77799fecb2a275d7ff1"
+    },
+    {
+      "state": "rotate-key",
+      "size": "1440x900",
+      "mae": 26.675801697530865,
+      "ssim": 0.7485136988359555,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 26.675801697530865,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 584,
+          "y": 752,
+          "width": 8,
+          "height": 8,
+          "mae": 185.4375
+        },
+        {
+          "x": 560,
+          "y": 816,
+          "width": 8,
+          "height": 8,
+          "mae": 185.4375
+        },
+        {
+          "x": 584,
+          "y": 760,
+          "width": 8,
+          "height": 8,
+          "mae": 185.359375
+        },
+        {
+          "x": 584,
+          "y": 744,
+          "width": 8,
+          "height": 8,
+          "mae": 185.3125
+        },
+        {
+          "x": 552,
+          "y": 824,
+          "width": 8,
+          "height": 8,
+          "mae": 185.30208333333334
+        },
+        {
+          "x": 592,
+          "y": 744,
+          "width": 8,
+          "height": 8,
+          "mae": 185.25
+        },
+        {
+          "x": 560,
+          "y": 824,
+          "width": 8,
+          "height": 8,
+          "mae": 185.21875
+        },
+        {
+          "x": 576,
+          "y": 760,
+          "width": 8,
+          "height": 8,
+          "mae": 185.13541666666666
+        },
+        {
+          "x": 608,
+          "y": 696,
+          "width": 8,
+          "height": 8,
+          "mae": 185.10416666666666
+        },
+        {
+          "x": 616,
+          "y": 672,
+          "width": 8,
+          "height": 8,
+          "mae": 185.08854166666666
+        },
+        {
+          "x": 600,
+          "y": 712,
+          "width": 8,
+          "height": 8,
+          "mae": 185.08854166666666
+        },
+        {
+          "x": 608,
+          "y": 688,
+          "width": 8,
+          "height": 8,
+          "mae": 185.05729166666666
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "1440x900-rotate-key.png",
+      "plateBounds": null,
+      "consoleSha256": "634813cc6bd7cd4a6934746edf6ef052d0349515fd49d0030788653168d32fca",
+      "approvedSha256": "2564a8fdbd2f369aab848aaa09f9962c681627c4112156305a5872cdfecd0ffe",
+      "sideBySideBytes": 36230,
+      "sideBySideSha256": "a4fd33a4f1e63ebb656229fca10f451b69a64e6d72d738e4cdd0f18fa98af976"
+    },
+    {
+      "state": "rotate-key-confirm",
+      "size": "1440x900",
+      "mae": 22.665626543209875,
+      "ssim": 0.775473225322466,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 22.665626543209875,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 560,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 209.92708333333334
+        },
+        {
+          "x": 528,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 209.078125
+        },
+        {
+          "x": 608,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 208.52083333333334
+        },
+        {
+          "x": 592,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 204.26041666666666
+        },
+        {
+          "x": 584,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 202.31770833333334
+        },
+        {
+          "x": 600,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 201.94270833333334
+        },
+        {
+          "x": 576,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 201.015625
+        },
+        {
+          "x": 568,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 200.46354166666666
+        },
+        {
+          "x": 544,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 200.14583333333334
+        },
+        {
+          "x": 536,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 199.44270833333334
+        },
+        {
+          "x": 520,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 197.06770833333334
+        },
+        {
+          "x": 512,
+          "y": 600,
+          "width": 8,
+          "height": 8,
+          "mae": 191.08854166666666
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "1440x900-rotate-key-confirm.png",
+      "plateBounds": null,
+      "consoleSha256": "c9e13290d910bec6846e127fdae784a0b08b31b010574d4e6bd5593e64277916",
+      "approvedSha256": "0008122654a48736d0950533e0f91308fa6fb9fc560d6a2fe6a3e49321398450",
+      "sideBySideBytes": 45438,
+      "sideBySideSha256": "d1f5cac6004645acded4b9118287f3dd22844b9aa13d298a4a10b8aa7bf160d3"
+    },
+    {
+      "state": "success",
+      "size": "1440x900",
+      "mae": 0.7409981995884773,
+      "ssim": 0.9721988879708483,
+      "regions": {
+        "plate": {
+          "mae": 1.4214833606355353,
+          "pixels": 244791
+        },
+        "outsidePlate": {
+          "mae": 0.5825362352618112,
+          "pixels": 1051209
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 600,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.854166666666664
+        },
+        {
+          "x": 832,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.635416666666664
+        },
+        {
+          "x": 608,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.479166666666664
+        },
+        {
+          "x": 824,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.395833333333336
+        },
+        {
+          "x": 616,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.854166666666664
+        },
+        {
+          "x": 816,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.697916666666664
+        },
+        {
+          "x": 624,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.65625
+        },
+        {
+          "x": 640,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.041666666666664
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.71875
+        },
+        {
+          "x": 672,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.708333333333336
+        },
+        {
+          "x": 808,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.59375
+        },
+        {
+          "x": 792,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.572916666666664
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 454.6535949707031,
+        "y": 235.25271606445312,
+        "width": 530.6927490234375,
+        "height": 461.0110778808594
+      },
+      "consoleSha256": "bbec82f87345d84dd2a323647ad2d0f0ed4343fe67f001d703d16d85479fb3a3",
+      "approvedSha256": "0ce9000c494112263b37c541b428a5aeaed6eb4398d5b67ff5784aed3ad9fa2d"
+    },
+    {
+      "state": "success-late",
+      "size": "1440x900",
+      "mae": 9.07209670781893,
+      "ssim": 0.8329305445547551,
+      "regions": {
+        "plate": {
+          "mae": 10.8670315214763,
+          "pixels": 357037
+        },
+        "outsidePlate": {
+          "mae": 8.389579781098936,
+          "pixels": 938963
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 121.23958333333333
+        },
+        {
+          "x": 24,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 120.77604166666667
+        },
+        {
+          "x": 24,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 113.45833333333333
+        },
+        {
+          "x": 32,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 113.45833333333333
+        },
+        {
+          "x": 16,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 113.36458333333333
+        },
+        {
+          "x": 32,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 111.83854166666667
+        },
+        {
+          "x": 16,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 109.41666666666667
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 101.54166666666667
+        },
+        {
+          "x": 24,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 99.52604166666667
+        },
+        {
+          "x": 360,
+          "y": 632,
+          "width": 8,
+          "height": 8,
+          "mae": 98.96875
+        },
+        {
+          "x": 288,
+          "y": 176,
+          "width": 8,
+          "height": 8,
+          "mae": 91.59375
+        },
+        {
+          "x": 328,
+          "y": 184,
+          "width": 8,
+          "height": 8,
+          "mae": 84.50520833333333
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "1440x900-success-late.png",
+      "plateBounds": {
+        "x": 399.2663879394531,
+        "y": 177.51510620117188,
+        "width": 641.46728515625,
+        "height": 557.240478515625
+      },
+      "consoleSha256": "9a1fbea841b693ac3e82d0fe993ef077123aa8f47e95fa7827d646fffbce439f",
+      "approvedSha256": "3f2ff75f39a7267c7bc95aae46d92474b7ea05f2954d3c9a989250eb65e8069a",
+      "sideBySideBytes": 179929,
+      "sideBySideSha256": "58fc925c384f8cae8474edaf92bdfc9b7ec353e31918524d52b71727b11746c8"
+    },
+    {
+      "state": "command",
+      "size": "1440x900",
+      "mae": 18.082124742798353,
+      "ssim": 0.6156677111369885,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 18.082124742798353,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 242.359375
+        },
+        {
+          "x": 24,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 241.45833333333334
+        },
+        {
+          "x": 24,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 226.91666666666666
+        },
+        {
+          "x": 32,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 226.91666666666666
+        },
+        {
+          "x": 16,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 226.71354166666666
+        },
+        {
+          "x": 32,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 223.45833333333334
+        },
+        {
+          "x": 16,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 218.67708333333334
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 203
+        },
+        {
+          "x": 24,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 198.80729166666666
+        },
+        {
+          "x": 360,
+          "y": 632,
+          "width": 8,
+          "height": 8,
+          "mae": 197.16666666666666
+        },
+        {
+          "x": 288,
+          "y": 176,
+          "width": 8,
+          "height": 8,
+          "mae": 183.19270833333334
+        },
+        {
+          "x": 328,
+          "y": 184,
+          "width": 8,
+          "height": 8,
+          "mae": 168.57291666666666
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "1440x900-command.png",
+      "plateBounds": null,
+      "consoleSha256": "8751bd8101dec23db76b6c055436ef6d3d27ed14edd58def82dcb6f2b8b69c67",
+      "approvedSha256": "9d9a734a1c41beda30943924c3f80618a529b2d0ed47e897f0e00b20bde2b22f",
+      "sideBySideBytes": 45872,
+      "sideBySideSha256": "873d5523f179ce5671632fef37fea16c3f167a2ac5a935b06c65bb0202e91ec3"
+    },
+    {
+      "state": "signin",
+      "size": "375x812",
+      "mae": 0.7827268746579091,
+      "ssim": 0.9533763982734363,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 149891
+        },
+        "outsidePlate": {
+          "mae": 1.5415683002498777,
+          "pixels": 154609
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 368,
+          "y": 808,
+          "width": 7,
+          "height": 4,
+          "mae": 47.98809523809524
+        },
+        {
+          "x": 0,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 45.625
+        },
+        {
+          "x": 152,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 42.135416666666664
+        },
+        {
+          "x": 224,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 41.416666666666664
+        },
+        {
+          "x": 176,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 41.166666666666664
+        },
+        {
+          "x": 168,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 41.03125
+        },
+        {
+          "x": 192,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.958333333333336
+        },
+        {
+          "x": 256,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.916666666666664
+        },
+        {
+          "x": 136,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.875
+        },
+        {
+          "x": 216,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.75
+        },
+        {
+          "x": 208,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.625
+        },
+        {
+          "x": 184,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.395833333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "375x812-signin.png",
+      "plateBounds": {
+        "x": 16,
+        "y": 207.65625,
+        "width": 343,
+        "height": 436.671875
+      },
+      "consoleSha256": "867b9319d19733f194348b30db725529e389f72ee6ef2e691e18086bb78069fe",
+      "approvedSha256": "154eb4623c8a20f0cc6ba4b9137a73daa475f8f8205732e04274a557f97c05ed",
+      "sideBySideBytes": 84125,
+      "sideBySideSha256": "df059095097949ff0c6e059bd959720d2dff3ad4b86ec1ab63fc12ede891a2f0"
+    },
+    {
+      "state": "signup",
+      "size": "375x812",
+      "mae": 1.1111143951833606,
+      "ssim": 0.9429943558993147,
+      "regions": {
+        "plate": {
+          "mae": 0.6229437713973027,
+          "pixels": 187621
+        },
+        "outsidePlate": {
+          "mae": 1.8947544041273454,
+          "pixels": 116879
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 240,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 57.979166666666664
+        },
+        {
+          "x": 192,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 54.380208333333336
+        },
+        {
+          "x": 280,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 53.421875
+        },
+        {
+          "x": 288,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 53.286458333333336
+        },
+        {
+          "x": 248,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 50.0625
+        },
+        {
+          "x": 88,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 48.15625
+        },
+        {
+          "x": 168,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 46.953125
+        },
+        {
+          "x": 296,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 46.9375
+        },
+        {
+          "x": 368,
+          "y": 808,
+          "width": 7,
+          "height": 4,
+          "mae": 46.452380952380956
+        },
+        {
+          "x": 272,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 45.734375
+        },
+        {
+          "x": 112,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 45.177083333333336
+        },
+        {
+          "x": 184,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 44.84375
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "375x812-signup.png",
+      "plateBounds": {
+        "x": 16,
+        "y": 152.640625,
+        "width": 343,
+        "height": 546.703125
+      },
+      "consoleSha256": "36b02460d0b1d29b130ccede5e6e2907595087059fd321eb25e6e706b909f57a",
+      "approvedSha256": "b97bf3788469859eae44ba74ebab368394e75ad5da437db259d683fc86b49f51",
+      "sideBySideBytes": 75162,
+      "sideBySideSha256": "ca0dbb841309e844cf30b05c997a9b79c913eb2fc08dad88a47744b60ca9f8ff"
+    },
+    {
+      "state": "pending",
+      "size": "375x812",
+      "mae": 0.800063492063492,
+      "ssim": 0.9529888722383856,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 138229
+        },
+        "outsidePlate": {
+          "mae": 1.4651943714377933,
+          "pixels": 166271
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 368,
+          "y": 808,
+          "width": 7,
+          "height": 4,
+          "mae": 48.023809523809526
+        },
+        {
+          "x": 0,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 45.71875
+        },
+        {
+          "x": 152,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 42.239583333333336
+        },
+        {
+          "x": 224,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 41.479166666666664
+        },
+        {
+          "x": 176,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 41.333333333333336
+        },
+        {
+          "x": 168,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 41.1875
+        },
+        {
+          "x": 192,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 41.083333333333336
+        },
+        {
+          "x": 256,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 41
+        },
+        {
+          "x": 136,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.947916666666664
+        },
+        {
+          "x": 216,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.864583333333336
+        },
+        {
+          "x": 208,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.791666666666664
+        },
+        {
+          "x": 184,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.479166666666664
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 16,
+        "y": 224.65625,
+        "width": 343,
+        "height": 402.671875
+      },
+      "consoleSha256": "f8b257bbca2922d64df1c1053ea4f922ec2ec6e2e04fa6a55e8d6506f7c94e1e",
+      "approvedSha256": "8529f5da51d500ad4c96b63b6fb324d56fb825d0a11c3c3e1b5155b3844a9b51"
+    },
+    {
+      "state": "success",
+      "size": "375x812",
+      "mae": 1.7590804597701148,
+      "ssim": 0.9481500899090547,
+      "regions": {
+        "plate": {
+          "mae": 1.8874666701983014,
+          "pixels": 151016
+        },
+        "outsidePlate": {
+          "mae": 1.632758680600801,
+          "pixels": 153484
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 152,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 41.25
+        },
+        {
+          "x": 176,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.458333333333336
+        },
+        {
+          "x": 224,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.333333333333336
+        },
+        {
+          "x": 168,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.239583333333336
+        },
+        {
+          "x": 184,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.104166666666664
+        },
+        {
+          "x": 192,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 40.072916666666664
+        },
+        {
+          "x": 256,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 39.8125
+        },
+        {
+          "x": 160,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 39.635416666666664
+        },
+        {
+          "x": 240,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 39.5
+        },
+        {
+          "x": 136,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 39.4375
+        },
+        {
+          "x": 208,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 39.4375
+        },
+        {
+          "x": 200,
+          "y": 808,
+          "width": 8,
+          "height": 4,
+          "mae": 39.208333333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "375x812-success.png",
+      "plateBounds": {
+        "x": 15.125350952148438,
+        "y": 206.32003784179688,
+        "width": 344.74932861328125,
+        "height": 438.8988952636719
+      },
+      "consoleSha256": "f13ddd887a7686d8fca9f91879288d746d3af708474a2b065d4131b4a964f713",
+      "approvedSha256": "3fbfbe1eb46b21193817f7aada0022b7a277d7664a6ee79f0eecb0112e4c796a",
+      "sideBySideBytes": 116298,
+      "sideBySideSha256": "62d49ff271de5503a7eb84b60107b8a32db5f8042441858cb3d9840db51d8b1e"
+    },
+    {
+      "state": "signin",
+      "size": "768x1024",
+      "mae": 0.4912431504991319,
+      "ssim": 0.9716348718479354,
+      "regions": {
+        "plate": {
+          "mae": 1.399807386503617e-06,
+          "pixels": 238128
+        },
+        "outsidePlate": {
+          "mae": 0.7045890600834573,
+          "pixels": 548304
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 760,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 21.109375
+        },
+        {
+          "x": 760,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 19.984375
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 19.572916666666668
+        },
+        {
+          "x": 0,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 19.15625
+        },
+        {
+          "x": 456,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 18.65625
+        },
+        {
+          "x": 464,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 18.182291666666668
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 18.026041666666668
+        },
+        {
+          "x": 256,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 17.880208333333332
+        },
+        {
+          "x": 480,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 17.598958333333332
+        },
+        {
+          "x": 496,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 17.489583333333332
+        },
+        {
+          "x": 488,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 17.46875
+        },
+        {
+          "x": 440,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 17.34375
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "768x1024-signin.png",
+      "plateBounds": {
+        "x": 120,
+        "y": 302.078125,
+        "width": 528,
+        "height": 451.828125
+      },
+      "consoleSha256": "b1f59c749a87f246bdb7137af31a991e9e4b6c1ac2bbd7b2b7ebc0978d5097e3",
+      "approvedSha256": "0bb616e99765a39223aab49f0914c38bdc00fcc5bef4240dce93cf013e46c5f5",
+      "sideBySideBytes": 172894,
+      "sideBySideSha256": "d1052e7294072909565a636b2dd207ff0376cc6ae0eb1ce22acacadec0a044c0"
+    },
+    {
+      "state": "signup",
+      "size": "768x1024",
+      "mae": 0.6384925842285156,
+      "ssim": 0.9674798919716033,
+      "regions": {
+        "plate": {
+          "mae": 0.3929929869100992,
+          "pixels": 296208
+        },
+        "outsidePlate": {
+          "mae": 0.7868307821186505,
+          "pixels": 490224
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 424,
+          "y": 536,
+          "width": 8,
+          "height": 8,
+          "mae": 52.671875
+        },
+        {
+          "x": 208,
+          "y": 536,
+          "width": 8,
+          "height": 8,
+          "mae": 52.161458333333336
+        },
+        {
+          "x": 232,
+          "y": 584,
+          "width": 8,
+          "height": 8,
+          "mae": 49.869791666666664
+        },
+        {
+          "x": 232,
+          "y": 536,
+          "width": 8,
+          "height": 8,
+          "mae": 41.927083333333336
+        },
+        {
+          "x": 416,
+          "y": 536,
+          "width": 8,
+          "height": 8,
+          "mae": 40.880208333333336
+        },
+        {
+          "x": 256,
+          "y": 584,
+          "width": 8,
+          "height": 8,
+          "mae": 39.963541666666664
+        },
+        {
+          "x": 216,
+          "y": 536,
+          "width": 8,
+          "height": 8,
+          "mae": 37.416666666666664
+        },
+        {
+          "x": 288,
+          "y": 536,
+          "width": 8,
+          "height": 8,
+          "mae": 37.119791666666664
+        },
+        {
+          "x": 256,
+          "y": 536,
+          "width": 8,
+          "height": 8,
+          "mae": 36.744791666666664
+        },
+        {
+          "x": 392,
+          "y": 536,
+          "width": 8,
+          "height": 8,
+          "mae": 36.317708333333336
+        },
+        {
+          "x": 296,
+          "y": 536,
+          "width": 8,
+          "height": 8,
+          "mae": 35.859375
+        },
+        {
+          "x": 240,
+          "y": 584,
+          "width": 8,
+          "height": 8,
+          "mae": 35.765625
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 120,
+        "y": 247.0625,
+        "width": 528,
+        "height": 561.859375
+      },
+      "consoleSha256": "173cd9632990fbfadb10e225bbdb54b165edb7dd5c1ef8453c96a7ffa8cb8f90",
+      "approvedSha256": "475026140717bb9f187657cbd45e3a62606c8dee596a651882004a7c226354de"
+    },
+    {
+      "state": "pending",
+      "size": "768x1024",
+      "mae": 0.49519644843207467,
+      "ssim": 0.971481848261825,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 209616
+        },
+        "outsidePlate": {
+          "mae": 0.6751517526097288,
+          "pixels": 576816
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 760,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 21.145833333333332
+        },
+        {
+          "x": 760,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 20.09375
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 19.692708333333332
+        },
+        {
+          "x": 0,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 19.213541666666668
+        },
+        {
+          "x": 456,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 18.744791666666668
+        },
+        {
+          "x": 464,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 18.213541666666668
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 18.130208333333332
+        },
+        {
+          "x": 256,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 17.958333333333332
+        },
+        {
+          "x": 480,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 17.65625
+        },
+        {
+          "x": 496,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 17.53125
+        },
+        {
+          "x": 488,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 17.520833333333332
+        },
+        {
+          "x": 440,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 17.494791666666668
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 120,
+        "y": 329.578125,
+        "width": 528,
+        "height": 396.828125
+      },
+      "consoleSha256": "ec95fa194fa7d41b4c267b745ed3fcf35f9e4c4e5ac8b74ba3ae073a185d62cf",
+      "approvedSha256": "7174d9f1ba9e00b21e72f0e58f77cdc6284e3a422c4c0b7d80be610e5ab6d67e"
+    },
+    {
+      "state": "success",
+      "size": "768x1024",
+      "mae": 0.9359410603841146,
+      "ssim": 0.9691381430827294,
+      "regions": {
+        "plate": {
+          "mae": 1.4389371451642787,
+          "pixels": 241074
+        },
+        "outsidePlate": {
+          "mae": 0.7135930281882116,
+          "pixels": 545358
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 760,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 20.901041666666668
+        },
+        {
+          "x": 760,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 20.869791666666668
+        },
+        {
+          "x": 0,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 20.536458333333332
+        },
+        {
+          "x": 192,
+          "y": 384,
+          "width": 8,
+          "height": 8,
+          "mae": 20.489583333333332
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 20.432291666666668
+        },
+        {
+          "x": 216,
+          "y": 368,
+          "width": 8,
+          "height": 8,
+          "mae": 19.510416666666668
+        },
+        {
+          "x": 200,
+          "y": 368,
+          "width": 8,
+          "height": 8,
+          "mae": 18.145833333333332
+        },
+        {
+          "x": 264,
+          "y": 368,
+          "width": 8,
+          "height": 8,
+          "mae": 18.135416666666668
+        },
+        {
+          "x": 528,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 17.401041666666668
+        },
+        {
+          "x": 536,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 17.359375
+        },
+        {
+          "x": 256,
+          "y": 1016,
+          "width": 8,
+          "height": 8,
+          "mae": 17.348958333333332
+        },
+        {
+          "x": 544,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 17.046875
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 118.65359497070312,
+        "y": 300.6955261230469,
+        "width": 530.6927490234375,
+        "height": 454.1324768066406
+      },
+      "consoleSha256": "7cd37878dbb330a20d191557febfbeac155c54d42c12fac37dc5e7f47debd856",
+      "approvedSha256": "37ca57344dee7fa2068d6f1b9264f895fed046a04640f9df0c8ace38ba190d11"
+    },
+    {
+      "state": "signin",
+      "size": "1366x768",
+      "mae": 0.49487745546608103,
+      "ssim": 0.9705624205982033,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 225456
+        },
+        "outsidePlate": {
+          "mae": 0.6303421916584105,
+          "pixels": 823632
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1360,
+          "y": 368,
+          "width": 6,
+          "height": 8,
+          "mae": 26.291666666666668
+        },
+        {
+          "x": 1360,
+          "y": 344,
+          "width": 6,
+          "height": 8,
+          "mae": 26.145833333333332
+        },
+        {
+          "x": 1360,
+          "y": 376,
+          "width": 6,
+          "height": 8,
+          "mae": 26.020833333333332
+        },
+        {
+          "x": 1360,
+          "y": 392,
+          "width": 6,
+          "height": 8,
+          "mae": 25.979166666666668
+        },
+        {
+          "x": 1360,
+          "y": 400,
+          "width": 6,
+          "height": 8,
+          "mae": 25.930555555555557
+        },
+        {
+          "x": 1360,
+          "y": 384,
+          "width": 6,
+          "height": 8,
+          "mae": 25.875
+        },
+        {
+          "x": 1360,
+          "y": 408,
+          "width": 6,
+          "height": 8,
+          "mae": 25.854166666666668
+        },
+        {
+          "x": 1360,
+          "y": 328,
+          "width": 6,
+          "height": 8,
+          "mae": 25.8125
+        },
+        {
+          "x": 1360,
+          "y": 320,
+          "width": 6,
+          "height": 8,
+          "mae": 25.770833333333332
+        },
+        {
+          "x": 1360,
+          "y": 456,
+          "width": 6,
+          "height": 8,
+          "mae": 25.76388888888889
+        },
+        {
+          "x": 1360,
+          "y": 304,
+          "width": 6,
+          "height": 8,
+          "mae": 25.625
+        },
+        {
+          "x": 1360,
+          "y": 352,
+          "width": 6,
+          "height": 8,
+          "mae": 25.625
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "1366x768-signin.png",
+      "plateBounds": {
+        "x": 419,
+        "y": 188.65625,
+        "width": 528,
+        "height": 426.671875
+      },
+      "consoleSha256": "77ce211967af15daf4dae6d410c8b404e140efbbef2a1aae4ed10f3c7868eee3",
+      "approvedSha256": "496cd08f773c69af2e7459e0a9a52856bbb4b5605121003fdac3ea32ac374c58",
+      "sideBySideBytes": 144880,
+      "sideBySideSha256": "6bcf84db19b1b8b08707a917186b046f66546feb863ccc725573948360fc3b5d"
+    },
+    {
+      "state": "signup",
+      "size": "1366x768",
+      "mae": 0.6304860348544005,
+      "ssim": 0.9663414120477494,
+      "regions": {
+        "plate": {
+          "mae": 0.4103570622425371,
+          "pixels": 283536
+        },
+        "outsidePlate": {
+          "mae": 0.7120147727826893,
+          "pixels": 765552
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1024,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 64.640625
+        },
+        {
+          "x": 1024,
+          "y": 488,
+          "width": 8,
+          "height": 8,
+          "mae": 59.458333333333336
+        },
+        {
+          "x": 1024,
+          "y": 472,
+          "width": 8,
+          "height": 8,
+          "mae": 57.421875
+        },
+        {
+          "x": 512,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 56.197916666666664
+        },
+        {
+          "x": 728,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 54.229166666666664
+        },
+        {
+          "x": 520,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 52.776041666666664
+        },
+        {
+          "x": 720,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 51.578125
+        },
+        {
+          "x": 584,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 51.125
+        },
+        {
+          "x": 712,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 51.09375
+        },
+        {
+          "x": 704,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 50.661458333333336
+        },
+        {
+          "x": 560,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 50.619791666666664
+        },
+        {
+          "x": 616,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 48.640625
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 419,
+        "y": 133.640625,
+        "width": 528,
+        "height": 536.703125
+      },
+      "consoleSha256": "1a4adae7873ef8580961956dbce4c2b226a1d28251729aae4105261ba8ce4d5c",
+      "approvedSha256": "027929afb4adc29a8593f9b16ceab97a0ce4d2b69c8c4d4d958ff0f7b48cbe5c"
+    },
+    {
+      "state": "pending",
+      "size": "1366x768",
+      "mae": 0.49752197464210185,
+      "ssim": 0.9704896311540018,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 199056
+        },
+        "outsidePlate": {
+          "mae": 0.614029040475339,
+          "pixels": 850032
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1360,
+          "y": 368,
+          "width": 6,
+          "height": 8,
+          "mae": 26.291666666666668
+        },
+        {
+          "x": 1360,
+          "y": 344,
+          "width": 6,
+          "height": 8,
+          "mae": 26.145833333333332
+        },
+        {
+          "x": 1360,
+          "y": 376,
+          "width": 6,
+          "height": 8,
+          "mae": 26.020833333333332
+        },
+        {
+          "x": 1360,
+          "y": 392,
+          "width": 6,
+          "height": 8,
+          "mae": 25.979166666666668
+        },
+        {
+          "x": 1360,
+          "y": 400,
+          "width": 6,
+          "height": 8,
+          "mae": 25.9375
+        },
+        {
+          "x": 1360,
+          "y": 384,
+          "width": 6,
+          "height": 8,
+          "mae": 25.875
+        },
+        {
+          "x": 1360,
+          "y": 408,
+          "width": 6,
+          "height": 8,
+          "mae": 25.86111111111111
+        },
+        {
+          "x": 1360,
+          "y": 328,
+          "width": 6,
+          "height": 8,
+          "mae": 25.8125
+        },
+        {
+          "x": 1360,
+          "y": 320,
+          "width": 6,
+          "height": 8,
+          "mae": 25.770833333333332
+        },
+        {
+          "x": 1360,
+          "y": 456,
+          "width": 6,
+          "height": 8,
+          "mae": 25.76388888888889
+        },
+        {
+          "x": 1360,
+          "y": 304,
+          "width": 6,
+          "height": 8,
+          "mae": 25.625
+        },
+        {
+          "x": 1360,
+          "y": 352,
+          "width": 6,
+          "height": 8,
+          "mae": 25.625
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 419,
+        "y": 213.15625,
+        "width": 528,
+        "height": 377.671875
+      },
+      "consoleSha256": "72372dccdd78d2a614ede5cc9fa60c931ab4e6813c67753b0d6e35b873fb4db8",
+      "approvedSha256": "970bf7d492fd5f243d04095e42fb4bfc9b9bc428c65873aaaf8e5197a6bcdab2"
+    },
+    {
+      "state": "success",
+      "size": "1366x768",
+      "mae": 0.8638754168700179,
+      "ssim": 0.9691324114311094,
+      "regions": {
+        "plate": {
+          "mae": 1.4942968728279462,
+          "pixels": 227799
+        },
+        "outsidePlate": {
+          "mae": 0.6890168990452813,
+          "pixels": 821289
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1360,
+          "y": 368,
+          "width": 6,
+          "height": 8,
+          "mae": 26.041666666666668
+        },
+        {
+          "x": 1360,
+          "y": 400,
+          "width": 6,
+          "height": 8,
+          "mae": 25.777777777777775
+        },
+        {
+          "x": 1360,
+          "y": 344,
+          "width": 6,
+          "height": 8,
+          "mae": 25.715277777777775
+        },
+        {
+          "x": 1360,
+          "y": 384,
+          "width": 6,
+          "height": 8,
+          "mae": 25.625
+        },
+        {
+          "x": 1360,
+          "y": 0,
+          "width": 6,
+          "height": 8,
+          "mae": 25.520833333333332
+        },
+        {
+          "x": 1360,
+          "y": 392,
+          "width": 6,
+          "height": 8,
+          "mae": 25.48611111111111
+        },
+        {
+          "x": 1360,
+          "y": 408,
+          "width": 6,
+          "height": 8,
+          "mae": 25.48611111111111
+        },
+        {
+          "x": 1360,
+          "y": 456,
+          "width": 6,
+          "height": 8,
+          "mae": 25.472222222222225
+        },
+        {
+          "x": 1360,
+          "y": 376,
+          "width": 6,
+          "height": 8,
+          "mae": 25.465277777777775
+        },
+        {
+          "x": 1360,
+          "y": 352,
+          "width": 6,
+          "height": 8,
+          "mae": 25.340277777777775
+        },
+        {
+          "x": 1360,
+          "y": 328,
+          "width": 6,
+          "height": 8,
+          "mae": 25.305555555555557
+        },
+        {
+          "x": 1360,
+          "y": 304,
+          "width": 6,
+          "height": 8,
+          "mae": 25.277777777777775
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 417.6535949707031,
+        "y": 187.35061645507812,
+        "width": 530.6927490234375,
+        "height": 428.8478698730469
+      },
+      "consoleSha256": "cbecba5cf535a516c331ac34441ddaee447d5a1f75ba57a577cc8c3c0a8b8965",
+      "approvedSha256": "5507d8f0151b41ad815a74aca0b9f08043df67f6935aacfeae7f27b64b5539c2"
+    },
+    {
+      "state": "signin",
+      "size": "1920x1080",
+      "mae": 0.35831516846707817,
+      "ssim": 0.978603505490757,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 242352
+        },
+        "outsidePlate": {
+          "mae": 0.40573550569520533,
+          "pixels": 1831248
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1912,
+          "y": 1072,
+          "width": 8,
+          "height": 8,
+          "mae": 22.177083333333332
+        },
+        {
+          "x": 1912,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 22.171875
+        },
+        {
+          "x": 0,
+          "y": 1072,
+          "width": 8,
+          "height": 8,
+          "mae": 21.895833333333332
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 20.411458333333332
+        },
+        {
+          "x": 1912,
+          "y": 552,
+          "width": 8,
+          "height": 8,
+          "mae": 19.6875
+        },
+        {
+          "x": 1912,
+          "y": 472,
+          "width": 8,
+          "height": 8,
+          "mae": 19.59375
+        },
+        {
+          "x": 1912,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 19.59375
+        },
+        {
+          "x": 1912,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 19.53125
+        },
+        {
+          "x": 1912,
+          "y": 528,
+          "width": 8,
+          "height": 8,
+          "mae": 19.421875
+        },
+        {
+          "x": 1912,
+          "y": 584,
+          "width": 8,
+          "height": 8,
+          "mae": 19.395833333333332
+        },
+        {
+          "x": 1912,
+          "y": 456,
+          "width": 8,
+          "height": 8,
+          "mae": 19.390625
+        },
+        {
+          "x": 1912,
+          "y": 504,
+          "width": 8,
+          "height": 8,
+          "mae": 19.375
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": "1920x1080-signin.png",
+      "plateBounds": {
+        "x": 696,
+        "y": 326.65625,
+        "width": 528,
+        "height": 458.671875
+      },
+      "consoleSha256": "5d13d3941fb3a5af88f04cd478a3d47aaca5d3208b4ede60cc675d3e1d08d42c",
+      "approvedSha256": "aff215382709de50d4c8c4eda1cdaaed8b779068ffe59e4b01a71a0f165ad23e",
+      "sideBySideBytes": 155327,
+      "sideBySideSha256": "e28fb77cbe506d92f004701052e8ec55628e0c888a197795d691ffbe12be3b88"
+    },
+    {
+      "state": "signup",
+      "size": "1920x1080",
+      "mae": 0.4322138631687243,
+      "ssim": 0.9760109480225202,
+      "regions": {
+        "plate": {
+          "mae": 0.38564134313255577,
+          "pixels": 300432
+        },
+        "outsidePlate": {
+          "mae": 0.4401047541274525,
+          "pixels": 1773168
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1304,
+          "y": 648,
+          "width": 8,
+          "height": 8,
+          "mae": 58.098958333333336
+        },
+        {
+          "x": 792,
+          "y": 568,
+          "width": 8,
+          "height": 8,
+          "mae": 51.895833333333336
+        },
+        {
+          "x": 816,
+          "y": 616,
+          "width": 8,
+          "height": 8,
+          "mae": 49.5625
+        },
+        {
+          "x": 1304,
+          "y": 640,
+          "width": 8,
+          "height": 8,
+          "mae": 46.630208333333336
+        },
+        {
+          "x": 1000,
+          "y": 568,
+          "width": 8,
+          "height": 8,
+          "mae": 46.520833333333336
+        },
+        {
+          "x": 784,
+          "y": 568,
+          "width": 8,
+          "height": 8,
+          "mae": 42.088541666666664
+        },
+        {
+          "x": 872,
+          "y": 568,
+          "width": 8,
+          "height": 8,
+          "mae": 40.71875
+        },
+        {
+          "x": 808,
+          "y": 616,
+          "width": 8,
+          "height": 8,
+          "mae": 40.25
+        },
+        {
+          "x": 832,
+          "y": 568,
+          "width": 8,
+          "height": 8,
+          "mae": 38.796875
+        },
+        {
+          "x": 1008,
+          "y": 568,
+          "width": 8,
+          "height": 8,
+          "mae": 38.71875
+        },
+        {
+          "x": 1304,
+          "y": 632,
+          "width": 8,
+          "height": 8,
+          "mae": 37.125
+        },
+        {
+          "x": 968,
+          "y": 568,
+          "width": 8,
+          "height": 8,
+          "mae": 37.036458333333336
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 696,
+        "y": 271.640625,
+        "width": 528,
+        "height": 568.703125
+      },
+      "consoleSha256": "2d80a42928d02ad280542a4b946a9314805fe76ca1d9e78045545423a47051c3",
+      "approvedSha256": "c7ef857e486ff44abccf2b687544bbabd68e2e6f28a2fefa0c47766ee54f71cd"
+    },
+    {
+      "state": "pending",
+      "size": "1920x1080",
+      "mae": 0.3594992605452675,
+      "ssim": 0.9785867621328853,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 212784
+        },
+        "outsidePlate": {
+          "mae": 0.4006079411756276,
+          "pixels": 1860816
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1912,
+          "y": 1072,
+          "width": 8,
+          "height": 8,
+          "mae": 22.177083333333332
+        },
+        {
+          "x": 1912,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 22.171875
+        },
+        {
+          "x": 0,
+          "y": 1072,
+          "width": 8,
+          "height": 8,
+          "mae": 21.901041666666668
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 20.458333333333332
+        },
+        {
+          "x": 1912,
+          "y": 552,
+          "width": 8,
+          "height": 8,
+          "mae": 19.6875
+        },
+        {
+          "x": 1912,
+          "y": 472,
+          "width": 8,
+          "height": 8,
+          "mae": 19.59375
+        },
+        {
+          "x": 1912,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 19.59375
+        },
+        {
+          "x": 1912,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 19.53125
+        },
+        {
+          "x": 1912,
+          "y": 528,
+          "width": 8,
+          "height": 8,
+          "mae": 19.421875
+        },
+        {
+          "x": 1912,
+          "y": 584,
+          "width": 8,
+          "height": 8,
+          "mae": 19.401041666666668
+        },
+        {
+          "x": 1912,
+          "y": 456,
+          "width": 8,
+          "height": 8,
+          "mae": 19.390625
+        },
+        {
+          "x": 1912,
+          "y": 504,
+          "width": 8,
+          "height": 8,
+          "mae": 19.375
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 696,
+        "y": 354.15625,
+        "width": 528,
+        "height": 403.671875
+      },
+      "consoleSha256": "4ec915cf616522333c7e84f2bea53dd299473b8782696729917bb944a38f9e63",
+      "approvedSha256": "017c450ecac11b1cfcb692fe3c7c14879e8ec760a60260e41837319bee850f5d"
+    },
+    {
+      "state": "success",
+      "size": "1920x1080",
+      "mae": 0.5417574909979423,
+      "ssim": 0.9780006731174012,
+      "regions": {
+        "plate": {
+          "mae": 1.435677782271407,
+          "pixels": 244791
+        },
+        "outsidePlate": {
+          "mae": 0.42210385739206957,
+          "pixels": 1828809
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1912,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 22.171875
+        },
+        {
+          "x": 1912,
+          "y": 1072,
+          "width": 8,
+          "height": 8,
+          "mae": 22.166666666666668
+        },
+        {
+          "x": 0,
+          "y": 1072,
+          "width": 8,
+          "height": 8,
+          "mae": 21.984375
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 20.833333333333332
+        },
+        {
+          "x": 744,
+          "y": 384,
+          "width": 8,
+          "height": 8,
+          "mae": 20.239583333333332
+        },
+        {
+          "x": 1912,
+          "y": 552,
+          "width": 8,
+          "height": 8,
+          "mae": 19.53125
+        },
+        {
+          "x": 1912,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 19.494791666666668
+        },
+        {
+          "x": 1912,
+          "y": 472,
+          "width": 8,
+          "height": 8,
+          "mae": 19.453125
+        },
+        {
+          "x": 1912,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 19.28125
+        },
+        {
+          "x": 1912,
+          "y": 528,
+          "width": 8,
+          "height": 8,
+          "mae": 19.161458333333332
+        },
+        {
+          "x": 1912,
+          "y": 456,
+          "width": 8,
+          "height": 8,
+          "mae": 19.140625
+        },
+        {
+          "x": 1912,
+          "y": 504,
+          "width": 8,
+          "height": 8,
+          "mae": 19.078125
+        }
+      ],
+      "excludedRegions": [],
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sideBySide": null,
+      "plateBounds": {
+        "x": 694.653564453125,
+        "y": 325.2527160644531,
+        "width": 530.69287109375,
+        "height": 461.0110778808594
+      },
+      "consoleSha256": "2a9520c32ec6e1a0ed2a04d6c58da0a49880979f69d787e8f5e5d963911fc5a6",
+      "approvedSha256": "519df6b4c8d0b499a1dc44bf836f1cc2c9379b89abd7ce44dd77bf22bae2434c"
+    }
+  ],
+  "productionTransition": {
+    "method": "Full viewport RGB MAE and 8x8 luminance SSIM. Whole-frame rows retain the real workspace versus prototype placeholder. Overlay rows exclude only the underlying workspace rendering layer (full viewport), by hiding #command in the reference and auth-stage siblings in console, over the same #05070b matte. No auth overlay, scene, annotation, plate or perimeter pixels are cropped/masked. Both unmodified composited frames and isolated-layer frames are shown side by side. Browser-clock instrumentation and offline network fixtures; shipped locked prototype reference.",
+    "rows": [
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.1,
+        "sideBySide": "1440x900-transition-overlay-0.1.png",
+        "mae": 0.551068158436214,
+        "ssim": 0.9668348458184202,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.551068158436214,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 1024,
+            "y": 464,
+            "width": 8,
+            "height": 8,
+            "mae": 63.40625
+          },
+          {
+            "x": 1024,
+            "y": 424,
+            "width": 8,
+            "height": 8,
+            "mae": 61.473958333333336
+          },
+          {
+            "x": 1024,
+            "y": 456,
+            "width": 8,
+            "height": 8,
+            "mae": 57.489583333333336
+          },
+          {
+            "x": 1024,
+            "y": 448,
+            "width": 8,
+            "height": 8,
+            "mae": 57.380208333333336
+          },
+          {
+            "x": 1024,
+            "y": 416,
+            "width": 8,
+            "height": 8,
+            "mae": 53.052083333333336
+          },
+          {
+            "x": 1024,
+            "y": 480,
+            "width": 8,
+            "height": 8,
+            "mae": 50.651041666666664
+          },
+          {
+            "x": 1024,
+            "y": 504,
+            "width": 8,
+            "height": 8,
+            "mae": 48.380208333333336
+          },
+          {
+            "x": 1024,
+            "y": 496,
+            "width": 8,
+            "height": 8,
+            "mae": 48.177083333333336
+          },
+          {
+            "x": 1024,
+            "y": 432,
+            "width": 8,
+            "height": 8,
+            "mae": 47.651041666666664
+          },
+          {
+            "x": 1024,
+            "y": 472,
+            "width": 8,
+            "height": 8,
+            "mae": 46.713541666666664
+          },
+          {
+            "x": 688,
+            "y": 192,
+            "width": 8,
+            "height": 8,
+            "mae": 39.786458333333336
+          },
+          {
+            "x": 1024,
+            "y": 488,
+            "width": 8,
+            "height": 8,
+            "mae": 39.078125
+          }
+        ],
+        "consoleSha256": "50311bb1adbe715976ceee75e0610e1ea6c8b7e7572dde3749d9f801e0a7b059",
+        "approvedSha256": "842a6601acaba55e779d4745c2fe59038e4e402e263c2f281ec10d3707e34922",
+        "sideBySideBytes": 156661,
+        "sideBySideSha256": "c9bac3d0c51d089050b43da6788e3e565e5e7f8146515a68a71dede0ef403a2b"
+      },
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.3,
+        "sideBySide": "1440x900-transition-overlay-0.3.png",
+        "mae": 0.7409981995884773,
+        "ssim": 0.9721988879708483,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.7409981995884773,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 600,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.854166666666664
+          },
+          {
+            "x": 832,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.635416666666664
+          },
+          {
+            "x": 608,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.479166666666664
+          },
+          {
+            "x": 824,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.395833333333336
+          },
+          {
+            "x": 616,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.854166666666664
+          },
+          {
+            "x": 816,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.697916666666664
+          },
+          {
+            "x": 624,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.65625
+          },
+          {
+            "x": 640,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.041666666666664
+          },
+          {
+            "x": 464,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.71875
+          },
+          {
+            "x": 672,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.708333333333336
+          },
+          {
+            "x": 808,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.59375
+          },
+          {
+            "x": 792,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.572916666666664
+          }
+        ],
+        "consoleSha256": "bbec82f87345d84dd2a323647ad2d0f0ed4343fe67f001d703d16d85479fb3a3",
+        "approvedSha256": "0ce9000c494112263b37c541b428a5aeaed6eb4398d5b67ff5784aed3ad9fa2d",
+        "sideBySideBytes": 142025,
+        "sideBySideSha256": "1a9fae5da01d4347f84506b1014ea2075b189e815e4d745a36a4389e0e84cd0d"
+      },
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.5,
+        "sideBySide": "1440x900-transition-overlay-0.5.png",
+        "mae": 0.4567736625514403,
+        "ssim": 0.9742974027478023,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.4567736625514403,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 480,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.322916666666664
+          },
+          {
+            "x": 672,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.854166666666668
+          },
+          {
+            "x": 528,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.833333333333332
+          },
+          {
+            "x": 688,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.677083333333332
+          },
+          {
+            "x": 872,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.677083333333332
+          },
+          {
+            "x": 720,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.59375
+          },
+          {
+            "x": 856,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.59375
+          },
+          {
+            "x": 920,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.541666666666668
+          },
+          {
+            "x": 464,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.520833333333332
+          },
+          {
+            "x": 600,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.489583333333332
+          },
+          {
+            "x": 768,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.479166666666668
+          },
+          {
+            "x": 640,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.458333333333332
+          }
+        ],
+        "consoleSha256": "183b73dec6cd64f7d81f008bbd8172895826f99acd98b8198f64af505584d473",
+        "approvedSha256": "17164ea774bff55a4e2d6e6b94395f7da53e3d3a1a8bb95d79429743b6d0e731",
+        "sideBySideBytes": 138390,
+        "sideBySideSha256": "1df26ffa79d6c260a3c1c8918ae4ddd0747355cd6e6d9e6eb2e8fcc76b4598e8"
+      },
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.7,
+        "sideBySide": "1440x900-transition-overlay-0.7.png",
+        "mae": 0.12332201646090535,
+        "ssim": 0.9820047040778944,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.12332201646090535,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 0,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 12.854166666666666
+          },
+          {
+            "x": 1432,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 12.739583333333334
+          },
+          {
+            "x": 1352,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 10
+          },
+          {
+            "x": 1336,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.979166666666666
+          },
+          {
+            "x": 152,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.916666666666666
+          },
+          {
+            "x": 1280,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.90625
+          },
+          {
+            "x": 80,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.895833333333334
+          },
+          {
+            "x": 1312,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.854166666666666
+          },
+          {
+            "x": 72,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.833333333333334
+          },
+          {
+            "x": 1320,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.833333333333334
+          },
+          {
+            "x": 1328,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.833333333333334
+          },
+          {
+            "x": 96,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.8125
+          }
+        ],
+        "consoleSha256": "b30353bcd7b1f82be1713987995dbe7ef49e7e63dc55fec21349cb17f1e155e9",
+        "approvedSha256": "b27a26a7f9111c377974f11a023186b5ab52b751de342a56327b44e2ccadd10e",
+        "sideBySideBytes": 109257,
+        "sideBySideSha256": "be75340a7fa6519b83b1a9748255e8842b1085bf9bd7b1cf9aa7568bc48f4be0"
+      },
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.9,
+        "sideBySide": "1440x900-transition-overlay-0.9.png",
+        "mae": 0.009868569958847736,
+        "ssim": 0.9995481463419813,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.009868569958847736,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [],
+        "consoleSha256": "231ee38400ac565802bf696144f740c635fa7649faa8136381dfc4b039a05fb9",
+        "approvedSha256": "5a9ce2f8a2fe2d079d4208f161be93753176d9cfeb829c5aa4e3d8c4602da5d7",
+        "sideBySideBytes": 23781,
+        "sideBySideSha256": "941e636f9c9487d7e21f41e2265c1d530f11be6e758d98dde4f70a5139068b7b"
+      }
+    ],
+    "wholeFrameRows": [
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.1,
+        "sideBySide": "1440x900-transition-0.1.png",
+        "mae": 0.551068158436214,
+        "ssim": 0.9668348458184202,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.551068158436214,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 1024,
+            "y": 464,
+            "width": 8,
+            "height": 8,
+            "mae": 63.40625
+          },
+          {
+            "x": 1024,
+            "y": 424,
+            "width": 8,
+            "height": 8,
+            "mae": 61.473958333333336
+          },
+          {
+            "x": 1024,
+            "y": 456,
+            "width": 8,
+            "height": 8,
+            "mae": 57.489583333333336
+          },
+          {
+            "x": 1024,
+            "y": 448,
+            "width": 8,
+            "height": 8,
+            "mae": 57.380208333333336
+          },
+          {
+            "x": 1024,
+            "y": 416,
+            "width": 8,
+            "height": 8,
+            "mae": 53.052083333333336
+          },
+          {
+            "x": 1024,
+            "y": 480,
+            "width": 8,
+            "height": 8,
+            "mae": 50.651041666666664
+          },
+          {
+            "x": 1024,
+            "y": 504,
+            "width": 8,
+            "height": 8,
+            "mae": 48.380208333333336
+          },
+          {
+            "x": 1024,
+            "y": 496,
+            "width": 8,
+            "height": 8,
+            "mae": 48.177083333333336
+          },
+          {
+            "x": 1024,
+            "y": 432,
+            "width": 8,
+            "height": 8,
+            "mae": 47.651041666666664
+          },
+          {
+            "x": 1024,
+            "y": 472,
+            "width": 8,
+            "height": 8,
+            "mae": 46.713541666666664
+          },
+          {
+            "x": 688,
+            "y": 192,
+            "width": 8,
+            "height": 8,
+            "mae": 39.786458333333336
+          },
+          {
+            "x": 1024,
+            "y": 488,
+            "width": 8,
+            "height": 8,
+            "mae": 39.078125
+          }
+        ],
+        "consoleSha256": "50311bb1adbe715976ceee75e0610e1ea6c8b7e7572dde3749d9f801e0a7b059",
+        "approvedSha256": "842a6601acaba55e779d4745c2fe59038e4e402e263c2f281ec10d3707e34922",
+        "sideBySideBytes": 156661,
+        "sideBySideSha256": "c9bac3d0c51d089050b43da6788e3e565e5e7f8146515a68a71dede0ef403a2b"
+      },
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.3,
+        "sideBySide": "1440x900-transition-0.3.png",
+        "mae": 0.7409981995884773,
+        "ssim": 0.9721988879708483,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.7409981995884773,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 600,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.854166666666664
+          },
+          {
+            "x": 832,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.635416666666664
+          },
+          {
+            "x": 608,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.479166666666664
+          },
+          {
+            "x": 824,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.395833333333336
+          },
+          {
+            "x": 616,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.854166666666664
+          },
+          {
+            "x": 816,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.697916666666664
+          },
+          {
+            "x": 624,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.65625
+          },
+          {
+            "x": 640,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.041666666666664
+          },
+          {
+            "x": 464,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.71875
+          },
+          {
+            "x": 672,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.708333333333336
+          },
+          {
+            "x": 808,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.59375
+          },
+          {
+            "x": 792,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.572916666666664
+          }
+        ],
+        "consoleSha256": "bbec82f87345d84dd2a323647ad2d0f0ed4343fe67f001d703d16d85479fb3a3",
+        "approvedSha256": "0ce9000c494112263b37c541b428a5aeaed6eb4398d5b67ff5784aed3ad9fa2d",
+        "sideBySideBytes": 142025,
+        "sideBySideSha256": "61073e60034f070f85d80e9e66fdd7d589e32c92a2e91d36027a4fe92b152bf6"
+      },
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.5,
+        "sideBySide": "1440x900-transition-0.5.png",
+        "mae": 0.4567736625514403,
+        "ssim": 0.9742974027478023,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.4567736625514403,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 480,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.322916666666664
+          },
+          {
+            "x": 672,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.854166666666668
+          },
+          {
+            "x": 528,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.833333333333332
+          },
+          {
+            "x": 688,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.677083333333332
+          },
+          {
+            "x": 872,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.677083333333332
+          },
+          {
+            "x": 720,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.59375
+          },
+          {
+            "x": 856,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.59375
+          },
+          {
+            "x": 920,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.541666666666668
+          },
+          {
+            "x": 464,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.520833333333332
+          },
+          {
+            "x": 600,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.489583333333332
+          },
+          {
+            "x": 768,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.479166666666668
+          },
+          {
+            "x": 640,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.458333333333332
+          }
+        ],
+        "consoleSha256": "183b73dec6cd64f7d81f008bbd8172895826f99acd98b8198f64af505584d473",
+        "approvedSha256": "17164ea774bff55a4e2d6e6b94395f7da53e3d3a1a8bb95d79429743b6d0e731",
+        "sideBySideBytes": 138390,
+        "sideBySideSha256": "1df26ffa79d6c260a3c1c8918ae4ddd0747355cd6e6d9e6eb2e8fcc76b4598e8"
+      },
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.7,
+        "sideBySide": "1440x900-transition-0.7.png",
+        "mae": 5.732548868312757,
+        "ssim": 0.8687023873698934,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 5.732548868312757,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 32,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 77.046875
+          },
+          {
+            "x": 24,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 76.78125
+          },
+          {
+            "x": 24,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 72.16666666666667
+          },
+          {
+            "x": 32,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 72.16666666666667
+          },
+          {
+            "x": 16,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 72.10416666666667
+          },
+          {
+            "x": 32,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 71.0625
+          },
+          {
+            "x": 16,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 69.58333333333333
+          },
+          {
+            "x": 16,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 64.5625
+          },
+          {
+            "x": 24,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 63.239583333333336
+          },
+          {
+            "x": 360,
+            "y": 632,
+            "width": 8,
+            "height": 8,
+            "mae": 62.645833333333336
+          },
+          {
+            "x": 288,
+            "y": 176,
+            "width": 8,
+            "height": 8,
+            "mae": 58.463541666666664
+          },
+          {
+            "x": 328,
+            "y": 184,
+            "width": 8,
+            "height": 8,
+            "mae": 53.515625
+          }
+        ],
+        "consoleSha256": "e709feacbe5c1efe6bbbcd92c631dfbdeb8fd40a348ea3779a5436113753a638",
+        "approvedSha256": "6472077ffc2bfda3dff00818bbfcfc88ccc7dd578b33ecf1e52589a40f662193",
+        "sideBySideBytes": 194931,
+        "sideBySideSha256": "2115ceb3f4391e4a61a1ac9e8d31aab018ebe51025da295d1961808880da43ce"
+      },
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.9,
+        "sideBySide": "1440x900-transition-0.9.png",
+        "mae": 17.028140946502056,
+        "ssim": 0.7005779430813566,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 17.028140946502056,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 32,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 231.80208333333334
+          },
+          {
+            "x": 24,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 230.91666666666666
+          },
+          {
+            "x": 24,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 217.04166666666666
+          },
+          {
+            "x": 32,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 217.04166666666666
+          },
+          {
+            "x": 16,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 216.83854166666666
+          },
+          {
+            "x": 32,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 213.69791666666666
+          },
+          {
+            "x": 16,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 209.14583333333334
+          },
+          {
+            "x": 16,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 194.14583333333334
+          },
+          {
+            "x": 24,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 190.14583333333334
+          },
+          {
+            "x": 360,
+            "y": 632,
+            "width": 8,
+            "height": 8,
+            "mae": 188.41666666666666
+          },
+          {
+            "x": 288,
+            "y": 176,
+            "width": 8,
+            "height": 8,
+            "mae": 175.27604166666666
+          },
+          {
+            "x": 328,
+            "y": 184,
+            "width": 8,
+            "height": 8,
+            "mae": 161.28125
+          }
+        ],
+        "consoleSha256": "64cd25234e19bb960fe70366c6a329a36b0da513a95bcb966030025598afc912",
+        "approvedSha256": "b44aec221a47b24201fd8af32543ed9016b77ae24dc7eef8981a875b884fabab",
+        "sideBySideBytes": 107942,
+        "sideBySideSha256": "2902f70006286cee29b53781cd520f89b6a3f20390012adaaf5ac265591c3a23"
+      }
+    ],
+    "gatePassed": true
+  },
+  "generatedAt": "2026-12-03T04:33:07.857455+00:00",
+  "gatePassed": false,
+  "validation": {
+    "typecheck": "npx tsc -b passed",
+    "lint": "0 errors, 6 warnings",
+    "vitest": "356 tests / 45 files passed",
+    "landing": "30 tests passed; geometry verifier passed; hardware browser check passed (47 repeated scroll frames, calm hashes, context recovery, switch, native activation and fallbacks); corrected stale calm-pointer expectation to retain the existing cursor glow",
+    "productionBuild": "AUTH_RELEASE_NO_ENV=1 VITE_API_MODE=real npm run build passed; production key guard passed; landing built and copied with scripts/build-landing-handoff.mjs",
+    "journey": "Unchanged node journey.mjs --base http://127.0.0.1:5400: 70 pass / 1 fail (verify health: checker blocks verification POST). Offline network-fixtured unchanged assertions: 71 pass / 0 fail. No backend writes.",
+    "transition": "5/5 common-matte auth-overlay samples below MAE 1.5; unmasked whole-frame rows and PNGs retained."
+  },
+  "authorizedDeviations": [
+    {
+      "candidate": "rotate-key dialog uses the real in-app modal",
+      "status": "pending owner decision"
+    },
+    {
+      "candidate": "command uses the real Command Center beneath the transition",
+      "status": "pending owner decision"
+    },
+    {
+      "candidate": "8-character guidance preserves backend minimum instead of prototype 10",
+      "status": "pending owner decision"
+    },
+    {
+      "candidate": "reset account placeholder uses your account instead of a fixture identity",
+      "status": "pending owner decision"
+    },
+    {
+      "candidate": "restricted account directs users to their workspace administrator instead of support@example.test",
+      "status": "pending owner decision"
+    }
+  ],
+  "remainingDifferences": {
+    "success": "Fixed the opaque auth-stage background that blocked the real workspace; removed opacity CSS lag during opening. All five auth-overlay comparisons pass MAE <1.5. Only the underlying full-viewport workspace layer is excluded using common-matte captures; no overlay pixels are excluded. Whole-frame comparisons and isolated-layer side-by-sides are retained. See productionTransition.method and wholeFrameRows.",
+    "fixtureCoverage": "37 static fixture captures are distinct from the production bundle transition and browser journeys. State fixtures still rewrite screen/API values; no scene or transition formulas are rewritten.",
+    "layouts": "Revoked and HOLD layouts, mobile success, rotate dialogs and command remain above the MAE 1.5 gate. Other rows retain smaller rasterization/annotation/perimeter differences. These are unresolved, not approved.",
+    "landing": "Direct source repair applied: BFCache reconnect/refresh; mode/context invalidation; 60s refresh; 90s activation freshness limit; skipped paths clear storage. Native navigation does no capture. Bundle rebuilt and replaced.",
+    "commits": "No commits requested or created; pre-existing uncommitted changes retained."
+  }
+}
