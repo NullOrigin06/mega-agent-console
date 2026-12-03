@@ -1,0 +1,8 @@
+.mega-app .equipment-art{--art-ground:#17232d;--art-reflection:.11;--art-shadow-opacity:.5;--art-line:#9eafb8;--art-key:#fbfff6;--art-rim:#cfae77;--art-steel:#97afb9}
+.mega-app[data-theme=light] .equipment-art{--art-ground:#bbbdb7;--art-reflection:.035;--art-shadow-opacity:.23;--art-line:#4c6069;--art-key:#f7fcff;--art-rim:#b28a50;--art-steel:#8faab8}
+.mega-app .equipment-art .draft{opacity:.22}
+.mega-app .equipment-art .pointer-key{transform:translate(calc((var(--light-x,.35) - .35)*100px),calc((var(--light-y,.3) - .3)*65px));opacity:.18}
+.mega-app .equipment-art .sweep{opacity:0;transform:translateX(-500px)}
+.mega-app .app-module-card:hover .equipment-art .pointer-key,.mega-app .app-module-card:focus-within .equipment-art .pointer-key{opacity:.3}
+.mega-app[data-motion=off] .equipment-art .pointer-key{transform:none;opacity:.18}
+@media(prefers-reduced-motion:reduce){.mega-app .equipment-art *{animation:none!important;transition:none!important}.mega-app .equipment-art .pointer-key{transform:none;opacity:.18}}

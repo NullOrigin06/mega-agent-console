@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Heat Exchanger",
+    "source": "Job model · job-1005",
+    "controls": [
+      "Solid view",
+      "Pause rotation",
+      "Reset view",
+      "Close"
+    ]
+  },
+  {
+    "name": "Heat Exchanger (detailed)",
+    "source": "Reference model · illustrative equipment, independent of job output",
+    "controls": [
+      "Assemble",
+      "X-ray view",
+      "Pause rotation",
+      "Reset view",
+      "Close"
+    ]
+  },
+  {
+    "name": "General Arrangement",
+    "source": "Job model · job-1006",
+    "controls": [
+      "Cutaway view",
+      "Hide labels",
+      "Pause rotation",
+      "Reset view",
+      "Close"
+    ]
+  },
+  {
+    "name": "Shop Tank",
+    "source": "Reference model · illustrative equipment, independent of job output",
+    "controls": [
+      "X-ray view",
+      "Pause rotation",
+      "Reset view",
+      "Close"
+    ]
+  },
+  {
+    "name": "Site Tank",
+    "source": "Reference model · illustrative equipment, independent of job output",
+    "controls": [
+      "X-ray view",
+      "Pause rotation",
+      "Reset view",
+      "Close"
+    ]
+  }
+]
