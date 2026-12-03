@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { claimHandoff } from "./utils/handoff";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { JobSummary, ModuleKind } from "./types/engineering";
 import { listJobs, deleteJob, listAgents, getMe, type PairedAgentInfo } from "./api";
@@ -28,6 +29,9 @@ const EMPTY_JOBS: JobSummary[] = [];
 const EMPTY_AGENTS: PairedAgentInfo[] = [];
 
 export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnType<typeof readUrlToken> } = {}) {
+  const [handoff, setHandoff] = useState<string | null>(null);
+  const claimedHandoff = useRef(false);
+  useLayoutEffect(() => { if (!claimedHandoff.current) { claimedHandoff.current=true; setHandoff(claimHandoff()); } }, []);
   const [tokenFlow, setTokenFlow] = useState(initialToken);
   const queryClient = useQueryClient();
   const [arrival, setArrival] = useState(false);
@@ -44,7 +48,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
   },[arrival]);
   const [session, setSession] = useState<AuthSession | null>(() => {
     const stored = getAuthSession();
-    if (!stored && authReason() && !tokenFlow) window.history.replaceState({}, "", `${window.location.pathname}?signin`);
+    if (!stored && authReason() && !tokenFlow && new URLSearchParams(location.search).get("signin") !== "reset") window.history.replaceState({}, "", `${window.location.pathname}?signin`);
     return stored;
   });
   const showLanding = !tokenFlow && shouldShowLanding(Boolean(session));
@@ -57,7 +61,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
 
   useEffect(() => {
     return subscribeAuth((newSession) => {
-      if (!newSession && authReason() && !tokenFlow) window.history.replaceState({}, "", `${window.location.pathname}?signin`);
+      if (!newSession && authReason() && !tokenFlow && new URLSearchParams(location.search).get("signin") !== "reset") window.history.replaceState({}, "", `${window.location.pathname}?signin`);
       setSession(newSession);
       if (!newSession) {
         queryClient.removeQueries({ queryKey: JOBS_QUERY_KEY });
@@ -158,8 +162,8 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
   // auto-logs in - the verification email sent during that same signup
   // still needs to work when clicked).
   if (showLanding) return null; // redirecting to the welcome page
-  if (!session || tokenFlow) {
-    return <AuthStage active success={false}><AuthScreen initialToken={tokenFlow} onLoginSuccess={(next) => {setTokenFlow(null);setPage("modules");setWorkspaceModule(null);setSelectedJobId(null);setSession(next);setArrival(true);}} /></AuthStage>;
+  if (!session || tokenFlow || new URLSearchParams(location.search).get("signin") === "reset") {
+    return <AuthStage frame={handoff} active success={false}><AuthScreen initialToken={tokenFlow} onLoginSuccess={(next) => {const url = new URL(location.href);url.searchParams.set("signin", "1");window.history.replaceState({}, "", url.pathname + url.search + url.hash);setTokenFlow(null);setPage("modules");setWorkspaceModule(null);setSelectedJobId(null);setSession(next);setArrival(true);}} /></AuthStage>;
   }
 
   let content: React.ReactNode;
@@ -211,7 +215,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
   }
 
   return (
-    <AuthStage active={arrival} success={arrival}>
+    <AuthStage frame={handoff} active={arrival} success={arrival}>
     <AppShell
       page={page}
       workspaceModule={workspaceModule}

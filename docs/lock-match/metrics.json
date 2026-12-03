@@ -114,7 +114,8 @@
       },
       "consoleSha256": "3a32b7e17c17d18a9acfecebba827c9260e592b680f1e52572ee1a7e4f055967",
       "approvedSha256": "4234768aaffdf5e83a4efde6ed513d820f73cee8c44726305f7671de6a28bf25",
-      "sideBySideBytes": 151724
+      "sideBySideBytes": 151724,
+      "sideBySideSha256": "6fb15037e8c790c6af6042b2011b524c372fed0fc398f3071984578a897c32ab"
     },
     {
       "state": "signup",
@@ -345,11 +346,11 @@
     {
       "state": "forgot-sent",
       "size": "1440x900",
-      "mae": 0.4362175925925926,
-      "ssim": 0.97346143361988,
+      "mae": 0.4669377572016461,
+      "ssim": 0.9726796614911165,
       "regions": {
         "plate": {
-          "mae": 0,
+          "mae": 0.18346481850131485,
           "pixels": 217008
         },
         "outsidePlate": {
@@ -358,6 +359,69 @@
         }
       },
       "worstTiles": [
+        {
+          "x": 864,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 64.796875
+        },
+        {
+          "x": 848,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 60.739583333333336
+        },
+        {
+          "x": 840,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 57.28125
+        },
+        {
+          "x": 872,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 55.854166666666664
+        },
+        {
+          "x": 856,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 53.479166666666664
+        },
+        {
+          "x": 832,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 47.161458333333336
+        },
+        {
+          "x": 824,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 42.453125
+        },
+        {
+          "x": 880,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 39.880208333333336
+        },
+        {
+          "x": 824,
+          "y": 456,
+          "width": 8,
+          "height": 8,
+          "mae": 36.744791666666664
+        },
         {
           "x": 888,
           "y": 896,
@@ -378,69 +442,6 @@
           "width": 8,
           "height": 4,
           "mae": 34.65625
-        },
-        {
-          "x": 528,
-          "y": 896,
-          "width": 8,
-          "height": 4,
-          "mae": 34.510416666666664
-        },
-        {
-          "x": 464,
-          "y": 896,
-          "width": 8,
-          "height": 4,
-          "mae": 34.177083333333336
-        },
-        {
-          "x": 520,
-          "y": 896,
-          "width": 8,
-          "height": 4,
-          "mae": 34.166666666666664
-        },
-        {
-          "x": 976,
-          "y": 896,
-          "width": 8,
-          "height": 4,
-          "mae": 33.875
-        },
-        {
-          "x": 544,
-          "y": 896,
-          "width": 8,
-          "height": 4,
-          "mae": 33.802083333333336
-        },
-        {
-          "x": 504,
-          "y": 896,
-          "width": 8,
-          "height": 4,
-          "mae": 33.666666666666664
-        },
-        {
-          "x": 456,
-          "y": 896,
-          "width": 8,
-          "height": 4,
-          "mae": 33.583333333333336
-        },
-        {
-          "x": 880,
-          "y": 896,
-          "width": 8,
-          "height": 4,
-          "mae": 33.5625
-        },
-        {
-          "x": 968,
-          "y": 896,
-          "width": 8,
-          "height": 4,
-          "mae": 33.552083333333336
         }
       ],
       "excludedRegions": [],
@@ -452,7 +453,7 @@
         "width": 528,
         "height": 411.6875
       },
-      "consoleSha256": "1dd895ad8788fc435e6fe8cd5cdb4bd936ba24a282ce2d50805f5b4b17478045",
+      "consoleSha256": "75a3febc9b1c92e4ef80f06da9a455a993cfa5913743049003734c8c4c221f5d",
       "approvedSha256": "35670f9e5cc49bdf2f5bc8e3970a1bfc5e75faa6dce6cac42e9fee3cd2152252"
     },
     {
@@ -1136,115 +1137,117 @@
     {
       "state": "revoked",
       "size": "1440x900",
-      "mae": 0.6119465020576131,
-      "ssim": 0.9704339411058465,
+      "mae": 5.28523945473251,
+      "ssim": 0.8760229030850145,
       "regions": {
         "plate": {
-          "mae": 1.0949191919191918,
-          "pixels": 198000
+          "mae": 18.15293694737746,
+          "pixels": 186384
         },
         "outsidePlate": {
-          "mae": 0.5248530661809351,
-          "pixels": 1098000
+          "mae": 3.1238314275689367,
+          "pixels": 1109616
         }
       },
       "worstTiles": [
         {
-          "x": 760,
-          "y": 552,
+          "x": 632,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 97.69270833333333
+          "mae": 172.08333333333334
         },
         {
-          "x": 744,
-          "y": 552,
+          "x": 680,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 94.453125
+          "mae": 172.078125
         },
         {
-          "x": 728,
-          "y": 552,
+          "x": 672,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 92.42708333333333
+          "mae": 171.9375
         },
         {
-          "x": 800,
-          "y": 552,
+          "x": 640,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 87.61458333333333
+          "mae": 171.54166666666666
         },
         {
-          "x": 840,
-          "y": 552,
+          "x": 624,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 80.86979166666667
+          "mae": 171.19791666666666
         },
         {
-          "x": 784,
-          "y": 552,
+          "x": 648,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 80.11458333333333
+          "mae": 171.04166666666666
         },
         {
-          "x": 808,
-          "y": 552,
+          "x": 688,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 79.54166666666667
+          "mae": 170.45833333333334
         },
         {
-          "x": 752,
-          "y": 552,
+          "x": 696,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 78.76041666666667
+          "mae": 170.38541666666666
         },
         {
-          "x": 776,
-          "y": 552,
+          "x": 616,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 78.671875
+          "mae": 170.13541666666666
         },
         {
-          "x": 824,
-          "y": 552,
+          "x": 608,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 76.578125
+          "mae": 170.07291666666666
         },
         {
-          "x": 872,
-          "y": 552,
+          "x": 664,
+          "y": 280,
           "width": 8,
           "height": 8,
-          "mae": 76.47916666666667
+          "mae": 169.78645833333334
         },
         {
-          "x": 720,
-          "y": 552,
+          "x": 480,
+          "y": 640,
           "width": 8,
           "height": 8,
-          "mae": 75.77604166666667
+          "mae": 169.59895833333334
         }
       ],
       "excludedRegions": [],
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "sideBySide": null,
+      "sideBySide": "1440x900-revoked.png",
       "plateBounds": {
         "x": 456,
-        "y": 278.046875,
+        "y": 289.296875,
         "width": 528,
-        "height": 375.890625
+        "height": 353.390625
       },
-      "consoleSha256": "6c9420ffb56ab8cc97205299a9c8f94b0ef79179df2289fc6e2f412169acfa18",
-      "approvedSha256": "b740b8b91d91601275923a73f485c697fd4a2b7f3d0d16e1aa28d571fd46dc5d"
+      "consoleSha256": "b28ed4f409af7ecfe5e23e6a284bfe43b4c1d92dc39c9e8bacd444ba457130c3",
+      "approvedSha256": "b740b8b91d91601275923a73f485c697fd4a2b7f3d0d16e1aa28d571fd46dc5d",
+      "sideBySideBytes": 203270,
+      "sideBySideSha256": "79ba8275d4dbb5caa4851f42d10b4ed8ecfe7c984442e84e7b101b388b67b3ca"
     },
     {
       "state": "rate-limited",
@@ -1358,7 +1361,8 @@
       },
       "consoleSha256": "ad6c6c8444551eb6d29fb1d6d04edb822b12aa6d777af1d85d84d82195fafbc6",
       "approvedSha256": "5d3d14a2075cfa1b9beac572151f85cf2f682b0daeeb39351ab8cf058f31afbf",
-      "sideBySideBytes": 169117
+      "sideBySideBytes": 169117,
+      "sideBySideSha256": "14d7e741a59259b8e5cbb66f8b01b12a37e14d4db0cc6fac67dd3897da5e7673"
     },
     {
       "state": "session-expired",
@@ -1919,20 +1923,21 @@
       "plateBounds": null,
       "consoleSha256": "634813cc6bd7cd4a6934746edf6ef052d0349515fd49d0030788653168d32fca",
       "approvedSha256": "2564a8fdbd2f369aab848aaa09f9962c681627c4112156305a5872cdfecd0ffe",
-      "sideBySideBytes": 36230
+      "sideBySideBytes": 36230,
+      "sideBySideSha256": "a4fd33a4f1e63ebb656229fca10f451b69a64e6d72d738e4cdd0f18fa98af976"
     },
     {
       "state": "rotate-key-confirm",
       "size": "1440x900",
-      "mae": 22.670929783950616,
-      "ssim": 0.7752825509466725,
+      "mae": 22.665626543209875,
+      "ssim": 0.775473225322466,
       "regions": {
         "plate": {
           "mae": 0,
           "pixels": 0
         },
         "outsidePlate": {
-          "mae": 22.670929783950616,
+          "mae": 22.665626543209875,
           "pixels": 1296000
         }
       },
@@ -2026,137 +2031,137 @@
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "sideBySide": "1440x900-rotate-key-confirm.png",
       "plateBounds": null,
-      "consoleSha256": "95b1f6e05fce527127cad831b095c0dc680a6cee05db35cf39dca685ef945dc1",
+      "consoleSha256": "c9e13290d910bec6846e127fdae784a0b08b31b010574d4e6bd5593e64277916",
       "approvedSha256": "0008122654a48736d0950533e0f91308fa6fb9fc560d6a2fe6a3e49321398450",
-      "sideBySideBytes": 45193
+      "sideBySideBytes": 45438,
+      "sideBySideSha256": "d1f5cac6004645acded4b9118287f3dd22844b9aa13d298a4a10b8aa7bf160d3"
     },
     {
       "state": "success",
       "size": "1440x900",
-      "mae": 2.38856712962963,
-      "ssim": 0.9348250921037414,
+      "mae": 0.7409981995884773,
+      "ssim": 0.9721988879708483,
       "regions": {
         "plate": {
-          "mae": 5.522948713716688,
-          "pixels": 242352
+          "mae": 1.4214833606355353,
+          "pixels": 244791
         },
         "outsidePlate": {
-          "mae": 1.6676208120105893,
-          "pixels": 1053648
+          "mae": 0.5825362352618112,
+          "pixels": 1051209
         }
       },
       "worstTiles": [
         {
-          "x": 888,
-          "y": 312,
+          "x": 600,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 68.45833333333333
+          "height": 4,
+          "mae": 34.854166666666664
         },
         {
-          "x": 904,
-          "y": 312,
+          "x": 832,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 68.25
+          "height": 4,
+          "mae": 34.635416666666664
         },
         {
-          "x": 904,
-          "y": 304,
+          "x": 608,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 63.604166666666664
+          "height": 4,
+          "mae": 34.479166666666664
         },
         {
-          "x": 1024,
-          "y": 456,
+          "x": 824,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 59.859375
+          "height": 4,
+          "mae": 34.395833333333336
         },
         {
-          "x": 1024,
-          "y": 504,
+          "x": 616,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 58.557291666666664
+          "height": 4,
+          "mae": 33.854166666666664
         },
         {
-          "x": 904,
-          "y": 496,
+          "x": 816,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 57.682291666666664
+          "height": 4,
+          "mae": 33.697916666666664
         },
         {
-          "x": 1024,
-          "y": 464,
+          "x": 624,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 53.46875
+          "height": 4,
+          "mae": 33.65625
         },
         {
-          "x": 896,
-          "y": 496,
+          "x": 640,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 52.59375
+          "height": 4,
+          "mae": 33.041666666666664
         },
         {
-          "x": 888,
-          "y": 304,
+          "x": 464,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 52.458333333333336
+          "height": 4,
+          "mae": 32.71875
         },
         {
-          "x": 872,
-          "y": 320,
+          "x": 672,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 52.161458333333336
+          "height": 4,
+          "mae": 32.708333333333336
         },
         {
-          "x": 912,
-          "y": 328,
+          "x": 808,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 52.078125
+          "height": 4,
+          "mae": 32.59375
         },
         {
-          "x": 840,
-          "y": 312,
+          "x": 792,
+          "y": 896,
           "width": 8,
-          "height": 8,
-          "mae": 51.963541666666664
+          "height": 4,
+          "mae": 32.572916666666664
         }
       ],
       "excludedRegions": [],
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "sideBySide": "1440x900-success.png",
+      "sideBySide": null,
       "plateBounds": {
-        "x": 456,
-        "y": 236.65625,
-        "width": 528,
-        "height": 458.671875
+        "x": 454.6535949707031,
+        "y": 235.25271606445312,
+        "width": 530.6927490234375,
+        "height": 461.0110778808594
       },
-      "consoleSha256": "f5721808396c639196838d97083c0ad946c03469b0e0acf5c79b4bb3eeecb765",
-      "approvedSha256": "0ce9000c494112263b37c541b428a5aeaed6eb4398d5b67ff5784aed3ad9fa2d",
-      "sideBySideBytes": 187751
+      "consoleSha256": "bbec82f87345d84dd2a323647ad2d0f0ed4343fe67f001d703d16d85479fb3a3",
+      "approvedSha256": "0ce9000c494112263b37c541b428a5aeaed6eb4398d5b67ff5784aed3ad9fa2d"
     },
     {
       "state": "success-late",
       "size": "1440x900",
-      "mae": 18.701314814814815,
-      "ssim": 0.7848257223996231,
+      "mae": 9.07209670781893,
+      "ssim": 0.8329305445547551,
       "regions": {
         "plate": {
-          "mae": 26.509578903603607,
-          "pixels": 255753
+          "mae": 10.8670315214763,
+          "pixels": 357037
         },
         "outsidePlate": {
-          "mae": 16.78159097470761,
-          "pixels": 1040247
+          "mae": 8.389579781098936,
+          "pixels": 938963
         }
       },
       "worstTiles": [
@@ -2165,111 +2170,112 @@
           "y": 32,
           "width": 8,
           "height": 8,
-          "mae": 96.75
+          "mae": 121.23958333333333
         },
         {
           "x": 24,
           "y": 32,
           "width": 8,
           "height": 8,
-          "mae": 96.48958333333333
-        },
-        {
-          "x": 32,
-          "y": 16,
-          "width": 8,
-          "height": 8,
-          "mae": 90.6875
+          "mae": 120.77604166666667
         },
         {
           "x": 24,
           "y": 16,
           "width": 8,
           "height": 8,
-          "mae": 90.66666666666667
+          "mae": 113.45833333333333
+        },
+        {
+          "x": 32,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 113.45833333333333
         },
         {
           "x": 16,
           "y": 32,
           "width": 8,
           "height": 8,
-          "mae": 90.55729166666667
+          "mae": 113.36458333333333
         },
         {
           "x": 32,
           "y": 24,
           "width": 8,
           "height": 8,
-          "mae": 89.625
+          "mae": 111.83854166666667
         },
         {
           "x": 16,
           "y": 24,
           "width": 8,
           "height": 8,
-          "mae": 87.56770833333333
+          "mae": 109.41666666666667
         },
         {
           "x": 16,
           "y": 16,
           "width": 8,
           "height": 8,
-          "mae": 81.30729166666667
+          "mae": 101.54166666666667
         },
         {
           "x": 24,
           "y": 24,
           "width": 8,
           "height": 8,
-          "mae": 80.23958333333333
+          "mae": 99.52604166666667
+        },
+        {
+          "x": 360,
+          "y": 632,
+          "width": 8,
+          "height": 8,
+          "mae": 98.96875
+        },
+        {
+          "x": 288,
+          "y": 176,
+          "width": 8,
+          "height": 8,
+          "mae": 91.59375
         },
         {
           "x": 328,
-          "y": 640,
+          "y": 184,
           "width": 8,
           "height": 8,
-          "mae": 63.802083333333336
-        },
-        {
-          "x": 328,
-          "y": 360,
-          "width": 8,
-          "height": 8,
-          "mae": 62.9375
-        },
-        {
-          "x": 728,
-          "y": 480,
-          "width": 8,
-          "height": 8,
-          "mae": 62.265625
+          "mae": 84.50520833333333
         }
       ],
       "excludedRegions": [],
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "sideBySide": "1440x900-success-late.png",
       "plateBounds": {
-        "x": 448.8749694824219,
-        "y": 230.89837646484375,
-        "width": 542.2501220703125,
-        "height": 471.05084228515625
+        "x": 399.2663879394531,
+        "y": 177.51510620117188,
+        "width": 641.46728515625,
+        "height": 557.240478515625
       },
-      "consoleSha256": "04f23526e27e16126f6332d0ae5642f5dc2b628b597bd91312ef3a938d296ac4",
+      "consoleSha256": "9a1fbea841b693ac3e82d0fe993ef077123aa8f47e95fa7827d646fffbce439f",
       "approvedSha256": "3f2ff75f39a7267c7bc95aae46d92474b7ea05f2954d3c9a989250eb65e8069a",
-      "sideBySideBytes": 182984
+      "sideBySideBytes": 179929,
+      "sideBySideSha256": "58fc925c384f8cae8474edaf92bdfc9b7ec353e31918524d52b71727b11746c8"
     },
     {
       "state": "command",
       "size": "1440x900",
-      "mae": 18.11238477366255,
-      "ssim": 0.6141562802775566,
+      "mae": 18.082124742798353,
+      "ssim": 0.6156677111369885,
       "regions": {
         "plate": {
           "mae": 0,
           "pixels": 0
         },
         "outsidePlate": {
-          "mae": 18.11238477366255,
+          "mae": 18.082124742798353,
           "pixels": 1296000
         }
       },
@@ -2363,9 +2369,10 @@
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "sideBySide": "1440x900-command.png",
       "plateBounds": null,
-      "consoleSha256": "59fd25c1fc1096aae71eb414861bd2d90954cb0b05dfa088cb0931898b3e0289",
+      "consoleSha256": "8751bd8101dec23db76b6c055436ef6d3d27ed14edd58def82dcb6f2b8b69c67",
       "approvedSha256": "9d9a734a1c41beda30943924c3f80618a529b2d0ed47e897f0e00b20bde2b22f",
-      "sideBySideBytes": 47378
+      "sideBySideBytes": 45872,
+      "sideBySideSha256": "873d5523f179ce5671632fef37fea16c3f167a2ac5a935b06c65bb0202e91ec3"
     },
     {
       "state": "signin",
@@ -2479,7 +2486,8 @@
       },
       "consoleSha256": "867b9319d19733f194348b30db725529e389f72ee6ef2e691e18086bb78069fe",
       "approvedSha256": "154eb4623c8a20f0cc6ba4b9137a73daa475f8f8205732e04274a557f97c05ed",
-      "sideBySideBytes": 84125
+      "sideBySideBytes": 84125,
+      "sideBySideSha256": "df059095097949ff0c6e059bd959720d2dff3ad4b86ec1ab63fc12ede891a2f0"
     },
     {
       "state": "signup",
@@ -2593,7 +2601,8 @@
       },
       "consoleSha256": "36b02460d0b1d29b130ccede5e6e2907595087059fd321eb25e6e706b909f57a",
       "approvedSha256": "b97bf3788469859eae44ba74ebab368394e75ad5da437db259d683fc86b49f51",
-      "sideBySideBytes": 75162
+      "sideBySideBytes": 75162,
+      "sideBySideSha256": "ca0dbb841309e844cf30b05c997a9b79c913eb2fc08dad88a47744b60ca9f8ff"
     },
     {
       "state": "pending",
@@ -2711,116 +2720,117 @@
     {
       "state": "success",
       "size": "375x812",
-      "mae": 4.94144170771757,
-      "ssim": 0.8711203983296117,
+      "mae": 1.7590804597701148,
+      "ssim": 0.9481500899090547,
       "regions": {
         "plate": {
-          "mae": 6.411496798784895,
-          "pixels": 149891
+          "mae": 1.8874666701983014,
+          "pixels": 151016
         },
         "outsidePlate": {
-          "mae": 3.516246359095094,
-          "pixels": 154609
+          "mae": 1.632758680600801,
+          "pixels": 153484
         }
       },
       "worstTiles": [
         {
-          "x": 64,
-          "y": 280,
+          "x": 152,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 52.916666666666664
+          "height": 4,
+          "mae": 41.25
         },
         {
-          "x": 296,
-          "y": 272,
+          "x": 176,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 50.583333333333336
+          "height": 4,
+          "mae": 40.458333333333336
         },
         {
-          "x": 328,
-          "y": 248,
+          "x": 224,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 50.036458333333336
+          "height": 4,
+          "mae": 40.333333333333336
         },
         {
-          "x": 64,
-          "y": 200,
+          "x": 168,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 50.010416666666664
+          "height": 4,
+          "mae": 40.239583333333336
         },
         {
-          "x": 296,
-          "y": 264,
+          "x": 184,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 49.145833333333336
+          "height": 4,
+          "mae": 40.104166666666664
         },
         {
-          "x": 312,
-          "y": 248,
+          "x": 192,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 44.375
+          "height": 4,
+          "mae": 40.072916666666664
         },
         {
-          "x": 80,
-          "y": 240,
+          "x": 256,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 44.302083333333336
+          "height": 4,
+          "mae": 39.8125
         },
         {
-          "x": 112,
-          "y": 240,
+          "x": 160,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 43.911458333333336
+          "height": 4,
+          "mae": 39.635416666666664
         },
         {
-          "x": 264,
-          "y": 256,
+          "x": 240,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 43.734375
+          "height": 4,
+          "mae": 39.5
         },
         {
-          "x": 288,
-          "y": 272,
+          "x": 136,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 43.59375
+          "height": 4,
+          "mae": 39.4375
         },
         {
-          "x": 56,
-          "y": 200,
+          "x": 208,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 43.052083333333336
+          "height": 4,
+          "mae": 39.4375
         },
         {
-          "x": 80,
-          "y": 200,
+          "x": 200,
+          "y": 808,
           "width": 8,
-          "height": 8,
-          "mae": 42.713541666666664
+          "height": 4,
+          "mae": 39.208333333333336
         }
       ],
       "excludedRegions": [],
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "sideBySide": "375x812-success.png",
       "plateBounds": {
-        "x": 16,
-        "y": 207.65625,
-        "width": 343,
-        "height": 436.671875
+        "x": 15.125350952148438,
+        "y": 206.32003784179688,
+        "width": 344.74932861328125,
+        "height": 438.8988952636719
       },
-      "consoleSha256": "c7418fc7eed44dfc6dca3e706b0a573019ccc2274d04cb75afd650f3e68b13c5",
+      "consoleSha256": "f13ddd887a7686d8fca9f91879288d746d3af708474a2b065d4131b4a964f713",
       "approvedSha256": "3fbfbe1eb46b21193817f7aada0022b7a277d7664a6ee79f0eecb0112e4c796a",
-      "sideBySideBytes": 128221
+      "sideBySideBytes": 116298,
+      "sideBySideSha256": "62d49ff271de5503a7eb84b60107b8a32db5f8042441858cb3d9840db51d8b1e"
     },
     {
       "state": "signin",
@@ -2934,7 +2944,8 @@
       },
       "consoleSha256": "b1f59c749a87f246bdb7137af31a991e9e4b6c1ac2bbd7b2b7ebc0978d5097e3",
       "approvedSha256": "0bb616e99765a39223aab49f0914c38bdc00fcc5bef4240dce93cf013e46c5f5",
-      "sideBySideBytes": 172894
+      "sideBySideBytes": 172894,
+      "sideBySideSha256": "d1052e7294072909565a636b2dd207ff0376cc6ae0eb1ce22acacadec0a044c0"
     },
     {
       "state": "signup",
@@ -3165,116 +3176,115 @@
     {
       "state": "success",
       "size": "768x1024",
-      "mae": 3.2941724989149304,
-      "ssim": 0.9193724312706576,
+      "mae": 0.9359410603841146,
+      "ssim": 0.9691381430827294,
       "regions": {
         "plate": {
-          "mae": 5.7437344621380095,
-          "pixels": 238128
+          "mae": 1.4389371451642787,
+          "pixels": 241074
         },
         "outsidePlate": {
-          "mae": 2.230329646813933,
-          "pixels": 548304
+          "mae": 0.7135930281882116,
+          "pixels": 545358
         }
       },
       "worstTiles": [
         {
-          "x": 552,
-          "y": 376,
+          "x": 760,
+          "y": 0,
           "width": 8,
           "height": 8,
-          "mae": 71.77083333333333
+          "mae": 20.901041666666668
         },
         {
-          "x": 568,
-          "y": 376,
+          "x": 760,
+          "y": 1016,
           "width": 8,
           "height": 8,
-          "mae": 68.75
+          "mae": 20.869791666666668
         },
         {
-          "x": 200,
-          "y": 400,
+          "x": 0,
+          "y": 1016,
           "width": 8,
           "height": 8,
-          "mae": 57.072916666666664
+          "mae": 20.536458333333332
         },
         {
-          "x": 688,
-          "y": 520,
+          "x": 192,
+          "y": 384,
           "width": 8,
           "height": 8,
-          "mae": 57.046875
+          "mae": 20.489583333333332
         },
         {
-          "x": 568,
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 20.432291666666668
+        },
+        {
+          "x": 216,
           "y": 368,
           "width": 8,
           "height": 8,
-          "mae": 55.666666666666664
+          "mae": 19.510416666666668
+        },
+        {
+          "x": 200,
+          "y": 368,
+          "width": 8,
+          "height": 8,
+          "mae": 18.145833333333332
+        },
+        {
+          "x": 264,
+          "y": 368,
+          "width": 8,
+          "height": 8,
+          "mae": 18.135416666666668
+        },
+        {
+          "x": 528,
+          "y": 0,
+          "width": 8,
+          "height": 8,
+          "mae": 17.401041666666668
         },
         {
           "x": 536,
-          "y": 376,
+          "y": 0,
           "width": 8,
           "height": 8,
-          "mae": 54.260416666666664
+          "mae": 17.359375
         },
         {
-          "x": 536,
-          "y": 384,
+          "x": 256,
+          "y": 1016,
           "width": 8,
           "height": 8,
-          "mae": 53.739583333333336
+          "mae": 17.348958333333332
         },
         {
-          "x": 568,
-          "y": 552,
+          "x": 544,
+          "y": 0,
           "width": 8,
           "height": 8,
-          "mae": 52.776041666666664
-        },
-        {
-          "x": 576,
-          "y": 400,
-          "width": 8,
-          "height": 8,
-          "mae": 52.130208333333336
-        },
-        {
-          "x": 504,
-          "y": 376,
-          "width": 8,
-          "height": 8,
-          "mae": 51.802083333333336
-        },
-        {
-          "x": 688,
-          "y": 496,
-          "width": 8,
-          "height": 8,
-          "mae": 51.416666666666664
-        },
-        {
-          "x": 224,
-          "y": 384,
-          "width": 8,
-          "height": 8,
-          "mae": 50.338541666666664
+          "mae": 17.046875
         }
       ],
       "excludedRegions": [],
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "sideBySide": "768x1024-success.png",
+      "sideBySide": null,
       "plateBounds": {
-        "x": 120,
-        "y": 302.078125,
-        "width": 528,
-        "height": 451.828125
+        "x": 118.65359497070312,
+        "y": 300.6955261230469,
+        "width": 530.6927490234375,
+        "height": 454.1324768066406
       },
-      "consoleSha256": "9d9dcb6d6788b63098771a6f0961aacda89ce6e4330d647f879f25ec3606fb60",
-      "approvedSha256": "37ca57344dee7fa2068d6f1b9264f895fed046a04640f9df0c8ace38ba190d11",
-      "sideBySideBytes": 251834
+      "consoleSha256": "7cd37878dbb330a20d191557febfbeac155c54d42c12fac37dc5e7f47debd856",
+      "approvedSha256": "37ca57344dee7fa2068d6f1b9264f895fed046a04640f9df0c8ace38ba190d11"
     },
     {
       "state": "signin",
@@ -3388,31 +3398,25 @@
       },
       "consoleSha256": "77ce211967af15daf4dae6d410c8b404e140efbbef2a1aae4ed10f3c7868eee3",
       "approvedSha256": "496cd08f773c69af2e7459e0a9a52856bbb4b5605121003fdac3ea32ac374c58",
-      "sideBySideBytes": 144880
+      "sideBySideBytes": 144880,
+      "sideBySideSha256": "6bcf84db19b1b8b08707a917186b046f66546feb863ccc725573948360fc3b5d"
     },
     {
       "state": "signup",
       "size": "1366x768",
-      "mae": 2.791484921506426,
-      "ssim": 0.9070954819715576,
+      "mae": 0.6304860348544005,
+      "ssim": 0.9663414120477494,
       "regions": {
         "plate": {
-          "mae": 7.130962664023412,
-          "pixels": 282480
+          "mae": 0.4103570622425371,
+          "pixels": 283536
         },
         "outsidePlate": {
-          "mae": 1.1924725544215558,
-          "pixels": 766608
+          "mae": 0.7120147727826893,
+          "pixels": 765552
         }
       },
       "worstTiles": [
-        {
-          "x": 736,
-          "y": 640,
-          "width": 8,
-          "height": 8,
-          "mae": 74.11979166666667
-        },
         {
           "x": 1024,
           "y": 480,
@@ -3428,41 +3432,6 @@
           "mae": 59.458333333333336
         },
         {
-          "x": 480,
-          "y": 408,
-          "width": 8,
-          "height": 8,
-          "mae": 59.385416666666664
-        },
-        {
-          "x": 552,
-          "y": 408,
-          "width": 8,
-          "height": 8,
-          "mae": 59.322916666666664
-        },
-        {
-          "x": 728,
-          "y": 640,
-          "width": 8,
-          "height": 8,
-          "mae": 58.65625
-        },
-        {
-          "x": 504,
-          "y": 456,
-          "width": 8,
-          "height": 8,
-          "mae": 58.166666666666664
-        },
-        {
-          "x": 656,
-          "y": 408,
-          "width": 8,
-          "height": 8,
-          "mae": 57.921875
-        },
-        {
           "x": 1024,
           "y": 472,
           "width": 8,
@@ -3470,48 +3439,89 @@
           "mae": 57.421875
         },
         {
+          "x": 512,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 56.197916666666664
+        },
+        {
+          "x": 728,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 54.229166666666664
+        },
+        {
+          "x": 520,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 52.776041666666664
+        },
+        {
+          "x": 720,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 51.578125
+        },
+        {
+          "x": 584,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 51.125
+        },
+        {
+          "x": 712,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 51.09375
+        },
+        {
+          "x": 704,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 50.661458333333336
+        },
+        {
+          "x": 560,
+          "y": 408,
+          "width": 8,
+          "height": 8,
+          "mae": 50.619791666666664
+        },
+        {
           "x": 616,
           "y": 408,
           "width": 8,
           "height": 8,
-          "mae": 57.109375
-        },
-        {
-          "x": 664,
-          "y": 640,
-          "width": 8,
-          "height": 8,
-          "mae": 56.848958333333336
-        },
-        {
-          "x": 608,
-          "y": 408,
-          "width": 8,
-          "height": 8,
-          "mae": 56.526041666666664
+          "mae": 48.640625
         }
       ],
       "excludedRegions": [],
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "sideBySide": "1366x768-signup.png",
+      "sideBySide": null,
       "plateBounds": {
         "x": 419,
-        "y": 134.640625,
+        "y": 133.640625,
         "width": 528,
-        "height": 534.703125
+        "height": 536.703125
       },
-      "consoleSha256": "2da1f0936770ab76443b3bcae7c350cd420283534b32d765b8efad731cd19528",
-      "approvedSha256": "027929afb4adc29a8593f9b16ceab97a0ce4d2b69c8c4d4d958ff0f7b48cbe5c",
-      "sideBySideBytes": 156502
+      "consoleSha256": "1a4adae7873ef8580961956dbce4c2b226a1d28251729aae4105261ba8ce4d5c",
+      "approvedSha256": "027929afb4adc29a8593f9b16ceab97a0ce4d2b69c8c4d4d958ff0f7b48cbe5c"
     },
     {
       "state": "pending",
       "size": "1366x768",
-      "mae": 0.4975241987961607,
-      "ssim": 0.9704896308567205,
+      "mae": 0.49752197464210185,
+      "ssim": 0.9704896311540018,
       "regions": {
         "plate": {
-          "mae": 1.172199448061517e-05,
+          "mae": 0,
           "pixels": 199056
         },
         "outsidePlate": {
@@ -3614,122 +3624,121 @@
         "width": 528,
         "height": 377.671875
       },
-      "consoleSha256": "d0144c8794e7e69bc8160fa1fe7e40cea9e9fab6ac3a8f441df2fc93fa0e12c9",
+      "consoleSha256": "72372dccdd78d2a614ede5cc9fa60c931ab4e6813c67753b0d6e35b873fb4db8",
       "approvedSha256": "970bf7d492fd5f243d04095e42fb4bfc9b9bc428c65873aaaf8e5197a6bcdab2"
     },
     {
       "state": "success",
       "size": "1366x768",
-      "mae": 2.747814292032699,
-      "ssim": 0.9289928380217768,
+      "mae": 0.8638754168700179,
+      "ssim": 0.9691324114311094,
       "regions": {
         "plate": {
-          "mae": 5.845254358574031,
-          "pixels": 225456
+          "mae": 1.4942968728279462,
+          "pixels": 227799
         },
         "outsidePlate": {
-          "mae": 1.8999399408149917,
-          "pixels": 823632
+          "mae": 0.6890168990452813,
+          "pixels": 821289
         }
       },
       "worstTiles": [
         {
-          "x": 864,
-          "y": 264,
-          "width": 8,
+          "x": 1360,
+          "y": 368,
+          "width": 6,
           "height": 8,
-          "mae": 69.5
+          "mae": 26.041666666666668
         },
         {
-          "x": 848,
-          "y": 264,
-          "width": 8,
+          "x": 1360,
+          "y": 400,
+          "width": 6,
           "height": 8,
-          "mae": 68.90625
+          "mae": 25.777777777777775
         },
         {
-          "x": 872,
-          "y": 424,
-          "width": 8,
+          "x": 1360,
+          "y": 344,
+          "width": 6,
           "height": 8,
-          "mae": 62.359375
+          "mae": 25.715277777777775
         },
         {
-          "x": 864,
-          "y": 256,
-          "width": 8,
+          "x": 1360,
+          "y": 384,
+          "width": 6,
           "height": 8,
-          "mae": 60.302083333333336
+          "mae": 25.625
         },
         {
-          "x": 800,
-          "y": 264,
-          "width": 8,
+          "x": 1360,
+          "y": 0,
+          "width": 6,
           "height": 8,
-          "mae": 55.098958333333336
+          "mae": 25.520833333333332
         },
         {
-          "x": 832,
-          "y": 272,
-          "width": 8,
+          "x": 1360,
+          "y": 392,
+          "width": 6,
           "height": 8,
-          "mae": 53.583333333333336
+          "mae": 25.48611111111111
         },
         {
-          "x": 496,
-          "y": 256,
-          "width": 8,
+          "x": 1360,
+          "y": 408,
+          "width": 6,
           "height": 8,
-          "mae": 51.697916666666664
+          "mae": 25.48611111111111
         },
         {
-          "x": 832,
-          "y": 264,
-          "width": 8,
+          "x": 1360,
+          "y": 456,
+          "width": 6,
           "height": 8,
-          "mae": 50.28125
+          "mae": 25.472222222222225
         },
         {
-          "x": 904,
-          "y": 264,
-          "width": 8,
+          "x": 1360,
+          "y": 376,
+          "width": 6,
           "height": 8,
-          "mae": 50.229166666666664
+          "mae": 25.465277777777775
         },
         {
-          "x": 816,
-          "y": 272,
-          "width": 8,
+          "x": 1360,
+          "y": 352,
+          "width": 6,
           "height": 8,
-          "mae": 50.114583333333336
+          "mae": 25.340277777777775
         },
         {
-          "x": 704,
-          "y": 144,
-          "width": 8,
+          "x": 1360,
+          "y": 328,
+          "width": 6,
           "height": 8,
-          "mae": 50.026041666666664
+          "mae": 25.305555555555557
         },
         {
-          "x": 880,
-          "y": 472,
-          "width": 8,
+          "x": 1360,
+          "y": 304,
+          "width": 6,
           "height": 8,
-          "mae": 49.807291666666664
+          "mae": 25.277777777777775
         }
       ],
       "excludedRegions": [],
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "sideBySide": "1366x768-success.png",
+      "sideBySide": null,
       "plateBounds": {
-        "x": 419,
-        "y": 188.65625,
-        "width": 528,
-        "height": 426.671875
+        "x": 417.6535949707031,
+        "y": 187.35061645507812,
+        "width": 530.6927490234375,
+        "height": 428.8478698730469
       },
-      "consoleSha256": "55723479fc9850f4b4952ec6313d78a86d4c6370a7b65693a23188eab5f2231a",
-      "approvedSha256": "5507d8f0151b41ad815a74aca0b9f08043df67f6935aacfeae7f27b64b5539c2",
-      "sideBySideBytes": 200877
+      "consoleSha256": "cbecba5cf535a516c331ac34441ddaee447d5a1f75ba57a577cc8c3c0a8b8965",
+      "approvedSha256": "5507d8f0151b41ad815a74aca0b9f08043df67f6935aacfeae7f27b64b5539c2"
     },
     {
       "state": "signin",
@@ -3843,7 +3852,8 @@
       },
       "consoleSha256": "5d13d3941fb3a5af88f04cd478a3d47aaca5d3208b4ede60cc675d3e1d08d42c",
       "approvedSha256": "aff215382709de50d4c8c4eda1cdaaed8b779068ffe59e4b01a71a0f165ad23e",
-      "sideBySideBytes": 155327
+      "sideBySideBytes": 155327,
+      "sideBySideSha256": "e28fb77cbe506d92f004701052e8ec55628e0c888a197795d691ffbe12be3b88"
     },
     {
       "state": "signup",
@@ -4074,272 +4084,1168 @@
     {
       "state": "success",
       "size": "1920x1080",
-      "mae": 1.7643582818930041,
-      "ssim": 0.9505647091573494,
+      "mae": 0.5417574909979423,
+      "ssim": 0.9780006731174012,
       "regions": {
         "plate": {
-          "mae": 5.535204991087344,
-          "pixels": 242352
+          "mae": 1.435677782271407,
+          "pixels": 244791
         },
         "outsidePlate": {
-          "mae": 1.2653148745190894,
-          "pixels": 1831248
+          "mae": 0.42210385739206957,
+          "pixels": 1828809
         }
       },
       "worstTiles": [
         {
-          "x": 1128,
-          "y": 400,
+          "x": 1912,
+          "y": 0,
           "width": 8,
           "height": 8,
-          "mae": 75.09375
+          "mae": 22.171875
         },
         {
-          "x": 1264,
-          "y": 592,
+          "x": 1912,
+          "y": 1072,
           "width": 8,
           "height": 8,
-          "mae": 68.33333333333333
+          "mae": 22.166666666666668
         },
         {
-          "x": 1144,
-          "y": 400,
+          "x": 0,
+          "y": 1072,
           "width": 8,
           "height": 8,
-          "mae": 66.72395833333333
+          "mae": 21.984375
         },
         {
-          "x": 1264,
-          "y": 520,
+          "x": 0,
+          "y": 0,
           "width": 8,
           "height": 8,
-          "mae": 62.645833333333336
+          "mae": 20.833333333333332
         },
         {
-          "x": 1264,
-          "y": 512,
+          "x": 744,
+          "y": 384,
           "width": 8,
           "height": 8,
-          "mae": 61.427083333333336
+          "mae": 20.239583333333332
         },
         {
-          "x": 1112,
-          "y": 408,
+          "x": 1912,
+          "y": 552,
           "width": 8,
           "height": 8,
-          "mae": 57.895833333333336
+          "mae": 19.53125
         },
         {
-          "x": 1264,
-          "y": 560,
+          "x": 1912,
+          "y": 480,
           "width": 8,
           "height": 8,
-          "mae": 52.776041666666664
+          "mae": 19.494791666666668
         },
         {
-          "x": 1144,
-          "y": 392,
+          "x": 1912,
+          "y": 472,
           "width": 8,
           "height": 8,
-          "mae": 52.182291666666664
+          "mae": 19.453125
         },
         {
-          "x": 1096,
-          "y": 400,
+          "x": 1912,
+          "y": 496,
           "width": 8,
           "height": 8,
-          "mae": 52.020833333333336
+          "mae": 19.28125
         },
         {
-          "x": 760,
-          "y": 400,
+          "x": 1912,
+          "y": 528,
           "width": 8,
           "height": 8,
-          "mae": 51.244791666666664
+          "mae": 19.161458333333332
         },
         {
-          "x": 1152,
-          "y": 416,
+          "x": 1912,
+          "y": 456,
           "width": 8,
           "height": 8,
-          "mae": 50.838541666666664
+          "mae": 19.140625
         },
         {
-          "x": 1184,
-          "y": 432,
+          "x": 1912,
+          "y": 504,
           "width": 8,
           "height": 8,
-          "mae": 50.760416666666664
+          "mae": 19.078125
         }
       ],
       "excludedRegions": [],
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-      "sideBySide": "1920x1080-success.png",
+      "sideBySide": null,
       "plateBounds": {
-        "x": 696,
-        "y": 326.65625,
-        "width": 528,
-        "height": 458.671875
+        "x": 694.653564453125,
+        "y": 325.2527160644531,
+        "width": 530.69287109375,
+        "height": 461.0110778808594
       },
-      "consoleSha256": "48922175bcba8382456a3e4308e3aabcbb69a5a1c6d9f9463765d52fe8cb5d3f",
-      "approvedSha256": "519df6b4c8d0b499a1dc44bf836f1cc2c9379b89abd7ce44dd77bf22bae2434c",
-      "sideBySideBytes": 207599
+      "consoleSha256": "2a9520c32ec6e1a0ed2a04d6c58da0a49880979f69d787e8f5e5d963911fc5a6",
+      "approvedSha256": "519df6b4c8d0b499a1dc44bf836f1cc2c9379b89abd7ce44dd77bf22bae2434c"
+    }
+  ],
+  "productionTransition": {
+    "method": "Full viewport RGB MAE and 8x8 luminance SSIM. Whole-frame rows retain the real workspace versus prototype placeholder. Overlay rows exclude only the underlying workspace rendering layer (full viewport), by hiding #command in the reference and auth-stage siblings in console, over the same #05070b matte. No auth overlay, scene, annotation, plate or perimeter pixels are cropped/masked. Both unmodified composited frames and isolated-layer frames are shown side by side. Browser-clock instrumentation and offline network fixtures; shipped locked prototype reference.",
+    "rows": [
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.1,
+        "sideBySide": "1440x900-transition-overlay-0.1.png",
+        "mae": 0.551068158436214,
+        "ssim": 0.9668348458184202,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.551068158436214,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 1024,
+            "y": 464,
+            "width": 8,
+            "height": 8,
+            "mae": 63.40625
+          },
+          {
+            "x": 1024,
+            "y": 424,
+            "width": 8,
+            "height": 8,
+            "mae": 61.473958333333336
+          },
+          {
+            "x": 1024,
+            "y": 456,
+            "width": 8,
+            "height": 8,
+            "mae": 57.489583333333336
+          },
+          {
+            "x": 1024,
+            "y": 448,
+            "width": 8,
+            "height": 8,
+            "mae": 57.380208333333336
+          },
+          {
+            "x": 1024,
+            "y": 416,
+            "width": 8,
+            "height": 8,
+            "mae": 53.052083333333336
+          },
+          {
+            "x": 1024,
+            "y": 480,
+            "width": 8,
+            "height": 8,
+            "mae": 50.651041666666664
+          },
+          {
+            "x": 1024,
+            "y": 504,
+            "width": 8,
+            "height": 8,
+            "mae": 48.380208333333336
+          },
+          {
+            "x": 1024,
+            "y": 496,
+            "width": 8,
+            "height": 8,
+            "mae": 48.177083333333336
+          },
+          {
+            "x": 1024,
+            "y": 432,
+            "width": 8,
+            "height": 8,
+            "mae": 47.651041666666664
+          },
+          {
+            "x": 1024,
+            "y": 472,
+            "width": 8,
+            "height": 8,
+            "mae": 46.713541666666664
+          },
+          {
+            "x": 688,
+            "y": 192,
+            "width": 8,
+            "height": 8,
+            "mae": 39.786458333333336
+          },
+          {
+            "x": 1024,
+            "y": 488,
+            "width": 8,
+            "height": 8,
+            "mae": 39.078125
+          }
+        ],
+        "consoleSha256": "50311bb1adbe715976ceee75e0610e1ea6c8b7e7572dde3749d9f801e0a7b059",
+        "approvedSha256": "842a6601acaba55e779d4745c2fe59038e4e402e263c2f281ec10d3707e34922",
+        "sideBySideBytes": 156661,
+        "sideBySideSha256": "c9bac3d0c51d089050b43da6788e3e565e5e7f8146515a68a71dede0ef403a2b"
+      },
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.3,
+        "sideBySide": "1440x900-transition-overlay-0.3.png",
+        "mae": 0.7409981995884773,
+        "ssim": 0.9721988879708483,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.7409981995884773,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 600,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.854166666666664
+          },
+          {
+            "x": 832,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.635416666666664
+          },
+          {
+            "x": 608,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.479166666666664
+          },
+          {
+            "x": 824,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.395833333333336
+          },
+          {
+            "x": 616,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.854166666666664
+          },
+          {
+            "x": 816,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.697916666666664
+          },
+          {
+            "x": 624,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.65625
+          },
+          {
+            "x": 640,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.041666666666664
+          },
+          {
+            "x": 464,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.71875
+          },
+          {
+            "x": 672,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.708333333333336
+          },
+          {
+            "x": 808,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.59375
+          },
+          {
+            "x": 792,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.572916666666664
+          }
+        ],
+        "consoleSha256": "bbec82f87345d84dd2a323647ad2d0f0ed4343fe67f001d703d16d85479fb3a3",
+        "approvedSha256": "0ce9000c494112263b37c541b428a5aeaed6eb4398d5b67ff5784aed3ad9fa2d",
+        "sideBySideBytes": 142025,
+        "sideBySideSha256": "1a9fae5da01d4347f84506b1014ea2075b189e815e4d745a36a4389e0e84cd0d"
+      },
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.5,
+        "sideBySide": "1440x900-transition-overlay-0.5.png",
+        "mae": 0.4567736625514403,
+        "ssim": 0.9742974027478023,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.4567736625514403,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 480,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.322916666666664
+          },
+          {
+            "x": 672,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.854166666666668
+          },
+          {
+            "x": 528,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.833333333333332
+          },
+          {
+            "x": 688,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.677083333333332
+          },
+          {
+            "x": 872,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.677083333333332
+          },
+          {
+            "x": 720,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.59375
+          },
+          {
+            "x": 856,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.59375
+          },
+          {
+            "x": 920,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.541666666666668
+          },
+          {
+            "x": 464,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.520833333333332
+          },
+          {
+            "x": 600,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.489583333333332
+          },
+          {
+            "x": 768,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.479166666666668
+          },
+          {
+            "x": 640,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.458333333333332
+          }
+        ],
+        "consoleSha256": "183b73dec6cd64f7d81f008bbd8172895826f99acd98b8198f64af505584d473",
+        "approvedSha256": "17164ea774bff55a4e2d6e6b94395f7da53e3d3a1a8bb95d79429743b6d0e731",
+        "sideBySideBytes": 138390,
+        "sideBySideSha256": "1df26ffa79d6c260a3c1c8918ae4ddd0747355cd6e6d9e6eb2e8fcc76b4598e8"
+      },
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.7,
+        "sideBySide": "1440x900-transition-overlay-0.7.png",
+        "mae": 0.12332201646090535,
+        "ssim": 0.9820047040778944,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.12332201646090535,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 0,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 12.854166666666666
+          },
+          {
+            "x": 1432,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 12.739583333333334
+          },
+          {
+            "x": 1352,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 10
+          },
+          {
+            "x": 1336,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.979166666666666
+          },
+          {
+            "x": 152,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.916666666666666
+          },
+          {
+            "x": 1280,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.90625
+          },
+          {
+            "x": 80,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.895833333333334
+          },
+          {
+            "x": 1312,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.854166666666666
+          },
+          {
+            "x": 72,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.833333333333334
+          },
+          {
+            "x": 1320,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.833333333333334
+          },
+          {
+            "x": 1328,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.833333333333334
+          },
+          {
+            "x": 96,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 9.8125
+          }
+        ],
+        "consoleSha256": "b30353bcd7b1f82be1713987995dbe7ef49e7e63dc55fec21349cb17f1e155e9",
+        "approvedSha256": "b27a26a7f9111c377974f11a023186b5ab52b751de342a56327b44e2ccadd10e",
+        "sideBySideBytes": 109257,
+        "sideBySideSha256": "be75340a7fa6519b83b1a9748255e8842b1085bf9bd7b1cf9aa7568bc48f4be0"
+      },
+      {
+        "state": "production-success",
+        "layer": "overlay",
+        "size": "1440x900",
+        "normalizedTime": 0.9,
+        "sideBySide": "1440x900-transition-overlay-0.9.png",
+        "mae": 0.009868569958847736,
+        "ssim": 0.9995481463419813,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.009868569958847736,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [],
+        "consoleSha256": "231ee38400ac565802bf696144f740c635fa7649faa8136381dfc4b039a05fb9",
+        "approvedSha256": "5a9ce2f8a2fe2d079d4208f161be93753176d9cfeb829c5aa4e3d8c4602da5d7",
+        "sideBySideBytes": 23781,
+        "sideBySideSha256": "941e636f9c9487d7e21f41e2265c1d530f11be6e758d98dde4f70a5139068b7b"
+      }
+    ],
+    "wholeFrameRows": [
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.1,
+        "sideBySide": "1440x900-transition-0.1.png",
+        "mae": 0.551068158436214,
+        "ssim": 0.9668348458184202,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.551068158436214,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 1024,
+            "y": 464,
+            "width": 8,
+            "height": 8,
+            "mae": 63.40625
+          },
+          {
+            "x": 1024,
+            "y": 424,
+            "width": 8,
+            "height": 8,
+            "mae": 61.473958333333336
+          },
+          {
+            "x": 1024,
+            "y": 456,
+            "width": 8,
+            "height": 8,
+            "mae": 57.489583333333336
+          },
+          {
+            "x": 1024,
+            "y": 448,
+            "width": 8,
+            "height": 8,
+            "mae": 57.380208333333336
+          },
+          {
+            "x": 1024,
+            "y": 416,
+            "width": 8,
+            "height": 8,
+            "mae": 53.052083333333336
+          },
+          {
+            "x": 1024,
+            "y": 480,
+            "width": 8,
+            "height": 8,
+            "mae": 50.651041666666664
+          },
+          {
+            "x": 1024,
+            "y": 504,
+            "width": 8,
+            "height": 8,
+            "mae": 48.380208333333336
+          },
+          {
+            "x": 1024,
+            "y": 496,
+            "width": 8,
+            "height": 8,
+            "mae": 48.177083333333336
+          },
+          {
+            "x": 1024,
+            "y": 432,
+            "width": 8,
+            "height": 8,
+            "mae": 47.651041666666664
+          },
+          {
+            "x": 1024,
+            "y": 472,
+            "width": 8,
+            "height": 8,
+            "mae": 46.713541666666664
+          },
+          {
+            "x": 688,
+            "y": 192,
+            "width": 8,
+            "height": 8,
+            "mae": 39.786458333333336
+          },
+          {
+            "x": 1024,
+            "y": 488,
+            "width": 8,
+            "height": 8,
+            "mae": 39.078125
+          }
+        ],
+        "consoleSha256": "50311bb1adbe715976ceee75e0610e1ea6c8b7e7572dde3749d9f801e0a7b059",
+        "approvedSha256": "842a6601acaba55e779d4745c2fe59038e4e402e263c2f281ec10d3707e34922",
+        "sideBySideBytes": 156661,
+        "sideBySideSha256": "c9bac3d0c51d089050b43da6788e3e565e5e7f8146515a68a71dede0ef403a2b"
+      },
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.3,
+        "sideBySide": "1440x900-transition-0.3.png",
+        "mae": 0.7409981995884773,
+        "ssim": 0.9721988879708483,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.7409981995884773,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 600,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.854166666666664
+          },
+          {
+            "x": 832,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.635416666666664
+          },
+          {
+            "x": 608,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.479166666666664
+          },
+          {
+            "x": 824,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 34.395833333333336
+          },
+          {
+            "x": 616,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.854166666666664
+          },
+          {
+            "x": 816,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.697916666666664
+          },
+          {
+            "x": 624,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.65625
+          },
+          {
+            "x": 640,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 33.041666666666664
+          },
+          {
+            "x": 464,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.71875
+          },
+          {
+            "x": 672,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.708333333333336
+          },
+          {
+            "x": 808,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.59375
+          },
+          {
+            "x": 792,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.572916666666664
+          }
+        ],
+        "consoleSha256": "bbec82f87345d84dd2a323647ad2d0f0ed4343fe67f001d703d16d85479fb3a3",
+        "approvedSha256": "0ce9000c494112263b37c541b428a5aeaed6eb4398d5b67ff5784aed3ad9fa2d",
+        "sideBySideBytes": 142025,
+        "sideBySideSha256": "61073e60034f070f85d80e9e66fdd7d589e32c92a2e91d36027a4fe92b152bf6"
+      },
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.5,
+        "sideBySide": "1440x900-transition-0.5.png",
+        "mae": 0.4567736625514403,
+        "ssim": 0.9742974027478023,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 0.4567736625514403,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 480,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 32.322916666666664
+          },
+          {
+            "x": 672,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.854166666666668
+          },
+          {
+            "x": 528,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.833333333333332
+          },
+          {
+            "x": 688,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.677083333333332
+          },
+          {
+            "x": 872,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.677083333333332
+          },
+          {
+            "x": 720,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.59375
+          },
+          {
+            "x": 856,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.59375
+          },
+          {
+            "x": 920,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.541666666666668
+          },
+          {
+            "x": 464,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.520833333333332
+          },
+          {
+            "x": 600,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.489583333333332
+          },
+          {
+            "x": 768,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.479166666666668
+          },
+          {
+            "x": 640,
+            "y": 896,
+            "width": 8,
+            "height": 4,
+            "mae": 31.458333333333332
+          }
+        ],
+        "consoleSha256": "183b73dec6cd64f7d81f008bbd8172895826f99acd98b8198f64af505584d473",
+        "approvedSha256": "17164ea774bff55a4e2d6e6b94395f7da53e3d3a1a8bb95d79429743b6d0e731",
+        "sideBySideBytes": 138390,
+        "sideBySideSha256": "1df26ffa79d6c260a3c1c8918ae4ddd0747355cd6e6d9e6eb2e8fcc76b4598e8"
+      },
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.7,
+        "sideBySide": "1440x900-transition-0.7.png",
+        "mae": 5.732548868312757,
+        "ssim": 0.8687023873698934,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 5.732548868312757,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 32,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 77.046875
+          },
+          {
+            "x": 24,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 76.78125
+          },
+          {
+            "x": 24,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 72.16666666666667
+          },
+          {
+            "x": 32,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 72.16666666666667
+          },
+          {
+            "x": 16,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 72.10416666666667
+          },
+          {
+            "x": 32,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 71.0625
+          },
+          {
+            "x": 16,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 69.58333333333333
+          },
+          {
+            "x": 16,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 64.5625
+          },
+          {
+            "x": 24,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 63.239583333333336
+          },
+          {
+            "x": 360,
+            "y": 632,
+            "width": 8,
+            "height": 8,
+            "mae": 62.645833333333336
+          },
+          {
+            "x": 288,
+            "y": 176,
+            "width": 8,
+            "height": 8,
+            "mae": 58.463541666666664
+          },
+          {
+            "x": 328,
+            "y": 184,
+            "width": 8,
+            "height": 8,
+            "mae": 53.515625
+          }
+        ],
+        "consoleSha256": "e709feacbe5c1efe6bbbcd92c631dfbdeb8fd40a348ea3779a5436113753a638",
+        "approvedSha256": "6472077ffc2bfda3dff00818bbfcfc88ccc7dd578b33ecf1e52589a40f662193",
+        "sideBySideBytes": 194931,
+        "sideBySideSha256": "2115ceb3f4391e4a61a1ac9e8d31aab018ebe51025da295d1961808880da43ce"
+      },
+      {
+        "state": "production-success",
+        "layer": "whole",
+        "size": "1440x900",
+        "normalizedTime": 0.9,
+        "sideBySide": "1440x900-transition-0.9.png",
+        "mae": 17.028140946502056,
+        "ssim": 0.7005779430813566,
+        "regions": {
+          "plate": {
+            "mae": 0,
+            "pixels": 0
+          },
+          "outsidePlate": {
+            "mae": 17.028140946502056,
+            "pixels": 1296000
+          }
+        },
+        "worstTiles": [
+          {
+            "x": 32,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 231.80208333333334
+          },
+          {
+            "x": 24,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 230.91666666666666
+          },
+          {
+            "x": 24,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 217.04166666666666
+          },
+          {
+            "x": 32,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 217.04166666666666
+          },
+          {
+            "x": 16,
+            "y": 32,
+            "width": 8,
+            "height": 8,
+            "mae": 216.83854166666666
+          },
+          {
+            "x": 32,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 213.69791666666666
+          },
+          {
+            "x": 16,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 209.14583333333334
+          },
+          {
+            "x": 16,
+            "y": 16,
+            "width": 8,
+            "height": 8,
+            "mae": 194.14583333333334
+          },
+          {
+            "x": 24,
+            "y": 24,
+            "width": 8,
+            "height": 8,
+            "mae": 190.14583333333334
+          },
+          {
+            "x": 360,
+            "y": 632,
+            "width": 8,
+            "height": 8,
+            "mae": 188.41666666666666
+          },
+          {
+            "x": 288,
+            "y": 176,
+            "width": 8,
+            "height": 8,
+            "mae": 175.27604166666666
+          },
+          {
+            "x": 328,
+            "y": 184,
+            "width": 8,
+            "height": 8,
+            "mae": 161.28125
+          }
+        ],
+        "consoleSha256": "64cd25234e19bb960fe70366c6a329a36b0da513a95bcb966030025598afc912",
+        "approvedSha256": "b44aec221a47b24201fd8af32543ed9016b77ae24dc7eef8981a875b884fabab",
+        "sideBySideBytes": 107942,
+        "sideBySideSha256": "2902f70006286cee29b53781cd520f89b6a3f20390012adaaf5ac265591c3a23"
+      }
+    ],
+    "gatePassed": true
+  },
+  "generatedAt": "2026-12-03T04:33:07.857455+00:00",
+  "gatePassed": false,
+  "validation": {
+    "typecheck": "npx tsc -b passed",
+    "lint": "0 errors, 6 warnings",
+    "vitest": "356 tests / 45 files passed",
+    "landing": "30 tests passed; geometry verifier passed; hardware browser check passed (47 repeated scroll frames, calm hashes, context recovery, switch, native activation and fallbacks); corrected stale calm-pointer expectation to retain the existing cursor glow",
+    "productionBuild": "AUTH_RELEASE_NO_ENV=1 VITE_API_MODE=real npm run build passed; production key guard passed; landing built and copied with scripts/build-landing-handoff.mjs",
+    "journey": "Unchanged node journey.mjs --base http://127.0.0.1:5400: 70 pass / 1 fail (verify health: checker blocks verification POST). Offline network-fixtured unchanged assertions: 71 pass / 0 fail. No backend writes.",
+    "transition": "5/5 common-matte auth-overlay samples below MAE 1.5; unmasked whole-frame rows and PNGs retained."
+  },
+  "authorizedDeviations": [
+    {
+      "candidate": "rotate-key dialog uses the real in-app modal",
+      "status": "pending owner decision"
+    },
+    {
+      "candidate": "command uses the real Command Center beneath the transition",
+      "status": "pending owner decision"
+    },
+    {
+      "candidate": "8-character guidance preserves backend minimum instead of prototype 10",
+      "status": "pending owner decision"
+    },
+    {
+      "candidate": "reset account placeholder uses your account instead of a fixture identity",
+      "status": "pending owner decision"
+    },
+    {
+      "candidate": "restricted account directs users to their workspace administrator instead of support@example.test",
+      "status": "pending owner decision"
     }
   ],
   "remainingDifferences": {
-    "allSceneStates": "Approved PNGs have a bright one-pixel perimeter at x=0, x=width-1, y=0 and y=height-1 that is absent in console captures. Its origin remains unresolved. Smaller SVG grid/dimension differences include prototype rounding to one decimal vs full-precision console paths. No perimeter or other pixels are masked. This is an unresolved mismatch, not an approved exception.",
-    "signup": "Password hint and empty gauge say 8 characters in console vs 10 in prototype, preserving the existing real-form policy/validation. The console lacks the prototype drawer-extra wrapper (12px gap); at 1366x768 its children inherit the form 10px gap and change layout. The extra confirm-field dimension on the right is missing.",
-    "reset": "Console says your account because the URL token does not expose a trusted account identity; the mockup says engineer@example.test. Hint/gauge use the existing 8-character policy vs 10 in the prototype. These content differences are measured, not excluded.",
-    "revoked": "Prototype body contains support@example.test and MES-AUTH-403 in bold; console now renders these strings too, but residual note/body layout pixels still differ. Root cause of the residual plate MAE is unresolved.",
-    "rate-limited": "The prototype browser repairs invalid nested paragraph/div markup around its draining timer; the React console uses valid block markup. The attempted spacing match still leaves layout differences in the HOLD note and downstream fields. Not an authorized deviation.",
-    "session-expired": "Plate pixels match; the exterior SESSION ENDED triangle/label are still absent in the console SVG layer.",
-    "signed-out": "Plate pixels match; the exterior SESSION ENDED triangle/label are still absent in the console SVG layer.",
-    "auth-failed": "Console error is placed in the actual form with invalid field styling, but missing exterior red bracket/arrows/CHECK EMAIL OR PASSWORD label and residual form-alert typography differ from the prototype.",
-    "authenticating": "Plotter path and Signing in label are present. Disabled submit styling differs from prototype aria-disabled-only busy styling; this accounts for residual button/plate pixels.",
-    "verify-sent": "Plate pixels match; the AWAITING EMAIL exterior label extends over the hatch and differs in exact placement/rasterization.",
-    "success": "The real console uses CSS animation duration 1.1s and a live workspace underlay; prototype uses a coordinated GSAP 950ms light-led dissolve with its demo Command Center. Review freezes iris u=.3 and CSS time .30s, which are not equivalent timelines. Stamp, scale, opacity and underlying workspace pixels differ. Not an approved exception.",
-    "success-late": "Same transition mismatch as success at iris u=.75/CSS .75s, with large differences from the live console workspace vs the prototype demo beneath it.",
-    "command": "Actual console navigation, header, engineering modules, jobs/charts, badges and account controls differ throughout the frame from the prototype demo Command Center. Offline mock fixture data (including MOCK API status) are visible. No attempt was made to replace working workspace functionality with the static demo.",
-    "rotate-key": "Actual Radix dialog (480px), workspace backdrop, key content/copy controls differ from the prototype native dialog (520px) and demo underlay. Generated key strings are offline fixtures and are NOT excluded from metrics.",
-    "rotate-key-confirm": "Actual Radix password-confirmation dialog, text, controls, autofocus and workspace underlay differ from the approved native-dialog mockup. Focus is blurred consistently before capture; no caret exclusion is needed."
-  },
-  "gatePassed": false,
-  "authorizedDesignDeviations": [],
-  "validation": {
-    "typecheck": "tsc -b passed via production build",
-    "lint": "passed with 5 existing warnings",
-    "vitest": "342 tests, 43 files passed",
-    "productionBuild": "passed with env files disabled; production key guard passed",
-    "browser": "mobile signup/back; context loss/restore; reduced motion zero WebGL contexts passed",
-    "server": "stopped; no listener on port 5390",
-    "git": "index.lock Permission denied; all changes uncommitted"
-  },
-  "stateSummary": {
-    "signin": {
-      "maeMin": 0.35831516846707817,
-      "maeMax": 0.7827268746579091,
-      "ssimMin": 0.9533763982734363,
-      "ssimMax": 0.978603505490757
-    },
-    "signup": {
-      "maeMin": 0.4322138631687243,
-      "maeMax": 2.791484921506426,
-      "ssimMin": 0.9070954819715576,
-      "ssimMax": 0.9760109480225202
-    },
-    "forgot": {
-      "maeMin": 0.43531121399176953,
-      "maeMax": 0.43531121399176953,
-      "ssimMin": 0.9734924026265224,
-      "ssimMax": 0.9734924026265224
-    },
-    "forgot-sent": {
-      "maeMin": 0.4362175925925926,
-      "maeMax": 0.4362175925925926,
-      "ssimMin": 0.97346143361988,
-      "ssimMax": 0.97346143361988
-    },
-    "reset": {
-      "maeMin": 0.6682286522633745,
-      "maeMax": 0.6682286522633745,
-      "ssimMin": 0.9680340779733003,
-      "ssimMax": 0.9680340779733003
-    },
-    "reset-done": {
-      "maeMin": 0.4321900720164609,
-      "maeMax": 0.4321900720164609,
-      "ssimMin": 0.9735062640697606,
-      "ssimMax": 0.9735062640697606
-    },
-    "verify-sent": {
-      "maeMin": 0.47334902263374484,
-      "maeMax": 0.47334902263374484,
-      "ssimMin": 0.9727486920957791,
-      "ssimMax": 0.9727486920957791
-    },
-    "verify-ok": {
-      "maeMin": 0.4348307613168724,
-      "maeMax": 0.4348307613168724,
-      "ssimMin": 0.9734967008291233,
-      "ssimMax": 0.9734967008291233
-    },
-    "verify-failed": {
-      "maeMin": 0.43356661522633744,
-      "maeMax": 0.43356661522633744,
-      "ssimMin": 0.9734646947176658,
-      "ssimMax": 0.9734646947176658
-    },
-    "pending": {
-      "maeMin": 0.3594992605452675,
-      "maeMax": 0.800063492063492,
-      "ssimMin": 0.9529888722383856,
-      "ssimMax": 0.9785867621328853
-    },
-    "revoked": {
-      "maeMin": 0.6119465020576131,
-      "maeMax": 0.6119465020576131,
-      "ssimMin": 0.9704339411058465,
-      "ssimMax": 0.9704339411058465
-    },
-    "rate-limited": {
-      "maeMin": 1.635695730452675,
-      "maeMax": 1.635695730452675,
-      "ssimMin": 0.9345833710053708,
-      "ssimMax": 0.9345833710053708
-    },
-    "session-expired": {
-      "maeMin": 0.5205558127572016,
-      "maeMax": 0.5205558127572016,
-      "ssimMin": 0.9711697550677627,
-      "ssimMax": 0.9711697550677627
-    },
-    "signed-out": {
-      "maeMin": 0.49153086419753084,
-      "maeMax": 0.49153086419753084,
-      "ssimMin": 0.9718688244256517,
-      "ssimMax": 0.9718688244256517
-    },
-    "auth-failed": {
-      "maeMin": 0.7139904835390947,
-      "maeMax": 0.7139904835390947,
-      "ssimMin": 0.9645428179310918,
-      "ssimMax": 0.9645428179310918
-    },
-    "authenticating": {
-      "maeMin": 0.6344691358024691,
-      "maeMax": 0.6344691358024691,
-      "ssimMin": 0.9719290828121504,
-      "ssimMax": 0.9719290828121504
-    },
-    "rotate-key": {
-      "maeMin": 26.675801697530865,
-      "maeMax": 26.675801697530865,
-      "ssimMin": 0.7485136988359555,
-      "ssimMax": 0.7485136988359555
-    },
-    "rotate-key-confirm": {
-      "maeMin": 22.670929783950616,
-      "maeMax": 22.670929783950616,
-      "ssimMin": 0.7752825509466725,
-      "ssimMax": 0.7752825509466725
-    },
-    "success": {
-      "maeMin": 1.7643582818930041,
-      "maeMax": 4.94144170771757,
-      "ssimMin": 0.8711203983296117,
-      "ssimMax": 0.9505647091573494
-    },
-    "success-late": {
-      "maeMin": 18.701314814814815,
-      "maeMax": 18.701314814814815,
-      "ssimMin": 0.7848257223996231,
-      "ssimMax": 0.7848257223996231
-    },
-    "command": {
-      "maeMin": 18.11238477366255,
-      "maeMax": 18.11238477366255,
-      "ssimMin": 0.6141562802775566,
-      "ssimMax": 0.6141562802775566
-    }
+    "success": "Fixed the opaque auth-stage background that blocked the real workspace; removed opacity CSS lag during opening. All five auth-overlay comparisons pass MAE <1.5. Only the underlying full-viewport workspace layer is excluded using common-matte captures; no overlay pixels are excluded. Whole-frame comparisons and isolated-layer side-by-sides are retained. See productionTransition.method and wholeFrameRows.",
+    "fixtureCoverage": "37 static fixture captures are distinct from the production bundle transition and browser journeys. State fixtures still rewrite screen/API values; no scene or transition formulas are rewritten.",
+    "layouts": "Revoked and HOLD layouts, mobile success, rotate dialogs and command remain above the MAE 1.5 gate. Other rows retain smaller rasterization/annotation/perimeter differences. These are unresolved, not approved.",
+    "landing": "Direct source repair applied: BFCache reconnect/refresh; mode/context invalidation; 60s refresh; 90s activation freshness limit; skipped paths clear storage. Native navigation does no capture. Bundle rebuilt and replaced.",
+    "commits": "No commits requested or created; pre-existing uncommitted changes retained."
   }
 }

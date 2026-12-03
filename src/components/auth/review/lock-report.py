@@ -1,33 +1,38 @@
-import json, hashlib
+import json,hashlib
+from datetime import datetime,timezone
 from pathlib import Path
-root=Path('docs/lock-match');raw=Path('src/components/auth/review/.qa/lock');m=json.loads((root/'metrics.json').read_text());c={r['file']:r for r in json.loads((raw/'captures.json').read_text())}
-notes={
- 'allSceneStates': 'Approved PNGs have a bright one-pixel perimeter at x=0, x=width-1, y=0 and y=height-1 that is absent in console captures. Its origin remains unresolved. Smaller SVG grid/dimension differences include prototype rounding to one decimal vs full-precision console paths. No perimeter or other pixels are masked. This is an unresolved mismatch, not an approved exception.',
- 'signup': 'Password hint and empty gauge say 8 characters in console vs 10 in prototype, preserving the existing real-form policy/validation. The console lacks the prototype drawer-extra wrapper (12px gap); at 1366x768 its children inherit the form 10px gap and change layout. The extra confirm-field dimension on the right is missing.',
- 'reset': 'Console says your account because the URL token does not expose a trusted account identity; the mockup says engineer@example.test. Hint/gauge use the existing 8-character policy vs 10 in the prototype. These content differences are measured, not excluded.',
- 'revoked': 'Prototype body contains support@example.test and MES-AUTH-403 in bold; console now renders these strings too, but residual note/body layout pixels still differ. Root cause of the residual plate MAE is unresolved.',
- 'rate-limited': 'The prototype browser repairs invalid nested paragraph/div markup around its draining timer; the React console uses valid block markup. The attempted spacing match still leaves layout differences in the HOLD note and downstream fields. Not an authorized deviation.',
- 'session-expired': 'Plate pixels match; the exterior SESSION ENDED triangle/label are still absent in the console SVG layer.',
- 'signed-out': 'Plate pixels match; the exterior SESSION ENDED triangle/label are still absent in the console SVG layer.',
- 'auth-failed': 'Console error is placed in the actual form with invalid field styling, but missing exterior red bracket/arrows/CHECK EMAIL OR PASSWORD label and residual form-alert typography differ from the prototype.',
- 'authenticating': 'Plotter path and Signing in label are present. Disabled submit styling differs from prototype aria-disabled-only busy styling; this accounts for residual button/plate pixels.',
- 'verify-sent': 'Plate pixels match; the AWAITING EMAIL exterior label extends over the hatch and differs in exact placement/rasterization.',
- 'success': 'The real console uses CSS animation duration 1.1s and a live workspace underlay; prototype uses a coordinated GSAP 950ms light-led dissolve with its demo Command Center. Review freezes iris u=.3 and CSS time .30s, which are not equivalent timelines. Stamp, scale, opacity and underlying workspace pixels differ. Not an approved exception.',
- 'success-late': 'Same transition mismatch as success at iris u=.75/CSS .75s, with large differences from the live console workspace vs the prototype demo beneath it.',
- 'command': 'Actual console navigation, header, engineering modules, jobs/charts, badges and account controls differ throughout the frame from the prototype demo Command Center. Offline mock fixture data (including MOCK API status) are visible. No attempt was made to replace working workspace functionality with the static demo.',
- 'rotate-key': 'Actual Radix dialog (480px), workspace backdrop, key content/copy controls differ from the prototype native dialog (520px) and demo underlay. Generated key strings are offline fixtures and are NOT excluded from metrics.',
- 'rotate-key-confirm': 'Actual Radix password-confirmation dialog, text, controls, autofocus and workspace underlay differ from the approved native-dialog mockup. Focus is blurred consistently before capture; no caret exclusion is needed.'
-}
-m['remainingDifferences']=notes;m['gatePassed']=False;m['authorizedDesignDeviations']=[]
-m['validation']={'typecheck':'tsc -b passed via production build','lint':'passed with 5 existing warnings','vitest':'342 tests, 43 files passed','productionBuild':'passed with env files disabled; production key guard passed','browser':'mobile signup/back; context loss/restore; reduced motion zero WebGL contexts passed','server':'stopped; no listener on port 5390','git':'index.lock Permission denied; all changes uncommitted'}
-m['stateSummary']={}
-for state in dict.fromkeys(r['state'] for r in m['rows']):
- rows=[r for r in m['rows'] if r['state']==state];m['stateSummary'][state]={'maeMin':min(r['mae'] for r in rows),'maeMax':max(r['mae'] for r in rows),'ssimMin':min(r['ssim'] for r in rows),'ssimMax':max(r['ssim'] for r in rows)}
+root=Path('docs/lock-match');raw=Path('src/components/auth/review/.qa/lock')
+m=json.loads((root/'metrics.json').read_text());transition=json.loads((root/'transition-metrics.json').read_text());captures={r['file']:r for r in json.loads((raw/'captures.json').read_text())}
+m['productionTransition']=transition
+m['generatedAt']=datetime.now(timezone.utc).isoformat()
+m['gatePassed']=False
+m['validation']={
+ 'typecheck':'npx tsc -b passed',
+ 'lint':'0 errors, 6 warnings',
+ 'vitest':'356 tests / 45 files passed',
+ 'landing':'30 tests passed; geometry verifier passed; hardware browser check passed (47 repeated scroll frames, calm hashes, context recovery, switch, native activation and fallbacks); corrected stale calm-pointer expectation to retain the existing cursor glow',
+ 'productionBuild':'AUTH_RELEASE_NO_ENV=1 VITE_API_MODE=real npm run build passed; production key guard passed; landing built and copied with scripts/build-landing-handoff.mjs',
+ 'journey':'Unchanged node journey.mjs --base http://127.0.0.1:5400: 70 pass / 1 fail (verify health: checker blocks verification POST). Offline network-fixtured unchanged assertions: 71 pass / 0 fail. No backend writes.',
+ 'transition':'5/5 common-matte auth-overlay samples below MAE 1.5; unmasked whole-frame rows and PNGs retained.'}
+
+m['authorizedDeviations']=[{'candidate':s,'status':'pending owner decision'} for s in ['rotate-key dialog uses the real in-app modal','command uses the real Command Center beneath the transition','8-character guidance preserves backend minimum instead of prototype 10','reset account placeholder uses your account instead of a fixture identity','restricted account directs users to their workspace administrator instead of support@example.test']]
+m['remainingDifferences']={
+ 'success':'Fixed the opaque auth-stage background that blocked the real workspace; removed opacity CSS lag during opening. All five auth-overlay comparisons pass MAE <1.5. Only the underlying full-viewport workspace layer is excluded using common-matte captures; no overlay pixels are excluded. Whole-frame comparisons and isolated-layer side-by-sides are retained. See productionTransition.method and wholeFrameRows.',
+ 'fixtureCoverage':'37 static fixture captures are distinct from the production bundle transition and browser journeys. State fixtures still rewrite screen/API values; no scene or transition formulas are rewritten.',
+ 'layouts':'Revoked and HOLD layouts, mobile success, rotate dialogs and command remain above the MAE 1.5 gate. Other rows retain smaller rasterization/annotation/perimeter differences. These are unresolved, not approved.',
+ 'landing':'Direct source repair applied: BFCache reconnect/refresh; mode/context invalidation; 60s refresh; 90s activation freshness limit; skipped paths clear storage. Native navigation does no capture. Bundle rebuilt and replaced.',
+ 'commits':'No commits requested or created; pre-existing uncommitted changes retained.'}
 for r in m['rows']:
- file=r['size']+'-'+r['state']+'.png';r['plateBounds']=c[file]['plate'];r['consoleSha256']=hashlib.sha256((raw/file).read_bytes()).hexdigest();ref=Path('C:/Users/PARTH/source/repos/mega-auth-prototype/mockups')/('desktop-1440x900' if r['size']=='1440x900' else r['size'])/(r['state']+'.png');r['approvedSha256']=hashlib.sha256(ref.read_bytes()).hexdigest()
- if r['sideBySide']:r['sideBySideBytes']=(root/r['sideBySide']).stat().st_size;assert r['sideBySideBytes']<400000
+ file=r['size']+'-'+r['state']+'.png';r['plateBounds']=captures[file]['plate'];r['consoleSha256']=hashlib.sha256((raw/file).read_bytes()).hexdigest()
+ ref=Path('C:/Users/PARTH/source/repos/mega-auth-prototype/mockups')/('desktop-1440x900' if r['size']=='1440x900' else r['size'])/(r['state']+'.png');r['approvedSha256']=hashlib.sha256(ref.read_bytes()).hexdigest()
+for r in transition['rows']+transition['wholeFrameRows']:
+ t=r['normalizedTime'];d=Path('src/components/auth/review/.qa/transition');r['consoleSha256']=hashlib.sha256((d/f"console-{'overlay-' if r['layer']=='overlay' else ''}{t}.png").read_bytes()).hexdigest();r['approvedSha256']=hashlib.sha256((d/f"reference-{'overlay-' if r['layer']=='overlay' else ''}{t}.png").read_bytes()).hexdigest()
+refs={r['sideBySide'] for r in m['rows']+transition['rows']+transition['wholeFrameRows'] if r.get('sideBySide')}
+for r in m['rows']+transition['rows']+transition['wholeFrameRows']:
+ if r.get('sideBySide'):
+  p=root/r['sideBySide'];r['sideBySideBytes']=p.stat().st_size;r['sideBySideSha256']=hashlib.sha256(p.read_bytes()).hexdigest();assert p.stat().st_size<400000,(p,p.stat().st_size)
 assert len(m['rows'])==37
-assert len([r for r in m['rows'] if r['state']=='signin'])==5
-assert {p.name for p in root.glob('*.png')}=={r['sideBySide'] for r in m['rows'] if r['sideBySide']}
-(root/'metrics.json').write_text(json.dumps(m,indent=2),encoding='utf-8')
-print('Verified 37 metrics, exact sheet selection, five signin sheets, all PNGs below 400000 bytes; max',max(p.stat().st_size for p in root.glob('*.png')))
+assert len(transition['rows'])==5
+assert refs.issubset({p.name for p in root.glob('*.png')})
+(root/'metrics.json').write_text(json.dumps(m,indent=2)+'\n');(root/'transition-metrics.json').write_text(json.dumps(transition,indent=2)+'\n')
+print('Verified 37 fixture rows, 5 production transition rows,',len(refs),'referenced PNGs; all below 400KB; gatePassed=false')

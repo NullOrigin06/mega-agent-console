@@ -1,0 +1,1013 @@
+{
+  "method": "Full viewport RGB MAE and 8x8 luminance SSIM. Whole-frame rows retain the real workspace versus prototype placeholder. Overlay rows exclude only the underlying workspace rendering layer (full viewport), by hiding #command in the reference and auth-stage siblings in console, over the same #05070b matte. No auth overlay, scene, annotation, plate or perimeter pixels are cropped/masked. Both unmodified composited frames and isolated-layer frames are shown side by side. Browser-clock instrumentation and offline network fixtures; shipped locked prototype reference.",
+  "rows": [
+    {
+      "state": "production-success",
+      "layer": "overlay",
+      "size": "1440x900",
+      "normalizedTime": 0.1,
+      "sideBySide": "1440x900-transition-overlay-0.1.png",
+      "mae": 0.551068158436214,
+      "ssim": 0.9668348458184202,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 0.551068158436214,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1024,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 63.40625
+        },
+        {
+          "x": 1024,
+          "y": 424,
+          "width": 8,
+          "height": 8,
+          "mae": 61.473958333333336
+        },
+        {
+          "x": 1024,
+          "y": 456,
+          "width": 8,
+          "height": 8,
+          "mae": 57.489583333333336
+        },
+        {
+          "x": 1024,
+          "y": 448,
+          "width": 8,
+          "height": 8,
+          "mae": 57.380208333333336
+        },
+        {
+          "x": 1024,
+          "y": 416,
+          "width": 8,
+          "height": 8,
+          "mae": 53.052083333333336
+        },
+        {
+          "x": 1024,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 50.651041666666664
+        },
+        {
+          "x": 1024,
+          "y": 504,
+          "width": 8,
+          "height": 8,
+          "mae": 48.380208333333336
+        },
+        {
+          "x": 1024,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 48.177083333333336
+        },
+        {
+          "x": 1024,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 47.651041666666664
+        },
+        {
+          "x": 1024,
+          "y": 472,
+          "width": 8,
+          "height": 8,
+          "mae": 46.713541666666664
+        },
+        {
+          "x": 688,
+          "y": 192,
+          "width": 8,
+          "height": 8,
+          "mae": 39.786458333333336
+        },
+        {
+          "x": 1024,
+          "y": 488,
+          "width": 8,
+          "height": 8,
+          "mae": 39.078125
+        }
+      ],
+      "consoleSha256": "50311bb1adbe715976ceee75e0610e1ea6c8b7e7572dde3749d9f801e0a7b059",
+      "approvedSha256": "842a6601acaba55e779d4745c2fe59038e4e402e263c2f281ec10d3707e34922",
+      "sideBySideBytes": 156661,
+      "sideBySideSha256": "c9bac3d0c51d089050b43da6788e3e565e5e7f8146515a68a71dede0ef403a2b"
+    },
+    {
+      "state": "production-success",
+      "layer": "overlay",
+      "size": "1440x900",
+      "normalizedTime": 0.3,
+      "sideBySide": "1440x900-transition-overlay-0.3.png",
+      "mae": 0.7409981995884773,
+      "ssim": 0.9721988879708483,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 0.7409981995884773,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 600,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.854166666666664
+        },
+        {
+          "x": 832,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.635416666666664
+        },
+        {
+          "x": 608,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.479166666666664
+        },
+        {
+          "x": 824,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.395833333333336
+        },
+        {
+          "x": 616,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.854166666666664
+        },
+        {
+          "x": 816,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.697916666666664
+        },
+        {
+          "x": 624,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.65625
+        },
+        {
+          "x": 640,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.041666666666664
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.71875
+        },
+        {
+          "x": 672,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.708333333333336
+        },
+        {
+          "x": 808,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.59375
+        },
+        {
+          "x": 792,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.572916666666664
+        }
+      ],
+      "consoleSha256": "bbec82f87345d84dd2a323647ad2d0f0ed4343fe67f001d703d16d85479fb3a3",
+      "approvedSha256": "0ce9000c494112263b37c541b428a5aeaed6eb4398d5b67ff5784aed3ad9fa2d",
+      "sideBySideBytes": 142025,
+      "sideBySideSha256": "1a9fae5da01d4347f84506b1014ea2075b189e815e4d745a36a4389e0e84cd0d"
+    },
+    {
+      "state": "production-success",
+      "layer": "overlay",
+      "size": "1440x900",
+      "normalizedTime": 0.5,
+      "sideBySide": "1440x900-transition-overlay-0.5.png",
+      "mae": 0.4567736625514403,
+      "ssim": 0.9742974027478023,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 0.4567736625514403,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 480,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.322916666666664
+        },
+        {
+          "x": 672,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.854166666666668
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.833333333333332
+        },
+        {
+          "x": 688,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.677083333333332
+        },
+        {
+          "x": 872,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.677083333333332
+        },
+        {
+          "x": 720,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.59375
+        },
+        {
+          "x": 856,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.59375
+        },
+        {
+          "x": 920,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.541666666666668
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.520833333333332
+        },
+        {
+          "x": 600,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.489583333333332
+        },
+        {
+          "x": 768,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.479166666666668
+        },
+        {
+          "x": 640,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.458333333333332
+        }
+      ],
+      "consoleSha256": "183b73dec6cd64f7d81f008bbd8172895826f99acd98b8198f64af505584d473",
+      "approvedSha256": "17164ea774bff55a4e2d6e6b94395f7da53e3d3a1a8bb95d79429743b6d0e731",
+      "sideBySideBytes": 138390,
+      "sideBySideSha256": "1df26ffa79d6c260a3c1c8918ae4ddd0747355cd6e6d9e6eb2e8fcc76b4598e8"
+    },
+    {
+      "state": "production-success",
+      "layer": "overlay",
+      "size": "1440x900",
+      "normalizedTime": 0.7,
+      "sideBySide": "1440x900-transition-overlay-0.7.png",
+      "mae": 0.12332201646090535,
+      "ssim": 0.9820047040778944,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 0.12332201646090535,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 0,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 12.854166666666666
+        },
+        {
+          "x": 1432,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 12.739583333333334
+        },
+        {
+          "x": 1352,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 10
+        },
+        {
+          "x": 1336,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 9.979166666666666
+        },
+        {
+          "x": 152,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 9.916666666666666
+        },
+        {
+          "x": 1280,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 9.90625
+        },
+        {
+          "x": 80,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 9.895833333333334
+        },
+        {
+          "x": 1312,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 9.854166666666666
+        },
+        {
+          "x": 72,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 9.833333333333334
+        },
+        {
+          "x": 1320,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 9.833333333333334
+        },
+        {
+          "x": 1328,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 9.833333333333334
+        },
+        {
+          "x": 96,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 9.8125
+        }
+      ],
+      "consoleSha256": "b30353bcd7b1f82be1713987995dbe7ef49e7e63dc55fec21349cb17f1e155e9",
+      "approvedSha256": "b27a26a7f9111c377974f11a023186b5ab52b751de342a56327b44e2ccadd10e",
+      "sideBySideBytes": 109257,
+      "sideBySideSha256": "be75340a7fa6519b83b1a9748255e8842b1085bf9bd7b1cf9aa7568bc48f4be0"
+    },
+    {
+      "state": "production-success",
+      "layer": "overlay",
+      "size": "1440x900",
+      "normalizedTime": 0.9,
+      "sideBySide": "1440x900-transition-overlay-0.9.png",
+      "mae": 0.009868569958847736,
+      "ssim": 0.9995481463419813,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 0.009868569958847736,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [],
+      "consoleSha256": "231ee38400ac565802bf696144f740c635fa7649faa8136381dfc4b039a05fb9",
+      "approvedSha256": "5a9ce2f8a2fe2d079d4208f161be93753176d9cfeb829c5aa4e3d8c4602da5d7",
+      "sideBySideBytes": 23781,
+      "sideBySideSha256": "941e636f9c9487d7e21f41e2265c1d530f11be6e758d98dde4f70a5139068b7b"
+    }
+  ],
+  "wholeFrameRows": [
+    {
+      "state": "production-success",
+      "layer": "whole",
+      "size": "1440x900",
+      "normalizedTime": 0.1,
+      "sideBySide": "1440x900-transition-0.1.png",
+      "mae": 0.551068158436214,
+      "ssim": 0.9668348458184202,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 0.551068158436214,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 1024,
+          "y": 464,
+          "width": 8,
+          "height": 8,
+          "mae": 63.40625
+        },
+        {
+          "x": 1024,
+          "y": 424,
+          "width": 8,
+          "height": 8,
+          "mae": 61.473958333333336
+        },
+        {
+          "x": 1024,
+          "y": 456,
+          "width": 8,
+          "height": 8,
+          "mae": 57.489583333333336
+        },
+        {
+          "x": 1024,
+          "y": 448,
+          "width": 8,
+          "height": 8,
+          "mae": 57.380208333333336
+        },
+        {
+          "x": 1024,
+          "y": 416,
+          "width": 8,
+          "height": 8,
+          "mae": 53.052083333333336
+        },
+        {
+          "x": 1024,
+          "y": 480,
+          "width": 8,
+          "height": 8,
+          "mae": 50.651041666666664
+        },
+        {
+          "x": 1024,
+          "y": 504,
+          "width": 8,
+          "height": 8,
+          "mae": 48.380208333333336
+        },
+        {
+          "x": 1024,
+          "y": 496,
+          "width": 8,
+          "height": 8,
+          "mae": 48.177083333333336
+        },
+        {
+          "x": 1024,
+          "y": 432,
+          "width": 8,
+          "height": 8,
+          "mae": 47.651041666666664
+        },
+        {
+          "x": 1024,
+          "y": 472,
+          "width": 8,
+          "height": 8,
+          "mae": 46.713541666666664
+        },
+        {
+          "x": 688,
+          "y": 192,
+          "width": 8,
+          "height": 8,
+          "mae": 39.786458333333336
+        },
+        {
+          "x": 1024,
+          "y": 488,
+          "width": 8,
+          "height": 8,
+          "mae": 39.078125
+        }
+      ],
+      "consoleSha256": "50311bb1adbe715976ceee75e0610e1ea6c8b7e7572dde3749d9f801e0a7b059",
+      "approvedSha256": "842a6601acaba55e779d4745c2fe59038e4e402e263c2f281ec10d3707e34922",
+      "sideBySideBytes": 156661,
+      "sideBySideSha256": "c9bac3d0c51d089050b43da6788e3e565e5e7f8146515a68a71dede0ef403a2b"
+    },
+    {
+      "state": "production-success",
+      "layer": "whole",
+      "size": "1440x900",
+      "normalizedTime": 0.3,
+      "sideBySide": "1440x900-transition-0.3.png",
+      "mae": 0.7409981995884773,
+      "ssim": 0.9721988879708483,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 0.7409981995884773,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 600,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.854166666666664
+        },
+        {
+          "x": 832,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.635416666666664
+        },
+        {
+          "x": 608,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.479166666666664
+        },
+        {
+          "x": 824,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 34.395833333333336
+        },
+        {
+          "x": 616,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.854166666666664
+        },
+        {
+          "x": 816,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.697916666666664
+        },
+        {
+          "x": 624,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.65625
+        },
+        {
+          "x": 640,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 33.041666666666664
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.71875
+        },
+        {
+          "x": 672,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.708333333333336
+        },
+        {
+          "x": 808,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.59375
+        },
+        {
+          "x": 792,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.572916666666664
+        }
+      ],
+      "consoleSha256": "bbec82f87345d84dd2a323647ad2d0f0ed4343fe67f001d703d16d85479fb3a3",
+      "approvedSha256": "0ce9000c494112263b37c541b428a5aeaed6eb4398d5b67ff5784aed3ad9fa2d",
+      "sideBySideBytes": 142025,
+      "sideBySideSha256": "61073e60034f070f85d80e9e66fdd7d589e32c92a2e91d36027a4fe92b152bf6"
+    },
+    {
+      "state": "production-success",
+      "layer": "whole",
+      "size": "1440x900",
+      "normalizedTime": 0.5,
+      "sideBySide": "1440x900-transition-0.5.png",
+      "mae": 0.4567736625514403,
+      "ssim": 0.9742974027478023,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 0.4567736625514403,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 480,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 32.322916666666664
+        },
+        {
+          "x": 672,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.854166666666668
+        },
+        {
+          "x": 528,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.833333333333332
+        },
+        {
+          "x": 688,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.677083333333332
+        },
+        {
+          "x": 872,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.677083333333332
+        },
+        {
+          "x": 720,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.59375
+        },
+        {
+          "x": 856,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.59375
+        },
+        {
+          "x": 920,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.541666666666668
+        },
+        {
+          "x": 464,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.520833333333332
+        },
+        {
+          "x": 600,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.489583333333332
+        },
+        {
+          "x": 768,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.479166666666668
+        },
+        {
+          "x": 640,
+          "y": 896,
+          "width": 8,
+          "height": 4,
+          "mae": 31.458333333333332
+        }
+      ],
+      "consoleSha256": "183b73dec6cd64f7d81f008bbd8172895826f99acd98b8198f64af505584d473",
+      "approvedSha256": "17164ea774bff55a4e2d6e6b94395f7da53e3d3a1a8bb95d79429743b6d0e731",
+      "sideBySideBytes": 138390,
+      "sideBySideSha256": "1df26ffa79d6c260a3c1c8918ae4ddd0747355cd6e6d9e6eb2e8fcc76b4598e8"
+    },
+    {
+      "state": "production-success",
+      "layer": "whole",
+      "size": "1440x900",
+      "normalizedTime": 0.7,
+      "sideBySide": "1440x900-transition-0.7.png",
+      "mae": 5.732548868312757,
+      "ssim": 0.8687023873698934,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 5.732548868312757,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 77.046875
+        },
+        {
+          "x": 24,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 76.78125
+        },
+        {
+          "x": 24,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 72.16666666666667
+        },
+        {
+          "x": 32,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 72.16666666666667
+        },
+        {
+          "x": 16,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 72.10416666666667
+        },
+        {
+          "x": 32,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 71.0625
+        },
+        {
+          "x": 16,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 69.58333333333333
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 64.5625
+        },
+        {
+          "x": 24,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 63.239583333333336
+        },
+        {
+          "x": 360,
+          "y": 632,
+          "width": 8,
+          "height": 8,
+          "mae": 62.645833333333336
+        },
+        {
+          "x": 288,
+          "y": 176,
+          "width": 8,
+          "height": 8,
+          "mae": 58.463541666666664
+        },
+        {
+          "x": 328,
+          "y": 184,
+          "width": 8,
+          "height": 8,
+          "mae": 53.515625
+        }
+      ],
+      "consoleSha256": "e709feacbe5c1efe6bbbcd92c631dfbdeb8fd40a348ea3779a5436113753a638",
+      "approvedSha256": "6472077ffc2bfda3dff00818bbfcfc88ccc7dd578b33ecf1e52589a40f662193",
+      "sideBySideBytes": 194931,
+      "sideBySideSha256": "2115ceb3f4391e4a61a1ac9e8d31aab018ebe51025da295d1961808880da43ce"
+    },
+    {
+      "state": "production-success",
+      "layer": "whole",
+      "size": "1440x900",
+      "normalizedTime": 0.9,
+      "sideBySide": "1440x900-transition-0.9.png",
+      "mae": 17.028140946502056,
+      "ssim": 0.7005779430813566,
+      "regions": {
+        "plate": {
+          "mae": 0,
+          "pixels": 0
+        },
+        "outsidePlate": {
+          "mae": 17.028140946502056,
+          "pixels": 1296000
+        }
+      },
+      "worstTiles": [
+        {
+          "x": 32,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 231.80208333333334
+        },
+        {
+          "x": 24,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 230.91666666666666
+        },
+        {
+          "x": 24,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 217.04166666666666
+        },
+        {
+          "x": 32,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 217.04166666666666
+        },
+        {
+          "x": 16,
+          "y": 32,
+          "width": 8,
+          "height": 8,
+          "mae": 216.83854166666666
+        },
+        {
+          "x": 32,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 213.69791666666666
+        },
+        {
+          "x": 16,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 209.14583333333334
+        },
+        {
+          "x": 16,
+          "y": 16,
+          "width": 8,
+          "height": 8,
+          "mae": 194.14583333333334
+        },
+        {
+          "x": 24,
+          "y": 24,
+          "width": 8,
+          "height": 8,
+          "mae": 190.14583333333334
+        },
+        {
+          "x": 360,
+          "y": 632,
+          "width": 8,
+          "height": 8,
+          "mae": 188.41666666666666
+        },
+        {
+          "x": 288,
+          "y": 176,
+          "width": 8,
+          "height": 8,
+          "mae": 175.27604166666666
+        },
+        {
+          "x": 328,
+          "y": 184,
+          "width": 8,
+          "height": 8,
+          "mae": 161.28125
+        }
+      ],
+      "consoleSha256": "64cd25234e19bb960fe70366c6a329a36b0da513a95bcb966030025598afc912",
+      "approvedSha256": "b44aec221a47b24201fd8af32543ed9016b77ae24dc7eef8981a875b884fabab",
+      "sideBySideBytes": 107942,
+      "sideBySideSha256": "2902f70006286cee29b53781cd520f89b6a3f20390012adaaf5ac265591c3a23"
+    }
+  ],
+  "gatePassed": true
+}

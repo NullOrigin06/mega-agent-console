@@ -1,3 +1,4 @@
+import {setAuthSession,getAuthSession} from "../../utils/authSession";
 import { StrictMode } from "react";
 import {beforeEach,describe,it,expect,vi} from "vitest";
 import {render,screen,fireEvent,waitFor,cleanup,act} from "@testing-library/react";
@@ -39,7 +40,7 @@ describe("instrument plate",()=>{
  it("reset consumes URL token and never installs or signs in a session",async()=>{
   history.replaceState({},"","/?resetToken=reset-secret");vi.mocked(api.resetPassword).mockResolvedValue({userId:"x",apiKey:"ignored"});const done=vi.fn();render(<AuthScreen onLoginSuccess={done}/>);
   fill("New password","new-password");fill("Confirm new password","new-password");send("Update password");
-  await screen.findByRole("heading",{name:"Password updated"});expect(api.resetPassword).toHaveBeenCalledWith("reset-secret","new-password");expect(done).not.toHaveBeenCalled();expect(localStorage.length).toBe(0);expect(location.search).toBe("");
+  await screen.findByRole("heading",{name:"Password updated"});expect(api.resetPassword).toHaveBeenCalledWith("reset-secret","new-password");expect(done).not.toHaveBeenCalled();expect(localStorage.length).toBe(0);expect(location.search).toBe("?signin=reset");
  });
  it.each([true,false])("verification token succeeds=%s once in StrictMode",async(ok)=>{
   history.replaceState({},"","/?verifyToken=verify-secret");if(ok)vi.mocked(api.verifyEmail).mockResolvedValue({message:"ok"});else vi.mocked(api.verifyEmail).mockRejectedValue(new AuthHttpError(400,"expired"));
@@ -116,3 +117,30 @@ describe("handoff consumption",()=>{
    expect(screen.getByRole("alert")).toHaveTextContent("That email and password did not match");
   } finally {vi.useRealTimers();}
  });
+it('keeps verify failure decoration instead of credential rejection',async()=>{
+ history.replaceState({},'', '/?verifyToken=expired');vi.mocked(api.verifyEmail).mockRejectedValue(new AuthHttpError(410,'expired'));
+ const {container}=render(<AuthScreen onLoginSuccess={vi.fn()}/>);await screen.findByRole('heading',{name:'Link expired'});
+ expect(container.querySelector('[data-state]')).toHaveAttribute('data-state','verify-failed');
+});
+it('consumes logout reason and clears its presentation on switching screens',()=>{
+ sessionStorage.setItem('mega:auth-reason','signed-out');render(<AuthScreen onLoginSuccess={vi.fn()}/>);send('Create an account');
+ expect(screen.getByText('Join your workspace')).toBeInTheDocument();expect(sessionStorage.getItem('mega:auth-reason')).toBeNull();
+});
+it('shows a recoverable reset state after token-free reload',()=>{
+ history.replaceState({},'', '/?signin=reset');render(<AuthScreen onLoginSuccess={vi.fn()}/>);
+ expect(screen.getByText('This reset link was already used or expired. Request a new one')).toBeInTheDocument();send('Request a new reset link');expect(screen.getByRole('heading',{name:'Reset password'})).toBeInTheDocument();
+});
+it('reaches maximum displayed password strength',()=>{
+ history.replaceState({},'', '/?signin=signup');render(<AuthScreen onLoginSuccess={vi.fn()}/>);fill('Create password','a long and memorable passphrase');expect(screen.getByText(/4\/4/)).toBeInTheDocument();
+});
+
+it('clears the old signed-in key after a successful reset',async()=>{
+ setAuthSession({userId:'u',apiKey:'old',email:'a@example.test'});history.replaceState({},'', '/?resetToken=reset');vi.mocked(api.resetPassword).mockResolvedValue({userId:'u',apiKey:'new'});
+ render(<AuthScreen onLoginSuccess={vi.fn()}/>);fill('New password','new-password');fill('Confirm new password','new-password');send('Update password');await screen.findByRole('heading',{name:'Password updated'});expect(getAuthSession()).toBeNull();
+});
+it('keeps service failures on the login presentation without credential blame',async()=>{
+ vi.mocked(api.login).mockRejectedValue(new AuthHttpError(503,'unavailable'));const {container}=render(<AuthScreen onLoginSuccess={vi.fn()}/>);fill('Email','a@example.test');fill('Password','password');send('Sign in');await screen.findByText(/Unable to complete the request/);expect(container.querySelector('[data-state]')).toHaveAttribute('data-state','signin');expect(screen.queryByText('Check email or password.')).toBeNull();
+});
+it('reset confirmation uses the backend one-hour lifetime',async()=>{
+ vi.mocked(api.forgotPassword).mockResolvedValue({message:'ok'});render(<AuthScreen onLoginSuccess={vi.fn()}/>);send('Forgot password?');fill('Email','a@example.test');send('Send reset link');await screen.findByText(/expires in one hour/);
+});

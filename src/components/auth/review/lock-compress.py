@@ -9,6 +9,7 @@ for p in root.glob('*.png'):
   n=struct.unpack('>I',b[pos:pos+4])[0];t=b[pos+4:pos+8];v=b[pos+8:pos+8+n];pos+=12+n
   if t==b'IHDR':w,h,depth,color,*_=struct.unpack('>IIBBBBB',v)
   if t==b'IDAT':data+=v
+ if color!=6:continue
  raw=zlib.decompress(data);stride=w*4;rows=[];prev=bytearray(stride)
  for y in range(h):
   f=raw[y*(stride+1)];r=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)])
@@ -24,7 +25,7 @@ for p in root.glob('*.png'):
   rows.append(r);prev=r
  hist=collections.Counter(tuple(r[x:x+3]) for r in rows for x in range(0,stride,4))
  boxes=[list(hist)]
- while len(boxes)<256:
+ while len(boxes)<min(256,len(hist)):
   best=max(range(len(boxes)),key=lambda i:max(max(c[k] for c in boxes[i])-min(c[k] for c in boxes[i]) for k in range(3))*sum(hist[c] for c in boxes[i]) if len(boxes[i])>1 else -1)
   box=boxes.pop(best);axis=max(range(3),key=lambda k:max(c[k] for c in box)-min(c[k] for c in box));box.sort(key=lambda c:c[axis]);half=sum(hist[c] for c in box)/2;total=0;cut=1
   for j,c in enumerate(box[:-1]):

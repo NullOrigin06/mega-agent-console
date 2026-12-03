@@ -12,5 +12,6 @@
     img.id = 'handoff-bootstrap'; img.alt = ''; img.src = f.jpeg;
     img.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:999;pointer-events:none';
     document.body.append(img);
+    setTimeout(() => { img.remove(); try { sessionStorage.removeItem('mega:landing-handoff'); } catch {} }, 4000);
   } catch {}
 })();

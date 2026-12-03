@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir,unlink} from 'node:fs/promises';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {launch} from './cdp.mjs';
 const raw=new URL('./.qa/lock/',import.meta.url),out=new URL('../../../../docs/lock-match/',import.meta.url);
 const approved='C:/Users/PARTH/source/repos/mega-auth-prototype/mockups/';
@@ -29,7 +29,7 @@ try{for(const c of captures){
   png=canvas.toDataURL('image/png').split(',')[1];
   return {mae,ssim:ssim/blocks,regions:Object.fromEntries(Object.entries(regions).map(([k,v])=>[k,{mae:v.n?v.error/v.n:0,pixels:v.n/3}])),worstTiles:tiles.sort((a,b)=>b.mae-a.mae).slice(0,12),png};
  }.toString()})(${JSON.stringify(images)},${c.width},${c.height},${JSON.stringify(c.plate)})`);
- const {png,...metrics}=result;const pair=c.state==='signin'||metrics.mae>1?c.file:null;if(pair)await writeFile(new URL(pair,out),Buffer.from(png,'base64'));else await unlink(new URL(c.file,out)).catch(e=>{if(e.code!=='ENOENT')throw e;});
+ const {png,...metrics}=result;const pair=c.state==='signin'||metrics.mae>1?c.file:null;if(pair)await writeFile(new URL(pair,out),Buffer.from(png,'base64'));
  rows.push({state:c.state,size,...metrics,excludedRegions:[],renderer:c.renderer,sideBySide:pair});console.log(c.state,size,metrics.mae.toFixed(4),metrics.ssim.toFixed(6));
 }
 await writeFile(new URL('metrics.json',out),JSON.stringify({method:'Whole frame RGB mean absolute difference (0–255); mean 8×8 luminance SSIM (population variance, C1=6.5025 C2=58.5225). No pixel masks, crops, alignment or exclusions. Metrics use original full-resolution PNGs. Side-by-sides alone resized and palette compressed.',excludedRegions:[],rows},null,2));

@@ -20,6 +20,7 @@ export function readUrlToken(): { mode: UrlTokenMode; token: string } | null {
 
 export function clearUrlToken(): void {
   const url = new URL(window.location.href);
+  if (url.searchParams.has("resetToken")) url.searchParams.set("signin", "reset");
   url.searchParams.delete("resetToken");
   url.searchParams.delete("verifyToken");
   window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
