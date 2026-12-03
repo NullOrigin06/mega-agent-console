@@ -53,11 +53,12 @@ export function CommandPalette({
       overlayClassName="command-palette-overlay"
       contentClassName="command-palette-content"
     >
-      <Command.Input autoFocus placeholder="Search modules, jobs, actions..." />
+      <div className="app-command-caption">COMMAND INDEX <span>Esc to close</span></div>
+      <Command.Input aria-label="Search commands" autoFocus placeholder="Search modules, jobs, actions..." />
       <Command.List>
         <Command.Empty>No results found.</Command.Empty>
 
-        <Command.Group heading="Navigate">
+        <Command.Group heading="Workspace & engineering">
           <Command.Item onSelect={() => run(() => onNavigate("modules"))}>
             <IconGrid size={15} />
             <span>Command Center</span>

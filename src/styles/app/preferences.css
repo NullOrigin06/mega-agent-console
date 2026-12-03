@@ -1,0 +1,11 @@
+.mega-app .app-preferences-overlay{position:fixed;inset:0;background:#10182199;z-index:210}
+.mega-app .app-preferences{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100vw - 32px));max-height:90dvh;overflow:auto;z-index:211;padding:28px;background:var(--app-metal),var(--app-plate);color:var(--app-ink);border:1px solid var(--app-line);border-top:2px solid var(--app-gold);border-radius:8px;box-shadow:0 24px 80px #0005}
+.mega-app .app-preferences-caption{font-size:10px;letter-spacing:1.8px;color:var(--app-muted);margin-bottom:12px}
+.mega-app .app-preferences h2{font-size:24px;font-weight:500;margin-bottom:8px}
+.mega-app .app-preferences>p{font-size:13px;color:var(--app-text);line-height:1.6;margin-bottom:24px}
+.mega-app .app-preferences :is(fieldset,.p0-selector){display:flex;flex-wrap:wrap;gap:16px;border:0;border-top:1px solid var(--app-faint);padding:16px 0;margin:10px 0}
+.mega-app .app-preferences legend{font-size:12px;color:var(--app-muted);padding-right:10px}
+.mega-app .app-preferences label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--app-ink);cursor:pointer}
+.mega-app .app-preferences input{accent-color:var(--app-blue);width:16px;height:16px}
+.mega-app .app-sound p{width:100%;font-size:11px;color:var(--app-muted)}
+.mega-app .app-preferences>button{float:right;min-width:80px}

@@ -16,8 +16,12 @@ import { PipelineStatusRail } from "./PipelineStatusRail";
 import { CommandPalette } from "../common/CommandPalette";
 import { RotateKeyModal } from "../auth/RotateKeyModal";
 import { AdminRequestsModal } from "../admin/AdminRequestsModal";
-import { AmbientBackground } from "../ambient/AmbientBackground";
-import { JobStreamBackground } from "../ambient/JobStreamBackground";
+import * as Drawer from "@radix-ui/react-dialog";
+import { useSidebarCollapse } from "../../persistence";
+import type { DataProvenance } from "../../data/view";
+import { PreferencesDialog } from "./PreferencesDialog";
+import "../../styles/app/shell.css";
+
 import { useAmbientSuspend } from "../ambient/useAmbientBus";
 import { useSoundCues } from "../ambient/useSoundCues";
 
@@ -25,10 +29,12 @@ type Page = "modules" | "jobs";
 
 interface AppShellProps {
   page: Page;
+  pageTitle?: string;
+  provenance?: DataProvenance;
   workspaceModule: ModuleKind | null;
-  /** Module of the job open in Job detail, when that job is running (ambient glow). */
+  /** Module of a running job detail; retained in the sound page key. */
   detailModule?: ModuleKind | null;
-  /** True only on the Jobs Dashboard list - the one page with the job-stream background. */
+  /** True only on the Jobs Dashboard list; distinguishes its header from job detail. */
   jobsDashboard?: boolean;
   jobs: JobSummary[];
   agents: PairedAgentInfo[];
@@ -50,6 +56,8 @@ interface AppShellProps {
 
 function AppShellContent({
   page,
+  pageTitle,
+  provenance,
   workspaceModule,
   detailModule = null,
   jobsDashboard = false,
@@ -71,8 +79,16 @@ function AppShellContent({
 }: AppShellProps) {
   const { theme } = useTheme();
   const { motionPref } = useAmbientBus();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useSidebarCollapse(session?.userId ?? "workspace");
+  const [compact, setCompact] = useState(() => window.matchMedia?.("(max-width: 1100px)").matches ?? false);
+  const [preferencesOpen, setPreferencesOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia?.("(max-width: 1100px)");
+    const update = () => { setCompact(mq?.matches ?? false); setMobileNavOpen(false); };
+    mq?.addEventListener("change", update);
+    return () => mq?.removeEventListener("change", update);
+  }, []);
   const [showRotateKey, setShowRotateKey] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -81,7 +97,7 @@ function AppShellContent({
   // background on a static frame while they're open instead of re-blurring
   // a moving one every frame.
   useAmbientSuspend("palette", paletteOpen);
-  useAmbientSuspend("modal", (showRotateKey || showAdmin) && Boolean(session));
+  useAmbientSuspend("modal", preferencesOpen || mobileNavOpen || ((showRotateKey || showAdmin) && Boolean(session)));
 
   // Optional UI sounds (off by default; silent while ambient motion is paused).
   useSoundCues({ pageKey: `${page}|${jobsDashboard}|${workspaceModule ?? ""}|${detailModule ?? ""}`, jobs });
@@ -115,28 +131,10 @@ function AppShellContent({
     latest: latestAgentVersion,
   };
 
-  // Below the sidebar's mobile breakpoint it's off-canvas by default (see
-  // index.css's `@media (max-width: 900px)` rule) - any navigation there
-  // should also close it again, same as a click on the backdrop.
+  // Navigation closes the modal drawer; desktop collapse persists independently.
   const closeMobileNav = () => setMobileNavOpen(false);
 
-  if (Gallery && new URLSearchParams(location.search).has("ui-gallery")) return <Tooltip.Provider><PortalScopes/><div className="mega-app" data-theme={theme} data-motion={motionPref}><Suspense fallback={null}><Gallery/></Suspense></div></Tooltip.Provider>;
-
-  return (
-    <Tooltip.Provider delayDuration={300}>
-      <PortalScopes/>
-      <div className="mega-app" data-theme={theme} data-motion={motionPref}>
-      <div className="app-shell">
-        <AmbientBackground
-          page={page}
-          workspaceModule={workspaceModule}
-          detailModule={detailModule}
-          jobs={jobs}
-          agents={agents}
-          apiOk={apiOk}
-        />
-        {jobsDashboard && <JobStreamBackground jobs={jobs} apiOk={apiOk} />}
-        <Sidebar
+  const sidebar = (<Sidebar
           page={page}
           workspaceModule={workspaceModule}
           onGoHome={() => {
@@ -151,16 +149,39 @@ function AppShellContent({
             onSelectModule(m);
             closeMobileNav();
           }}
-          collapsed={collapsed}
+          collapsed={compact ? false : collapsed}
           onToggleCollapsed={() => setCollapsed((c) => !c)}
           agentSummary={agentSummary}
           mobileOpen={mobileNavOpen}
-        />
-        {mobileNavOpen && (
-          <div className="sidebar-backdrop" onClick={closeMobileNav} aria-hidden="true" />
-        )}
+          onClose={compact ? closeMobileNav : undefined}
+        />);
+
+  if (Gallery && new URLSearchParams(location.search).has("ui-gallery")) return <Tooltip.Provider><PortalScopes/><div className="mega-app" data-theme={theme} data-motion={motionPref}><Suspense fallback={null}><Gallery/></Suspense></div></Tooltip.Provider>;
+
+  return (
+    <Tooltip.Provider delayDuration={300}>
+      <PortalScopes/>
+      <div className="mega-app" data-theme={theme} data-motion={motionPref}>
+      <a className="app-skip" href="#app-main">Skip to content</a>
+      <div className="app-shell">
+        {!compact && sidebar}
+        {compact && <Drawer.Root open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+          <Drawer.Portal><div className="mega-app app-drawer-scope" data-theme={theme} data-motion={motionPref}>
+            <Drawer.Overlay className="app-drawer-backdrop" />
+            <Drawer.Content className="app-drawer" aria-describedby={undefined} onCloseAutoFocus={e => { e.preventDefault(); document.querySelector<HTMLButtonElement>(".mobile-menu-btn")?.focus(); }}>
+              <Drawer.Title className="app-sr-only">Workspace navigation</Drawer.Title>
+              {sidebar}
+            </Drawer.Content>
+          </div></Drawer.Portal>
+        </Drawer.Root>}
         <div className="app-shell-body">
           <Header
+            title={pageTitle ?? (workspaceModule ? ({ GeneralArrangement: "General Arrangement", HeatExchangerFab: "Heat Exchanger", ShopTank: "Shop Tank", SiteTank: "Site Tank", TubeSheet: "Tube Sheet", BonnetFlange: "Bonnet Flange" }[workspaceModule]) : page === "jobs" ? (jobsDashboard ? "Jobs Dashboard" : "Job detail") : "Command Center")}
+            section={workspaceModule ? "Engineering" : page === "jobs" ? "Operations" : "Workspace"}
+            onlineAgents={agentSummary.online}
+            mobileNavOpen={mobileNavOpen}
+            onOpenPalette={() => setPaletteOpen(true)}
+            onOpenPreferences={() => setPreferencesOpen(true)}
             session={session}
             onLogout={onLogout}
             onRefresh={onRefresh}
@@ -171,8 +192,8 @@ function AppShellContent({
             pendingRequests={pendingRequests}
             onOpenAdmin={() => setShowAdmin(true)}
           />
-          <PipelineStatusRail jobs={jobs} agents={agents} apiOk={apiOk} />
-          <main className="main-content">{children}</main>
+          <PipelineStatusRail jobs={jobs} agents={agents} apiOk={apiOk} provenance={provenance} />
+          <main id="app-main" tabIndex={-1} className="main-content">{children}</main>
         </div>
       </div>
 
@@ -187,6 +208,8 @@ function AppShellContent({
         onLogout={onLogout}
         jobs={jobs}
       />
+
+      <PreferencesDialog open={preferencesOpen} onOpenChange={setPreferencesOpen} />
 
       {showAdmin && session && isAdmin && <AdminRequestsModal onClose={() => setShowAdmin(false)} />}
 
