@@ -1,0 +1,24 @@
+{
+  "dark": {
+    "--app-ink on --app-plate": 11.81,
+    "--app-ink on --app-inset": 12.98,
+    "--app-ink on --app-raised": 9.8,
+    "--app-text on --app-plate": 8.07,
+    "--app-text on --app-inset": 8.87,
+    "--app-text on --app-raised": 6.7,
+    "--app-muted on --app-plate": 6.49,
+    "--app-muted on --app-inset": 7.13,
+    "--app-muted on --app-raised": 5.38
+  },
+  "light": {
+    "--app-ink on --app-plate": 13.2,
+    "--app-ink on --app-inset": 11.35,
+    "--app-ink on --app-raised": 12.1,
+    "--app-text on --app-plate": 7.44,
+    "--app-text on --app-inset": 6.4,
+    "--app-text on --app-raised": 6.82,
+    "--app-muted on --app-plate": 5.69,
+    "--app-muted on --app-inset": 4.89,
+    "--app-muted on --app-raised": 5.21
+  }
+}
