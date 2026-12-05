@@ -1,0 +1,199 @@
+{
+  "main": {
+    "summary": {
+      "pass": 67,
+      "fail": 4
+    },
+    "failures": [
+      {
+        "name": "B handoff written before navigation",
+        "status": "FAIL",
+        "evidence": {
+          "data": null
+        }
+      },
+      {
+        "name": "B handoff first frame",
+        "status": "FAIL",
+        "evidence": []
+      },
+      {
+        "name": "B handoff consumed",
+        "status": "FAIL",
+        "evidence": [
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442289512,
+            "url": "http://127.0.0.1:5454/landing-next/"
+          },
+          {
+            "kind": "storage",
+            "method": "removeItem",
+            "value": null,
+            "at": 1796442289513,
+            "url": "http://127.0.0.1:5454/landing-next/"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442289557,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442289604,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442289803,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442289803,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "removeItem",
+            "value": null,
+            "at": 1796442289803,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442289812,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          }
+        ]
+      },
+      {
+        "name": "finale 375 health",
+        "status": "FAIL",
+        "evidence": {
+          "issues": [
+            {
+              "kind": "failed-request",
+              "requestId": "11364.1333",
+              "timestamp": 1338.115559,
+              "type": "Image",
+              "errorText": "net::ERR_ABORTED",
+              "canceled": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "redesign": {
+    "summary": {
+      "pass": 67,
+      "fail": 4
+    },
+    "failures": [
+      {
+        "name": "B handoff written before navigation",
+        "status": "FAIL",
+        "evidence": {
+          "data": null
+        }
+      },
+      {
+        "name": "B handoff first frame",
+        "status": "FAIL",
+        "evidence": []
+      },
+      {
+        "name": "B handoff consumed",
+        "status": "FAIL",
+        "evidence": [
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442052531,
+            "url": "http://127.0.0.1:5454/landing-next/"
+          },
+          {
+            "kind": "storage",
+            "method": "removeItem",
+            "value": null,
+            "at": 1796442052532,
+            "url": "http://127.0.0.1:5454/landing-next/"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442052573,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442052641,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442052721,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442052721,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "removeItem",
+            "value": null,
+            "at": 1796442052721,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          },
+          {
+            "kind": "storage",
+            "method": "getItem",
+            "value": null,
+            "at": 1796442052729,
+            "url": "http://127.0.0.1:5454/?signin=1"
+          }
+        ]
+      },
+      {
+        "name": "finale 375 health",
+        "status": "FAIL",
+        "evidence": {
+          "issues": [
+            {
+              "kind": "failed-request",
+              "requestId": "25304.1333",
+              "timestamp": 1103.65437,
+              "type": "Image",
+              "errorText": "net::ERR_ABORTED",
+              "canceled": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "noNewFailureNames": true
+}

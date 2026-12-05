@@ -1,0 +1,35 @@
+{
+  "gates": {
+    "lint": 0,
+    "typecheck": 0,
+    "keyGuard": 0,
+    "tests": 0,
+    "build": 0
+  },
+  "tests": 488,
+  "testFiles": 60,
+  "fold": true,
+  "responsiveCases": 28,
+  "overflowCases": 0,
+  "cspViolations": 0,
+  "solidBackgroundContrastFailures": 0,
+  "mae": {
+    "login": {
+      "mae": 0,
+      "changedChannels": 0
+    },
+    "signup": {
+      "mae": 0,
+      "changedChannels": 0
+    },
+    "landing": {
+      "mae": 0,
+      "changedChannels": 0
+    }
+  },
+  "journeyNoNewFailures": true,
+  "screenshots": 70,
+  "maxPngBytes": 120630,
+  "serverStopped": "No listener on 5454",
+  "transientMockFailure": "Retained; focused 17/17 and final full 488/488 rechecks pass"
+}

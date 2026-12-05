@@ -43,3 +43,10 @@ Authentication and landing are forbidden: `src/components/auth/**`, `public/land
 Every new component stylesheet lives in its own file under `src/styles/app/`, with selectors under `.mega-app[data-theme]` or `.mega-app` and app-prefixed classes/variables. Never edit `src/index.css`. Do not apply broad element resets to existing screens. Use theme-scoped portal wrappers for new overlays. Imported styles must not depend on import order to override legacy auth rules.
 
 The existing-file lists above were checked against `rg --files src/components/layout src/components/modules src/components/jobs src/components/common`. P1, P2, P3 and P4 have no intersecting writable paths; no directory-wide wildcard grants exist. New file lists are also disjoint. This narrow contract intentionally excludes engineering views and workspace submission code even when their folder contains presentation files.
+
+
+## P4 owner-authorized extension and final state (2026-12-05)
+
+BUILD_P4.md authorizes App signed-in composition/provenance, AppShell, import-only app index CSS, docs/tests/scripts, and additive raw presence metadata in realApi.ts/engineering.ts. Continuation additionally authorizes integration.css/command-center.css and modules for the short-height fold fix only. This extension supersedes the narrower initial P4 map above; frozen auth/landing/engineering/backend/Local Agent and hosting headers remain untouched.
+
+Continuation final code edits: integration.css compatibility/fold rules; additive adapter-invariance regression test; diagnostic capture/measurement scripts. P4 evidence is in docs/redesign-p4/REPORT.md, MEASUREMENTS.md and ADAPTER_AUDIT.md. Full suite 488 tests/60 files passes; public lock MAE 0; journey matches origin/main; zero recorded CSP violations. See report for measured versus subjective versus unverified scope, retained baseline failures, roster/fallback metadata and frozen-viewer follow-up. No push/merge/deploy; no commit attempted. Port 5454 test server is stopped at handoff.
