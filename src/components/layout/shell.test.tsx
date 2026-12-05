@@ -76,7 +76,7 @@ describe("application shell", () => {
   it("always reports CAD as not reported even with online agents and uses supplied provenance", async () => {
     const u = userEvent.setup(); mount({ agents: [{ online: true } as never], provenance: { source: "stale", completeness: "partial" } });
     await u.click(screen.getByRole("button", { name: /CAD: not reported/ })); expect(screen.getByRole("region", { name: "CAD explanation" })).toHaveTextContent("No CAD health probe");
-    expect(screen.getByText(/stale.*Partial dataset/)).toBeInTheDocument(); expect(document.querySelector(".ambient-root")).toBeNull();
+    expect(screen.getByText(/Sample data.*Partial dataset/)).toBeInTheDocument(); expect(document.querySelector(".ambient-root")).toBeNull();
   });
   it("names admin requests including zero and count; restricts menu to admins", async () => {
     const u = userEvent.setup(); const view = mount({ isAdmin: true, pendingRequests: 3 });

@@ -118,3 +118,13 @@ All PNGs below are real production mock-app captures; adaptive 256-color PNG, na
 - [workspace-Shop-Tank-light.png](workspace-Shop-Tank-light.png) (54,157 bytes)
 - [workspace-Site-Tank-dark.png](workspace-Site-Tank-dark.png) (59,541 bytes)
 - [workspace-Site-Tank-light.png](workspace-Site-Tank-light.png) (59,092 bytes)
+
+## Post-review fixes
+
+Freshness presentation now uses locale hour/minute formatting, title-case human labels and explicit Sample data in mock mode. API wording follows confirmed provenance. Jobs network confirmation uses a successful HTTP resource entry during the list request, so a resolved client-session fallback alone cannot claim Live. Browsers that do not expose responseStatus remain Not confirmed. No adapter, polling interval or engineering behavior changed.
+
+Command Center now receives the same online values as shell/rail/sidebar. Unknown online values render Not reported, including mixed rosters; regression covers 2/3 and unknown across all three surfaces. Existing adapter-defaulted false values remain indistinguishable from explicit false; raw API absence cannot be recovered by presentation code.
+
+Production CSP sweep rerun: zero recorded violations, no page overflow. Additional 40 loading/empty/offline/stale/error cases cover Command Center and Jobs in both themes at 1440×900 and 1366×657 (`post-review-states.json`); no page overflow or CSP violations. Account/preferences recaptured by the production sweep. Native short-height populated Command Center and stale Jobs captures inspected; states are retained in ignored cache. PNGs refreshed/quantized below 300 KB.
+
+Public lock comparison rerun against retained origin/main captures: login/signup/landing MAE 0. Unmodified journey checker: 70 PASS / 1 FAIL (`finale 375 health`, pre-existing aborted-request class); no new failed check names. Typecheck, production build/key guard and lint (warnings, zero errors) rerun. Full Vitest: 496/496 tests in 61 files; results are in `post-review-tests.log`. No commit/push/merge/deploy; no index lock attempted. Server stopped at handoff.

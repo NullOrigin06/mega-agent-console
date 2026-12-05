@@ -1,3 +1,4 @@
+import { rosterSummary } from './PresentationStatus';
 import {useAmbientBus} from "../ambient/useAmbientBus";
 import { PortalScopes } from "../../theme/PortalScopes";
 import { ThemeProvider } from "../../theme/ThemeProvider";
@@ -31,6 +32,7 @@ interface AppShellProps {
   page: Page;
   pageTitle?: string;
   provenance?: DataProvenance;
+  agentsReported?: boolean;
   workspaceModule: ModuleKind | null;
   /** Module of a running job detail; retained in the sound page key. */
   detailModule?: ModuleKind | null;
@@ -58,6 +60,7 @@ function AppShellContent({
   page,
   pageTitle,
   provenance,
+  agentsReported = true,
   workspaceModule,
   detailModule = null,
   jobsDashboard = false,
@@ -125,7 +128,7 @@ function AppShellContent({
   // The version to show is that of the oldest online agent that reports one: that is the one that may be missing something.
   const onlineVersions = agents.filter((a) => a.online && a.version).map((a) => a.version as string);
   const agentSummary = {
-    online: agents.filter((a) => a.online).length,
+    online: agentsReported ? rosterSummary(agents).online : undefined,
     total: agents.length,
     version: onlineVersions.sort(compareVersions)[0],
     latest: latestAgentVersion,
@@ -192,7 +195,7 @@ function AppShellContent({
             pendingRequests={pendingRequests}
             onOpenAdmin={() => setShowAdmin(true)}
           />
-          <PipelineStatusRail jobs={jobs} agents={agents} apiOk={apiOk} provenance={provenance} />
+          <PipelineStatusRail agentsReported={agentsReported} jobs={jobs} agents={agents} apiOk={apiOk} provenance={provenance} />
           <main id="app-main" tabIndex={-1} className="main-content">{children}</main>
         </div>
       </div>

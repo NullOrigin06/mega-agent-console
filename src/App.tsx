@@ -69,9 +69,22 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
     });
   }, [queryClient, tokenFlow]);
 
+  const jobsNetworkConfirmed = useRef(false);
   const jobsQuery = useQuery({
     queryKey: JOBS_QUERY_KEY,
-    queryFn: listJobs,
+    queryFn: async () => {
+      const started = performance.now();
+      jobsNetworkConfirmed.current = false;
+      const rows = await listJobs();
+      // A resolved query can be the adapter's session fallback. Confirm only
+      // an actual successful jobs response observed during this request.
+      jobsNetworkConfirmed.current = performance.getEntriesByType('resource').some(entry => {
+        const resource = entry as PerformanceResourceTiming;
+        return resource.startTime >= started && /\/jobs\/?(?:\?|$)/i.test(resource.name)
+          && resource.responseStatus >= 200 && resource.responseStatus < 300;
+      });
+      return rows;
+    },
     enabled: Boolean(session) && !tokenFlow,
     meta: { errorMessage: "Failed to load jobs" },
     // Poll fast only while something is in flight, so status changes (and the
@@ -98,7 +111,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
     refetchInterval: 15000,
   });
   const { data: agents = EMPTY_AGENTS } = agentsQuery;
-  const evidence = queryEvidence(jobsQuery, false);
+  const evidence = queryEvidence(jobsQuery, import.meta.env.VITE_API_MODE?.toLowerCase() === "real" && jobsNetworkConfirmed.current);
   const jobsProvenance = provenance(evidence);
   const workstationProvenance = provenance(queryEvidence(agentsQuery, import.meta.env.VITE_API_MODE?.toLowerCase() === "real"));
   const jobViews = Object.fromEntries(jobs.map(job => [job.id, presentationJobView(job)]));
@@ -203,7 +216,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
     content = <ModulesHome onSelectModule={handleSelectModule} jobs={jobs}
       onSelectJob={handleSelectJob} onRetry={() => void refetch()} evidence={evidence}
       provenance={jobsProvenance} sessionLabel={session.email} jobViews={jobViews}
-      workstations={agentsQuery.data === undefined ? undefined : agents.map(a => ({ id: a.agentId, name: a.name || a.agentId, version: a.version, ...agentView(a) }))}
+      workstations={agentsQuery.data === undefined ? undefined : agents.map(a => ({ id: a.agentId, name: a.name || a.agentId, version: a.version, ...agentView(a, a as unknown as Record<string, unknown>) }))}
       workstationProvenance={workstationProvenance} />;
   } else {
     content = (
@@ -231,6 +244,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
       jobs={jobs}
       agents={agents}
       provenance={jobsProvenance}
+      agentsReported={agentsQuery.data !== undefined}
       apiOk={!jobsErrored}
       onGoHome={handleGoToModules}
       onNavigate={(p) => (p === "modules" ? handleGoToModules() : handleGoToAllJobs())}

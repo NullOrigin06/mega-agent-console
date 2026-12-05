@@ -1,7 +1,8 @@
+import { FreshnessChip } from '../layout/PresentationStatus';
 import { useMemo } from 'react';
 import type { JobSummary } from '../../types/engineering';
 import { statistics, validDate, type DataProvenance } from '../../data/view';
-import { FreshnessChip, Sparkline } from '../ui';
+import { Sparkline } from '../ui';
 export function JobsStatistics({ jobs, provenance }: { jobs: JobSummary[]; provenance: DataProvenance }) {
   const stats = useMemo(() => statistics(jobs), [jobs]);
   const dates = useMemo(() => [...new Set(jobs.map(j => validDate(j.createdAt)?.toISOString().slice(0, 10)).filter((d): d is string => !!d))].sort().slice(-7), [jobs]);

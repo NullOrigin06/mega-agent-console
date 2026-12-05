@@ -19,7 +19,7 @@ interface SidebarProps {
   onSelectModule: (module: ModuleKind) => void;
   collapsed: boolean;
   onToggleCollapsed: () => void;
-  agentSummary: { online: number; total: number; version?: string; latest?: string };
+  agentSummary: { online: number | undefined; total: number; version?: string; latest?: string };
   mobileOpen?: boolean;
   onClose?: () => void;
 }
@@ -142,12 +142,14 @@ export function Sidebar({
           />
           <IconCpu size={13} />
           <span>
-            {agentSummary.total === 0
+            {agentSummary.online === undefined
+              ? "Not reported"
+              : agentSummary.total === 0
               ? "No agent paired"
               : `${agentSummary.online}/${agentSummary.total} agent online`}
           </span>
         </div>
-        {agentSummary.online > 0 && (
+        {(agentSummary.online ?? 0) > 0 && (
           <div
             className={`sidebar-agent-version agent-version-${agentVersionState(agentSummary.version, agentSummary.latest)}`}
             title="The version of your Local Agent. Restart the agent to update it."

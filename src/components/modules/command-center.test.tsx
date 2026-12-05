@@ -1,3 +1,5 @@
+import {AppShell} from '../layout/AppShell';
+import {agentView} from '../../data/view';
 import {act,cleanup,fireEvent,render,screen,within} from '@testing-library/react';
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
@@ -62,3 +64,12 @@ describe('localized ambient lifecycle',()=>{
  it('follows in-app motion and shared viewer suspension without full-page self-suspension',()=>{render(<CommandCenterAmbient/>);const el=document.querySelector('.app-cc-ambient') as HTMLElement & {ambientStats:()=>{mode:string;reasons:string[];running:boolean}};act(()=>ambientBus.setMotionPref('off'));expect(el.ambientStats().mode).toBe('off');act(()=>ambientBus.setMotionPref('on'));expect(el.ambientStats().mode).toBe('on');act(()=>ambientBus.suspend('page'));expect(el.ambientStats().reasons).not.toContain('shared-viewer-or-overlay');act(()=>ambientBus.suspend('twin3d'));expect(el.ambientStats().reasons).toContain('shared-viewer-or-overlay');act(()=>ambientBus.resume('twin3d'));expect(el.ambientStats().reasons).not.toContain('shared-viewer-or-overlay');intersect([{isIntersecting:false}]);expect(el.ambientStats().running).toBe(false);});
 });
 
+
+it.each([[true,true,false], [undefined,undefined,undefined]])('keeps command strip, rail and sidebar consistent: %j', (...values) => {
+ const agents=values.map((online,i)=>({agentId:String(i),name:String(i),online})) as unknown as import('../../api').PairedAgentInfo[];
+ render(<QueryClientProvider client={new QueryClient()}><AppShell page="modules" workspaceModule={null} jobs={[]} agents={agents} apiOk={true} onRefresh={()=>{}} onGoHome={()=>{}} onNavigate={()=>{}} onSelectModule={()=>{}} onSelectJob={()=>{}} session={{userId:'test',email:'test@example.test',apiKey:'synthetic',expiresAt:9999999999999}} onLogout={()=>{}}><ModulesHome onSelectModule={()=>{}} workstations={agents.map(a=>({id:a.agentId,name:a.agentId,...agentView(a,a as unknown as Record<string,unknown>)}))}/></AppShell></QueryClientProvider>);
+ const known=values[0]!==undefined;
+ expect(document.querySelector('.app-cc-titleblock')?.textContent).toContain(known?'2 / 3':'Not reported');
+ expect(document.querySelector('.pipeline-rail')?.textContent).toContain(known?'2 online':'Not reported');
+ expect(document.querySelector('.sidebar-system-status')?.textContent).toContain(known?'2/3 agent online':'Not reported');
+});

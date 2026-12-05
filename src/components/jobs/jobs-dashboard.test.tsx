@@ -77,7 +77,7 @@ describe('Engineering jobs register', () => {
   it('distinguishes loading, first-run empty, filtered empty, stale and offline', () => {
     let v=setup([],{queryEvidence:{hasData:false,isPending:true}}); expect(screen.getByLabelText('Loading jobs')).toBeInTheDocument(); v.unmount();
     v=setup([]); expect(screen.getByText('Your first run starts here')).toBeInTheDocument(); v.unmount();
-    v=setup([base],{queryEvidence:{hasData:true,isError:true,error:new TypeError('failed')}}); expect(screen.getByText(/Refresh failed/)).toHaveTextContent('API unreachable'); expect(screen.getByRole('row',{name:'Job job-001'})).toBeInTheDocument(); expect(screen.getByText('stale')).toBeInTheDocument(); v.unmount();
+    v=setup([base],{queryEvidence:{hasData:true,isError:true,error:new TypeError('failed')}}); expect(screen.getByText(/Refresh failed/)).toHaveTextContent('API unreachable'); expect(screen.getByRole('row',{name:'Job job-001'})).toBeInTheDocument(); expect(screen.getByText('Sample data')).toBeInTheDocument(); v.unmount();
     v=setup([],{queryEvidence:{hasData:false,offline:true}}); expect(screen.getByRole('heading',{name:'Offline'})).toBeInTheDocument();
   });
   it.each([[401,'Sign in required'],[403,'Access denied'],[500,'The jobs server encountered an error'],[400,'The jobs request failed']])('classifies HTTP %s', (status,message) => {

@@ -1,7 +1,8 @@
+import { FreshnessChip, observedTime } from '../layout/PresentationStatus';
 import {useState} from 'react';
 import type {JobSummary,ModuleKind} from '../../types/engineering';
 import {jobView,listState,provenance as makeProvenance,resumeTarget,statistics, type DataProvenance,type QueryEvidence,type JobViewModel,type AgentConnectivity} from '../../data/view';
-import {Button,FreshnessChip,Skeleton,ErrorState,SegmentedStatusBar} from '../ui';
+import {Button,Skeleton,ErrorState,SegmentedStatusBar} from '../ui';
 import {useAmbientSuspend} from '../ambient/useAmbientBus';
 import {DurationTrendChart} from './DurationTrendChart';
 import {ModuleCard,drawingLabel} from './ModuleCard';
@@ -29,7 +30,7 @@ export function ModulesHome({onSelectModule,jobs=[],onSelectJob,onRetry,evidence
  const emptyLabel=unavailable?'Job data unavailable':!evidence?'Job history not reported':'No jobs yet';
  return <div className="app-command-center" data-state={state.state}>
  <header className="app-cc-header"><CommandCenterAmbient/><div className="app-cc-heading"><small>MEGA / ENGINEERING WORKSPACE</small><h1>Command Center</h1><p>From engineering intent to fabrication detail.</p></div><span className="app-cc-header-note">REFERENCE GEOMETRY / THREE MODULES</span></header>
- <div className="app-cc-titleblock"><span><small>SESSION</small>{sessionLabel??'Not reported'}</span><span><small>WORKSTATIONS ONLINE / PAIRED</small>{workstations?`${workstations.filter(w=>w.connectivity==='online').length} / ${workstations.length}`:'Not reported'}</span><span><small>OBSERVATION</small>{p.observedAt&&Number.isFinite(p.observedAt.getTime())?p.observedAt.toLocaleString():'Not reported'}</span><Button variant="primary" disabled={!resume||!onSelectJob} onClick={()=>resume&&onSelectJob?.(resume)}>Open latest incomplete job</Button></div>
+ <div className="app-cc-titleblock"><span><small>SESSION</small>{sessionLabel??'Not reported'}</span><span><small>WORKSTATIONS ONLINE / PAIRED</small>{workstations&&workstations.every(w=>w.connectivity!=='unknown')?`${workstations.filter(w=>w.connectivity==='online').length} / ${workstations.length}`:'Not reported'}</span><span><small>OBSERVATION</small>{p.observedAt&&Number.isFinite(p.observedAt.getTime())?observedTime(p.observedAt):'Not reported'}</span><Button variant="primary" disabled={!resume||!onSelectJob} onClick={()=>resume&&onSelectJob?.(resume)}>Open latest incomplete job</Button></div>
  <div className="app-cc-freshness"><FreshnessChip provenance={p}/><span>Statistics describe the loaded dataset only</span></div>
  {state.state==='initialLoading'?<div className="app-cc-module-grid">{MODULES.map(m=><Skeleton key={m.kind} label={`Loading ${m.title}`}/>)}</div>:<div className="app-cc-module-grid">{MODULES.map(m=><ModuleCard key={m.kind} {...m} jobs={jobs} views={jobViews} onOpen={()=>onSelectModule(m.kind)} emptyLabel={emptyLabel}/>)}</div>}
  {(state.state==='error'||state.state==='staleAfterFailedRefresh')&&<ErrorState kind={state.error?.kind??'unknown'} onRetry={onRetry}/>}
