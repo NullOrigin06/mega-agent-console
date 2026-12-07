@@ -50,3 +50,8 @@ The existing-file lists above were checked against `rg --files src/components/la
 BUILD_P4.md authorizes App signed-in composition/provenance, AppShell, import-only app index CSS, docs/tests/scripts, and additive raw presence metadata in realApi.ts/engineering.ts. Continuation additionally authorizes integration.css/command-center.css and modules for the short-height fold fix only. This extension supersedes the narrower initial P4 map above; frozen auth/landing/engineering/backend/Local Agent and hosting headers remain untouched.
 
 Continuation final code edits: integration.css compatibility/fold rules; additive adapter-invariance regression test; diagnostic capture/measurement scripts. P4 evidence is in docs/redesign-p4/REPORT.md, MEASUREMENTS.md and ADAPTER_AUDIT.md. Full suite 488 tests/60 files passes; public lock MAE 0; journey matches origin/main; zero recorded CSP violations. See report for measured versus subjective versus unverified scope, retained baseline failures, roster/fallback metadata and frozen-viewer follow-up. No push/merge/deploy; no commit attempted. Port 5454 test server is stopped at handoff.
+
+
+## Pre-deployment audit fix authorization (2026-12-07)
+
+The owner's direct audit-fix request supersedes the earlier narrow lists for the named Jobs/Command Center presentation consumers, typed CommandCenterAmbient, App observation/provenance, shared presentation bridge, optional agent fields in auth.ts and additive realApi roster evidence, tests/docs/scripts. Engineering/workflow defaults and logic remain frozen. Verification uses port 5470 only; no push/merge/deploy or commit requested.

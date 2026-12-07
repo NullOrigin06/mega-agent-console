@@ -798,6 +798,10 @@ export async function listAgents(): Promise<PairedAgentInfo[]> {
     agentId: String(item.agentId ?? item.id ?? ""),
     name: item.name ? String(item.name) : undefined,
     online: Boolean(item.online ?? item.isOnline ?? false),
+    onlineReported: (Object.hasOwn(item, "online") || Object.hasOwn(item, "isOnline"))
+      && typeof (item.online ?? item.isOnline) === "boolean",
+    pairedAtReported: (Object.hasOwn(item, "pairedAt") || Object.hasOwn(item, "registeredAt"))
+      && (item.pairedAt ?? item.registeredAt) != null,
     pairedAt: String(item.pairedAt ?? item.registeredAt ?? new Date().toISOString()),
     version: item.agentVersion ? String(item.agentVersion) : undefined,
   }));

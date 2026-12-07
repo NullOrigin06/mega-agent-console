@@ -73,3 +73,11 @@ it.each([[true,true,false], [undefined,undefined,undefined]])('keeps command str
  expect(document.querySelector('.pipeline-rail')?.textContent).toContain(known?'2 online':'Not reported');
  expect(document.querySelector('.sidebar-system-status')?.textContent).toContain(known?'2/3 agent online':'Not reported');
 });
+
+for(const reported of [false,true])it(`Command Center strips and recent jobs respect raw evidence ${reported}`,()=>{
+ const j={...job('evidence'),drawingStatus:'not_generated' as const,drawingStatusReported:reported};
+ home({jobs:[j]});
+ expect(screen.getByRole('img',{name:/Heat Exchanger drawing/})).toHaveAttribute('aria-label',expect.stringContaining(`${reported?'not generated':'Not reported'} 1`));
+ expect(screen.getByRole('img',{name:/Drawing summary/})).toHaveAttribute('aria-label',expect.stringContaining(`${reported?'not generated':'Not reported'} 1`));
+ expect(screen.getAllByText(`Drawing: ${reported?'not generated':'Not reported'}`).length).toBeGreaterThan(0);
+});

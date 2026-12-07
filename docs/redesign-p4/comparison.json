@@ -108,14 +108,14 @@
     ],
     "redesign": [
       {
-        "name": "dossier-CwKxWWWg.js",
+        "name": "dossier-BqwqaSRx.js",
         "bytes": 3640,
-        "gzip": 1560
+        "gzip": 1561
       },
       {
-        "name": "GeneralArrangementViewport3D-DUfyhNmJ.js",
+        "name": "GeneralArrangementViewport3D-CSlFfgys.js",
         "bytes": 24312,
-        "gzip": 8506
+        "gzip": 8505
       },
       {
         "name": "HeatExchangerGlbViewport3D-DT2qNd1R.js",
@@ -123,9 +123,9 @@
         "gzip": 2203
       },
       {
-        "name": "index-BWikhmNn.js",
-        "bytes": 494028,
-        "gzip": 148948
+        "name": "index-CXzorHOw.js",
+        "bytes": 494648,
+        "gzip": 148985
       },
       {
         "name": "index-Dzac7S1m.css",
@@ -138,7 +138,7 @@
         "gzip": 428
       },
       {
-        "name": "scene-QcZrEbzL.js",
+        "name": "scene-BVFQVm4T.js",
         "bytes": 201554,
         "gzip": 86562
       },
@@ -163,9 +163,9 @@
         "gzip": 291870
       },
       {
-        "name": "VesselViewport3D-BIU9-tBA.js",
+        "name": "VesselViewport3D-BKfSkX4y.js",
         "bytes": 12165,
-        "gzip": 4051
+        "gzip": 4052
       }
     ]
   }

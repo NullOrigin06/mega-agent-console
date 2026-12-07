@@ -1,6 +1,7 @@
+import { presentationJobView } from '../../data/presentation';
 import { useState } from 'react';
 import type { JobSummary } from '../../types/engineering';
-import { jobView, duration, type DrawingStatus } from '../../data/view';
+import {  duration, type DrawingStatus } from '../../data/view';
 import { StatusBadge } from '../ui';
 import { downloadDrawing } from '../../api';
 import type { DrawingKind } from '../../utils/drawingSelection';
@@ -9,7 +10,7 @@ export function DrawingBadge({ status }: { status: DrawingStatus }) {
 }
 const timestamp = (value?: string) => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Not reported';
 export function JobExpansion({ job }: { job: JobSummary }) {
-  const view = jobView(job), ms = duration(job);
+  const view = presentationJobView(job), ms = duration(job);
   const [pending, setPending] = useState<string | null>(null), [error, setError] = useState('');
   const drawings = [ { label: 'Primary', kind: undefined, status: view.drawing, availability: view.availability }, { label: 'General arrangement', kind: 'ga' as const, status: view.gaDrawing, availability: view.gaAvailability }, ...(['ts','bf'] as const).map(kind => ({ label: kind === 'ts' ? 'Tube sheet' : 'Bonnet flange', kind, ...view.extraDrawings[kind] })) ];
   const download = async (kind?: DrawingKind) => { setError(''); setPending(kind || 'primary'); try { await downloadDrawing(job.id, kind); } catch (e) { setError(e instanceof Error ? e.message : 'Download failed.'); } finally { setPending(null); } };

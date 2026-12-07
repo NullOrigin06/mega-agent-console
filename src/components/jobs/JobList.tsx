@@ -1,3 +1,4 @@
+import { presentationJobView } from '../../data/presentation';
 import { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallback, type KeyboardEvent } from 'react';
 import * as D from '@radix-ui/react-dialog';
 import type { JobSummary } from '../../types/engineering';
@@ -5,7 +6,7 @@ import type { PairedAgentInfo } from '../../api';
 import { moduleGroup } from '../../utils/moduleGroup';
 import { getAuthSession } from '../../utils/authSession';
 import { useJobsRegisterState, writeStored, storageKey, type RegisterState } from '../../persistence';
-import { listState, provenance, jobView, type QueryEvidence } from '../../data/view';
+import { listState, provenance,  type QueryEvidence } from '../../data/view';
 import { Skeleton, EmptyState, CornerTicks } from '../ui';
 import { useAmbientSuspend } from '../ambient/useAmbientBus';
 import { RunningJobPanel } from './RunningJobPanel';
@@ -39,10 +40,10 @@ export function JobList({ jobs, agents = [], selectedJobId, onSelectJob, onGoToM
   const filtered = useMemo(() => {
     const result = jobs.filter(j => {
       const day = new Date(j.createdAt); const date = Number.isFinite(day.getTime()) ? `${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,'0')}-${String(day.getDate()).padStart(2,'0')}` : '';
-      return (!f.module || f.module === 'All' || moduleGroup(j.module) === f.module) && (!f.status || f.status === 'All' || j.status === f.status) && (!f.drawing || f.drawing === 'All' || jobView(j).drawing === f.drawing) && (!f.q?.trim() || `${j.id} ${j.shellId} ${j.module} ${j.errorMessage || ''}`.toLowerCase().includes(f.q.toLowerCase().trim())) && (reversed || ((!f.from || date >= f.from) && (!f.to || date <= f.to)));
+      return (!f.module || f.module === 'All' || moduleGroup(j.module) === f.module) && (!f.status || f.status === 'All' || j.status === f.status) && (!f.drawing || f.drawing === 'All' || presentationJobView(j).drawing === f.drawing) && (!f.q?.trim() || `${j.id} ${j.shellId} ${j.module} ${j.errorMessage || ''}`.toLowerCase().includes(f.q.toLowerCase().trim())) && (reversed || ((!f.from || date >= f.from) && (!f.to || date <= f.to)));
     });
     const [key, dir] = state.sort.split('-');
-    const value = (j: JobSummary) => key === 'submitted' ? Date.parse(j.createdAt) || 0 : key === 'drawing' ? jobView(j).drawing : key === 'shell' ? j.shellId : key === 'status' ? j.status : key === 'module' ? j.module : j.id;
+    const value = (j: JobSummary) => key === 'submitted' ? Date.parse(j.createdAt) || 0 : key === 'drawing' ? presentationJobView(j).drawing : key === 'shell' ? j.shellId : key === 'status' ? j.status : key === 'module' ? j.module : j.id;
     return result.sort((a,b) => { const x = value(a), y = value(b); return (typeof x === 'number' && typeof y === 'number' ? x-y : String(x).localeCompare(String(y))) * (dir === 'desc' ? -1 : 1) || a.id.localeCompare(b.id); });
   }, [jobs, f, state.sort, reversed]);
   const evidence = { hasData: true, ...queryEvidence, offline: offline || queryEvidence?.offline };

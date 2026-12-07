@@ -1,6 +1,7 @@
+import { presentationJobView } from '../../data/presentation';
 import { Fragment, memo, type KeyboardEvent } from 'react';
 import type { JobSummary } from '../../types/engineering';
-import { jobView } from '../../data/view';
+
 import { StatusBadge, ModuleIcon } from '../ui';
 import { moduleGroup } from '../../utils/moduleGroup';
 import { MODULE_SHORT_NAMES } from '../../constants/moduleColors';
@@ -13,9 +14,8 @@ export const JobRow = memo(function JobRow({ job, expanded, selected, onView, on
     <td data-label="Module"><span className="app-jobs-module"><ModuleIcon kind={group === 'ShopTank' ? 'shop' : group === 'SiteTank' ? 'site' : 'hx'}/>{MODULE_SHORT_NAMES[group]}</span></td>
     <td data-label="Shell ID mm" className="app-jobs-numeric">{job.shellId.toLocaleString()}</td>
     <td data-label="Calculation"><StatusBadge kind="calculation" status={job.status}/></td>
-    <td data-label="Drawing"><DrawingBadge status={jobView(job).drawing}/></td>
+    <td data-label="Drawing"><DrawingBadge status={presentationJobView(job).drawing}/></td>
     <td data-label="Submitted" className="app-jobs-time">{timestamp(job.createdAt)}</td>
     <td data-label="Actions"><div className="app-jobs-actions" onClick={e => e.stopPropagation()}><button onClick={() => onView(job.id)}>View</button><button aria-expanded={expanded} aria-controls={`detail-${job.id}`} onClick={() => onExpand(job.id)}>{expanded ? 'Collapse' : 'Expand'}</button><button className="app-jobs-danger" title={`Delete ${job.id}`} aria-label={`Delete ${job.id}`} onClick={() => onDelete(job.id)}>Delete</button></div></td>
   </tr>{expanded && <tr className="app-jobs-detail-row"><td colSpan={7}><JobExpansion job={job}/></td></tr>}</Fragment>;
 });
-

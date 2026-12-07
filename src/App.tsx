@@ -1,14 +1,15 @@
+import { presentationJobView, presentationAgentView } from './data/presentation';
 import { claimHandoff } from "./utils/handoff";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { JobSummary, JobDetail, ModuleKind } from "./types/engineering";
+import type { JobSummary, ModuleKind } from "./types/engineering";
 import { listJobs, deleteJob, listAgents, getMe, type PairedAgentInfo } from "./api";
 import { AppShell } from "./components/layout/AppShell";
 import { JobList } from "./components/jobs/JobList";
 import { JobDetailView } from "./components/jobs/JobDetailView";
 import { ModulesHome } from "./components/modules/ModulesHome";
 import { ModuleWorkspace } from "./components/modules/ModuleWorkspace";
-import { agentView, classifyError, jobView, provenance, type QueryEvidence } from "./data/view";
+import { classifyError, provenance, type QueryEvidence } from "./data/view";
 import { AuthStage } from "./components/auth/AuthStage";
 import { AuthScreen } from "./components/auth/AuthScreen";
 import { LANDING_PATH, shouldShowLanding } from "./utils/landing";
@@ -73,16 +74,19 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
   const jobsQuery = useQuery({
     queryKey: JOBS_QUERY_KEY,
     queryFn: async () => {
-      const started = performance.now();
+      let started = Number.POSITIVE_INFINITY;
+      try { started = performance.now(); } catch { /* Observation is optional. */ }
       jobsNetworkConfirmed.current = false;
       const rows = await listJobs();
       // A resolved query can be the adapter's session fallback. Confirm only
       // an actual successful jobs response observed during this request.
-      jobsNetworkConfirmed.current = performance.getEntriesByType('resource').some(entry => {
-        const resource = entry as PerformanceResourceTiming;
-        return resource.startTime >= started && /\/jobs\/?(?:\?|$)/i.test(resource.name)
-          && resource.responseStatus >= 200 && resource.responseStatus < 300;
-      });
+      try {
+        jobsNetworkConfirmed.current = Number.isFinite(started) && performance.getEntriesByType('resource').some(entry => {
+          const resource = entry as PerformanceResourceTiming;
+          return resource.startTime >= started && /\/jobs\/?(?:\?|$)/i.test(resource.name)
+            && resource.responseStatus >= 200 && resource.responseStatus < 300;
+        });
+      } catch { jobsNetworkConfirmed.current = false; }
       return rows;
     },
     enabled: Boolean(session) && !tokenFlow,
@@ -216,7 +220,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
     content = <ModulesHome onSelectModule={handleSelectModule} jobs={jobs}
       onSelectJob={handleSelectJob} onRetry={() => void refetch()} evidence={evidence}
       provenance={jobsProvenance} sessionLabel={session.email} jobViews={jobViews}
-      workstations={agentsQuery.data === undefined ? undefined : agents.map(a => ({ id: a.agentId, name: a.name || a.agentId, version: a.version, ...agentView(a, a as unknown as Record<string, unknown>) }))}
+      workstations={agentsQuery.data === undefined ? undefined : agents.map(a => ({ id: a.agentId, name: a.name || a.agentId, version: a.version, ...presentationAgentView(a) }))}
       workstationProvenance={workstationProvenance} />;
   } else {
     content = (
@@ -275,13 +279,4 @@ export function queryEvidence(q: { data?: unknown; isPending?: boolean; isSucces
     offline: !!error && classifyError(error).kind === 'network',
     confirmedNetwork: canConfirmNetwork && !!q.isSuccess && !failed && !!q.dataUpdatedAt };
 }
-/** Bridge additive presence flags into the frozen P0 raw-evidence input. */
-export function presentationJobView(job: JobSummary | JobDetail) {
-  const detail = job as JobDetail;
-  const raw: Record<string, unknown> = {};
-  for (const key of ['drawingStatus', 'gaDrawingStatus'] as const) {
-    if (job[`${key}Reported`] !== false) raw[key] = job[key];
-  }
-  raw.extraDrawings = Object.fromEntries(Object.entries(detail.extraDrawings ?? {}).map(([kind,value]) => [kind, value?.statusReported === false ? {} : {status:value?.status}]));
-  return jobView(job, raw);
-}
+export { presentationJobView } from './data/presentation';

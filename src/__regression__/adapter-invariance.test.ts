@@ -16,3 +16,48 @@ for(const reported of [false,true])it(`preserves selection, eligibility, retry r
  f.mockClear();f.mockImplementation(async()=>new Response('{"agentId":"a","isOnline":true}'));await api.pairAgent(' ABC ');expect(f.mock.calls[0][0]).toContain('/agents/by-code/ABC');expect(api.drawingDownloadUrl(job.id,'ga')).toContain('/p4-invariant/drawing?kind=ga');
  f.mockClear();f.mockImplementation(async()=>new Response('no',{status:403}));await expect(api.downloadDrawing(job.id,'ga')).rejects.toThrow('403');expect(f).toHaveBeenCalledTimes(1);
 });
+
+for(const online of [undefined,false,true])it(`agent evidence retains normalized values for online=${online}`,async()=>{
+ api.applyRuntimeApiBaseUrl('https://p4.invalid');
+ vi.stubGlobal('fetch',vi.fn(async()=>new Response(JSON.stringify([{agentId:'a',pairedAt:'2026-01-01',...(online===undefined?{}:{online})}]))));
+ const [agent]=await api.listAgents();
+ expect(agent.online).toBe(online??false);
+ expect(agent.onlineReported).toBe(online!==undefined);
+ const {presentationAgentView}=await import('../data/presentation');
+ expect(presentationAgentView(agent).connectivity).toBe(online===undefined?'unknown':online?'online':'offline');
+ expect(agent.pairedAt).toBe('2026-01-01');
+});
+
+it('keeps workflow HTTP sequence identical with and without raw drawing/agent evidence',async()=>{
+ api.applyRuntimeApiBaseUrl('https://p4.invalid');
+ const traces=[];
+ for(const reported of [false,true]){
+  const raw={...base,...(reported?{drawingStatus:'not_generated',gaDrawingStatus:'not_generated'}:{})};
+  const trace:unknown[]=[];
+  vi.stubGlobal('fetch',vi.fn(async(url,options)=>{
+   trace.push([String(url),options]);
+   return new Response(JSON.stringify(String(url).endsWith('/agents')?[{agentId:'a',pairedAt:'2026-01-01',...(reported?{online:false}:{})}]:String(url).endsWith('/jobs')&&options?.method!=='POST'?[raw]:raw));
+  }));
+  // List -> roster -> detail poll -> submission -> detail poll -> generation/retry -> download -> pairing.
+  await api.listJobs(); await api.listAgents(); await api.getJob(base.id);
+  await api.submitJob({module:'TubeSheet',hta:50,tubeOD:25,tubeLength:3000,noOfPass:2});
+  await api.getJob(base.id);
+  await api.generateDrawing(base.id,'a',['ga','ts']); await api.generateDrawing(base.id,'a',['ga','ts']);
+  // An HTTP failure avoids DOM download effects while exercising the authenticated request.
+  vi.stubGlobal('fetch',vi.fn(async(url,options)=>{trace.push([String(url),options]);return new Response('blocked',{status:403})}));
+  await expect(api.downloadDrawing(base.id,'ga')).rejects.toThrow('403');
+  vi.stubGlobal('fetch',vi.fn(async(url,options)=>{trace.push([String(url),options]);return new Response('{"agentId":"a","isOnline":true}')}));
+  await api.pairAgent(' ABC ');
+  expect(trace).toHaveLength(9);traces.push(JSON.stringify(trace));
+ }
+ expect(traces[0]).toBe(traces[1]);
+});
+
+it('does not report null connectivity or synthesized pairing dates as raw facts',async()=>{
+ api.applyRuntimeApiBaseUrl('https://p4.invalid');
+ vi.stubGlobal('fetch',vi.fn(async()=>new Response('[{"agentId":"a","online":null,"pairedAt":null}]')));
+ const [agent]=await api.listAgents();
+ const {presentationAgentView}=await import('../data/presentation');
+ expect(agent.online).toBe(false);
+ expect(presentationAgentView(agent)).toMatchObject({connectivity:'unknown',pairedAt:undefined});
+});
