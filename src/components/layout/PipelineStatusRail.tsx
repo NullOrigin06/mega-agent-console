@@ -11,7 +11,7 @@ export function PipelineStatusRail({ jobs, agents, apiOk, provenance, agentsRepo
   const observation = provenance ?? provenanceView({ hasData: jobs.length > 0 });
   const nodes = [
     { label: "API", value: !isRealMode() ? "sample data" : observation.source === "live" && apiOk ? "last refresh succeeded" : observation.error ? "last refresh failed" : "not confirmed", detail: "This is the jobs refresh result. A successful response can include session data and does not by itself establish a live API connection." },
-    { label: "Workstation", value: online === undefined ? "Not reported" : `${online} online`, detail: `${online} of ${agents.length} known Local Agents report online. Connectivity does not establish CAD readiness.` },
+    { label: "Workstation", value: online === undefined ? "Not reported" : `${online} online`, detail: online === undefined ? `Online status was not reported for the ${agents.length} known Local Agents. Connectivity does not establish CAD readiness.` : `${online} of ${agents.length} known Local Agents report online. Connectivity does not establish CAD readiness.` },
     { label: "CAD", value: "not reported", detail: "No CAD health probe is available. CAD installation, licence and readiness are not reported by agent connectivity." },
   ];
   return <div className="pipeline-rail" aria-label="Pipeline observations">

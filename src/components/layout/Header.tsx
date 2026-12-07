@@ -23,8 +23,8 @@ export function Header({ title = "Command Center", section = "Workspace", online
     <div className="header-actions">
       <button className="app-palette-trigger app-shell-button" onClick={onOpenPalette} aria-label="Open command palette">
         <span>Find anything</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd></button>
-      <Tooltip label={`${onlineAgents} Local Agents report online. This reports agent connectivity only; it does not confirm CAD is installed, running or ready.`}>
-        <button className="app-workstation app-shell-button" aria-label={`${onlineAgents} workstations online`}><span className="app-connectivity-dot"/>{onlineAgents ?? "Not reported"} <span>workstations</span></button></Tooltip>
+      <Tooltip label={onlineAgents === undefined ? "Local Agent online status was not reported. Agent connectivity never confirms CAD is installed, running or ready." : `${onlineAgents} Local Agents report online. This reports agent connectivity only; it does not confirm CAD is installed, running or ready.`}>
+        <button className="app-workstation app-shell-button" aria-label={onlineAgents === undefined ? "Workstation online status not reported" : `${onlineAgents} workstations online`}><span className="app-connectivity-dot"/>{onlineAgents ?? "Not reported"} <span>workstations</span></button></Tooltip>
       {session && isAdmin && onOpenAdmin && <button className="app-shell-button app-admin" onClick={onOpenAdmin}
         title="Review sign-up requests (asks for your password)" aria-label={`Admin requests, ${pendingRequests} pending`}>
         <IconLock size={16}/><span>Requests</span><b>{pendingRequests}</b></button>}
