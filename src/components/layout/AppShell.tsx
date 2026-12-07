@@ -3,8 +3,6 @@ import {useAmbientBus} from "../ambient/useAmbientBus";
 import { PortalScopes } from "../../theme/PortalScopes";
 import { ThemeProvider } from "../../theme/ThemeProvider";
 import {useTheme} from "../../theme/useTheme";
-import { lazy, Suspense } from "react";
-const Gallery = import.meta.env.DEV ? lazy(() => import("../ui/Gallery")) : null;
 import { useEffect, useState, type ReactNode } from "react";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import type { JobSummary, ModuleKind } from "../../types/engineering";
@@ -159,7 +157,6 @@ function AppShellContent({
           onClose={compact ? closeMobileNav : undefined}
         />);
 
-  if (Gallery && new URLSearchParams(location.search).has("ui-gallery")) return <Tooltip.Provider><PortalScopes/><div className="mega-app" data-theme={theme} data-motion={motionPref}><Suspense fallback={null}><Gallery/></Suspense></div></Tooltip.Provider>;
 
   return (
     <Tooltip.Provider delayDuration={300}>

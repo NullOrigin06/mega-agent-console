@@ -8,7 +8,6 @@ import {useAmbientSuspend} from '../ambient/useAmbientBus';
 import {DurationTrendChart} from './DurationTrendChart';
 import {ModuleCard,drawingLabel} from './ModuleCard';
 import {CommandCenterAmbient} from './CommandCenterAmbient';
-import {TwinInspection} from './TwinInspection';
 import '../../styles/app/command-center.css';
 export interface CommandCenterProps {
  onSelectModule:(module:ModuleKind)=>void; jobs?:JobSummary[];
@@ -42,6 +41,6 @@ export function ModulesHome({onSelectModule,jobs=[],onSelectJob,onRetry,evidence
  </section><section className="app-cc-panel"><small>02 / CONNECTIVITY</small><h2>Workstation availability</h2>{workstations?.length?<ul>{workstations.map(w=><li key={w.id}>{w.name} · {w.connectivity==='unknown'?'Not reported':w.connectivity}<small>{w.version?`Version ${w.version}`:'Version not reported'} · CAD readiness not reported</small></li>)}</ul>:<p>{workstations?'No paired workstations reported':'Workstation data not reported'}</p>}{workstationProvenance&&<FreshnessChip provenance={workstationProvenance}/>}<p>Agent connectivity describes availability to receive work.</p></section>
  <section className="app-cc-panel"><small>03 / LOADED DATASET</small><h2>Operational statistics</h2><div className="app-cc-numbers">{[['Jobs',stats.total],['Running',stats.calculation.running],['Completed',stats.calculation.completed],['Failed',stats.calculation.failed]].map(([k,v])=><span key={k}><strong>{v}</strong>{k}</span>)}</div><p>Last completed: {stats.lastCompletedAt?.toLocaleString()??'Not reported'}</p><FreshnessChip provenance={p}/></section>
  <section className="app-cc-panel"><small>04 / SEPARATE STATUS CHANNELS</small><h2>Calculation & drawing</h2><p>Calculation</p><SegmentedStatusBar label="Calculation summary" segments={Object.entries(stats.calculation).map(([label,value])=>({label,value}))}/><p>Drawing</p><SegmentedStatusBar label="Drawing summary" segments={Object.entries(drawing).map(([label,value])=>({label:drawingLabel(label),value}))}/><p>{drawing.generated} generated · {drawing.generating} generating · {drawing.failed} failed · {drawing.not_generated} not generated · {drawing.unknown} Not reported</p></section></div>
- <DurationTrendChart jobs={jobs}/><TwinInspection jobs={jobs} onSelectModule={onSelectModule}/>
+ <DurationTrendChart jobs={jobs}/>
  </div>;
 }

@@ -5,13 +5,9 @@ import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
 import type {JobSummary} from '../../types/engineering';
 import {ModulesHome} from './ModulesHome';
-import {TwinInspection} from './TwinInspection';
 import {CommandCenterAmbient,mount} from './CommandCenterAmbient';
 import {ambientBus} from '../ambient/ambientBus';
 import {jobView} from '../../data/view';
-vi.mock('../cad/useTwinVesselSpec',()=>({useTwinVesselSpec:()=>({jobId:'hx-job'})}));
-vi.mock('../cad/useTankTwinSpec',()=>({useTankTwinSpec:(_j:unknown,k:string)=>({jobId:k+'-job'})}));
-vi.mock('../cad/useGaTwinSpec',()=>({useGaTwinSpec:()=>({jobId:'ga-job'})}));
 vi.mock('../cad/VesselViewport3D',()=>({VesselViewport3D:({spec,onClose,onSelectModule}: {spec:{jobId:string};onClose:()=>void;onSelectModule:(m:string)=>void})=><div>Vessel {spec.jobId}<button onClick={()=>onSelectModule('TubeSheet')}>Select tube sheet</button><button onClick={onClose}>Close</button></div>}));
 vi.mock('../cad/HeatExchangerGlbViewport3D',()=>({HeatExchangerGlbViewport3D:({onClose}:{onClose:()=>void})=><div>Detailed GLB<button onClick={onClose}>Close</button></div>}));
 vi.mock('../cad/TankViewport3D',()=>({TankViewport3D:({spec,onClose}:{spec:{jobId:string};onClose:()=>void})=><div>Tank {spec.jobId}<button onClick={onClose}>Close</button></div>}));
@@ -35,9 +31,6 @@ describe('Command Center',()=>{
  it('renders loading skeletons, filtered empty, observation and unknown evidence',()=>{const h=home({evidence:{hasData:false,isPending:true}});expect(screen.getAllByRole('status')).toHaveLength(3);h.unmount();const j=job('one');home({jobs:[j],jobViews:{one:jobView({...j,drawingStatus:'not_generated'},{})},provenance:{source:'cached',completeness:'partial',observedAt:new Date('2026-12-03T10:00:00Z')}});expect(screen.getAllByText(/Not reported/).length).toBeGreaterThan(0);expect(screen.getAllByText(/Partial dataset/).length).toBeGreaterThan(0);expect(screen.getByRole('img',{name:/Heat Exchanger drawing/})).toHaveAttribute('aria-label',expect.stringContaining('Not reported 1'));fireEvent.click(screen.getByRole('button',{name:'Failed jobs (0)'}));expect(screen.getByText('No failed jobs in the loaded dataset.')).toBeVisible();});
  it('offers duration histogram and table with honest sample labels',()=>{home({jobs:[job('a'),job('b')]});fireEvent.click(screen.getByRole('button',{name:'Histogram'}));expect(screen.getByRole('img',{name:/Submit-to-completion distribution/})).toBeVisible();fireEvent.click(screen.getByRole('button',{name:'Table'}));expect(screen.getByRole('columnheader',{name:'Submit to completion'})).toBeVisible();});
  it('links keyboard focus and hover to the ambient bus',()=>{home();const card=screen.getAllByRole('article')[1];fireEvent.pointerEnter(card);expect(ambientBus.getSnapshot().highlight).toBe('ShopTank');fireEvent.pointerLeave(card);expect(ambientBus.getSnapshot().highlight).toBeNull();fireEvent.focus(within(card).getByRole('button'));expect(ambientBus.getSnapshot().highlight).toBe('ShopTank');});
- it('preserves all five lazy twin routes, source specs, close, module grouping and suspension',async()=>{const select=vi.fn(),events:boolean[]=[];const listener=(e:Event)=>events.push((e as CustomEvent).detail.active);window.addEventListener('mega:viewer-active',listener);render(<TwinInspection jobs={[]} onSelectModule={select}/>);expect(screen.queryByRole('tablist')).toBeNull();fireEvent.click(screen.getByRole('button',{name:/Digital-twin inspection/}));expect(await screen.findByText('Vessel hx-job')).toBeVisible();expect(ambientBus.getSnapshot().reasons).toContain('twin3d');fireEvent.click(screen.getByText('Select tube sheet'));expect(select).toHaveBeenCalledWith('HeatExchangerFab');
- for(const [tab,text] of [['Heat Exchanger (detailed)','Detailed GLB'],['General Arrangement','GA ga-job'],['Shop Tank','Tank ShopTank-job'],['Site Tank','Tank SiteTank-job']]){fireEvent.click(screen.getByRole('tab',{name:tab}));expect(await screen.findByText(text)).toBeVisible();if(tab.includes('detailed'))expect(screen.getByText(/Reference model/)).toBeVisible();}
- fireEvent.click(screen.getByRole('button',{name:'Close'}));expect(screen.queryByRole('tablist')).toBeNull();expect(ambientBus.getSnapshot().reasons).not.toContain('twin3d');expect(events).toContain(true);expect(events.at(-1)).toBe(false);expect(screen.getByRole('button',{name:/Digital-twin inspection/})).toHaveFocus();window.removeEventListener('mega:viewer-active',listener);});
 });
 describe('localized ambient lifecycle',()=>{
  it('renders live frames and stops them for visibility, intersection, viewer, motion and context loss',async()=>{

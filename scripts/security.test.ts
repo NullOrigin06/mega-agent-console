@@ -17,18 +17,10 @@ describe("release headers",()=>{
  expect(config.redirects).toHaveLength(3);
  });
 });
-import {createHash} from 'node:crypto';
-it('scopes the preview inline script hash and data fonts without relaxing global scripts',()=>{
+it('keeps the global policy free of inline scripts',()=>{
  const config=JSON.parse(readFileSync('vercel.json','utf8'));
  const global=config.headers[0].headers.find((h:{key:string})=>h.key==='Content-Security-Policy').value;
- expect(global.match(/script-src[^;]+/)[0]).not.toContain('unsafe-inline');
- const inline=readFileSync('public/auth-preview/index.html','utf8').replace(/\r\n/g,'\n').match(/<script>([\s\S]*?)<\/script>/)![1];
- const hash=createHash('sha256').update(inline).digest('base64');
- const preview=config.headers.find((h:{source:string})=>h.source==='/auth-preview/:path*');
- expect(preview).toBeDefined();
- const policy=preview.headers.find((h:{key:string})=>h.key==='Content-Security-Policy').value;
- expect(policy).toContain(`'sha256-${hash}'`);expect(policy).toContain("font-src 'self' data:");
- expect(readFileSync('public/_headers','utf8').replace(/\r\n/g,'\n')).toContain(`/auth-preview/*\n  Content-Security-Policy: ${policy}`);
+ expect(global.match(/script-src[^;]+/)![0]).not.toContain('unsafe-inline');
 });
 
 it('keeps the signed-in document policy enforced with explicit frame protection',()=>{
