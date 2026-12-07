@@ -1,0 +1,32 @@
+{
+  "before": {
+    "js": {
+      "rawKB": 2611.05,
+      "gzipKB": 798.4
+    },
+    "css": {
+      "rawKB": 120.3,
+      "gzipKB": 22.38
+    }
+  },
+  "after": {
+    "js": {
+      "rawKB": 2612.65,
+      "gzipKB": 799.03
+    },
+    "css": {
+      "rawKB": 126.05,
+      "gzipKB": 23.73
+    }
+  },
+  "delta": {
+    "js": {
+      "rawKB": 1.6,
+      "gzipKB": 0.63
+    },
+    "css": {
+      "rawKB": 5.75,
+      "gzipKB": 1.35
+    }
+  }
+}

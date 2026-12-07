@@ -1,0 +1,48 @@
+/* P4: preserve complete populated launchers above the short desktop fold.
+   Height-only rules leave the approved 900px+ composition unchanged. */
+@media (min-width:1101px) and (max-height:800px) {
+  .mega-app .app-command-center .app-cc-header { height:72px; }
+  .mega-app .app-command-center .app-cc-heading { padding:4px 20px; width:60%; }
+  .mega-app .app-command-center .app-cc-heading h1 { font-size:26px; line-height:1.1; margin:1px 0; }
+  .mega-app .app-command-center .app-cc-heading small { display:block; line-height:12px; }
+  .mega-app .app-command-center .app-cc-heading p { font-size:11px; }
+  .mega-app .app-command-center .app-cc-titleblock { min-height:44px; padding:5px 14px; gap:16px; }
+  .mega-app .app-command-center .app-cc-titleblock>span { gap:2px; }
+  .mega-app .app-command-center .app-reference-art { height:80px; }
+  .mega-app .app-command-center .app-module-id { padding-top:8px; }
+  .mega-app .app-command-center .app-module-copy { padding-bottom:10px; }
+  .mega-app .app-command-center .app-module-copy h2 { font-size:18px; margin-bottom:3px; }
+  .mega-app .app-command-center .app-module-copy>p { margin-bottom:6px; }
+  .mega-app .app-command-center .app-module-latest { padding:6px 0; }
+  .mega-app .app-command-center .app-module-strips { margin-bottom:8px; }
+}
+/* Compatibility for legacy engineering tables in the light workspace. */
+.mega-app[data-theme=light] .engineering-data-view th,
+.mega-app[data-theme=light] .engineering-table th,
+.mega-app[data-theme=light] .bom-table th { background:var(--app-raised); color:var(--app-ink); }
+@media (min-width:1101px) and (max-height:800px) {
+  .mega-app .app-jobs .app-jobs-heading { margin-bottom:10px; }
+  .mega-app .app-jobs .app-jobs-heading h1 { font-size:24px; margin:3px 0; }
+  .mega-app .app-jobs .app-jobs-statistics,.mega-app .app-jobs .app-jobs-active,.mega-app .app-jobs .app-jobs-toolbar { margin-bottom:10px; }
+  .mega-app .app-jobs .app-jobs-stat { padding:8px 16px; }
+  .mega-app .app-jobs .app-jobs-stat strong { font-size:24px; }
+  .mega-app .app-jobs .app-jobs-active { padding:7px 14px; }
+  .mega-app .app-jobs .app-jobs-ruler { margin:4px 0; }
+  .mega-app .app-jobs .app-jobs-toolbar { padding:6px 10px; gap:6px; }
+  .mega-app .app-jobs .app-jobs-table-caption { padding:7px 12px; }
+  .mega-app .app-jobs .app-jobs th { height:38px; }
+}
+/* Measured legacy contrast corrections; theme-scoped presentation only. */
+.mega-app .job-detail-container .btn-danger-sm { color:var(--app-red); }
+.mega-app[data-theme=light] .category-header { background:var(--app-raised); }
+.mega-app[data-theme=light] .tab-pill-ready { color:var(--app-green); background:var(--app-badge); }
+.mega-app[data-theme=light] .moc-tag { color:#6d4793; background:#eee7f6; }
+.mega-app[data-theme=light] .bom-total-row td { background:var(--app-inset); color:var(--app-ink); }
+.mega-app[data-theme=light] .agent-version-outdated,
+.mega-app[data-theme=light] .agent-version-unknown { color:#835900; }
+.mega-app .agent-card .badge-failed { color:var(--app-red); background:var(--app-badge); }
+.mega-app[data-theme=light] .semantic-notice-card { background:var(--app-badge); }
+.mega-app[data-theme=light] .semantic-notice-card .notice-title { color:var(--app-blue); }
+.mega-app[data-theme=light] .semantic-notice-card code { background:var(--app-raised); color:var(--app-ink); }
+.mega-app[data-theme=light] .estimated-input-wrapper input,
+.mega-app[data-theme=light] .estimated-input-wrapper select { color:var(--app-blue); }

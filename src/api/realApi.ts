@@ -291,7 +291,11 @@ export async function listJobs(): Promise<JobSummary[]> {
       throw new Error(`Real API error: ${res.status} ${res.statusText}`);
     }
 
-    const data = (await res.json()) as JobSummary[];
+    const data = ((await res.json()) as JobSummary[]).map(raw => ({
+      ...raw,
+      drawingStatusReported: Object.hasOwn(raw, "drawingStatus"),
+      gaDrawingStatusReported: Object.hasOwn(raw, "gaDrawingStatus"),
+    }));
     // Merge any client-cached session jobs (e.g. locally captured failed jobs) that aren't on the backend
     const apiJobIds = new Set(data.map((j) => j.id));
     const extraJobs: JobSummary[] = [];
@@ -358,9 +362,11 @@ function parseJobDetail(raw: Record<string, unknown>): JobDetail {
       tankData: normalizeTankData(raw.tankData),
       bom: normalizeBomRows(raw.bom as unknown[] | undefined),
       drawingUrl: absoluteDrawingUrl(raw.drawingUrl),
+      drawingStatusReported: Object.hasOwn(raw, "drawingStatus"),
       drawingStatus: (raw.drawingStatus as JobDetail["drawingStatus"]) ?? "not_generated",
       drawingError: raw.drawingError ? String(raw.drawingError) : undefined,
       gaDrawingUrl: absoluteDrawingUrl(raw.gaDrawingUrl),
+      gaDrawingStatusReported: Object.hasOwn(raw, "gaDrawingStatus"),
       gaDrawingStatus: (raw.gaDrawingStatus as JobDetail["drawingStatus"]) ?? "not_generated",
       gaDrawingError: raw.gaDrawingError ? String(raw.gaDrawingError) : undefined,
       drawingChecks:
@@ -473,13 +479,16 @@ export async function submitJob(request: JobRequest): Promise<JobSummary> {
         completedAt: new Date().toISOString(),
         errorMessage: `API Error (${res.status}): ${errorText || res.statusText}`,
         drawingStatus: "not_generated",
+        drawingStatusReported: false,
+        gaDrawingStatusReported: false,
       };
 
       clientSessionJobs.set(failedJob.id, failedJob);
       return failedJob;
     }
 
-    const created = (await res.json()) as JobSummary;
+    const rawCreated = (await res.json()) as JobSummary;
+    const created = { ...rawCreated, drawingStatusReported: Object.hasOwn(rawCreated, "drawingStatus"), gaDrawingStatusReported: Object.hasOwn(rawCreated, "gaDrawingStatus") };
 
     if (created.status === "failed") {
       const failedDetail: JobDetail = {
@@ -499,6 +508,8 @@ export async function submitJob(request: JobRequest): Promise<JobSummary> {
       completedAt: new Date().toISOString(),
       errorMessage: `Connection failed: Could not reach real API at ${REAL_API_BASE_URL} (${err instanceof Error ? err.message : "Network error"}).`,
       drawingStatus: "not_generated",
+        drawingStatusReported: false,
+        gaDrawingStatusReported: false,
     };
 
     clientSessionJobs.set(failedJob.id, failedJob);
@@ -533,6 +544,7 @@ function parseExtraDrawings(raw: unknown): JobDetail["extraDrawings"] {
     const s = (raw as Record<string, unknown>)[kind] as Record<string, unknown> | undefined;
     if (!s) continue;
     out[kind] = {
+      statusReported: Object.hasOwn(s, "status"),
       status: String(s.status ?? "not_generated") as JobDetail["drawingStatus"],
       url: absoluteDrawingUrl(s.url),
       error: s.error ? String(s.error) : undefined,
@@ -786,6 +798,10 @@ export async function listAgents(): Promise<PairedAgentInfo[]> {
     agentId: String(item.agentId ?? item.id ?? ""),
     name: item.name ? String(item.name) : undefined,
     online: Boolean(item.online ?? item.isOnline ?? false),
+    onlineReported: (Object.hasOwn(item, "online") || Object.hasOwn(item, "isOnline"))
+      && typeof (item.online ?? item.isOnline) === "boolean",
+    pairedAtReported: (Object.hasOwn(item, "pairedAt") || Object.hasOwn(item, "registeredAt"))
+      && (item.pairedAt ?? item.registeredAt) != null,
     pairedAt: String(item.pairedAt ?? item.registeredAt ?? new Date().toISOString()),
     version: item.agentVersion ? String(item.agentVersion) : undefined,
   }));

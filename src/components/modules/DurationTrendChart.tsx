@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import {duration} from "../../data/view";
 import {
   Bar,
   BarChart,
@@ -76,11 +77,11 @@ function completedRuns(jobs: JobSummary[]): Run[] {
         id: j.id,
         module: j.module,
         shellId: j.shellId,
-        seconds: (finishedAt.getTime() - new Date(j.createdAt).getTime()) / 1000,
+        seconds: (duration(j) ?? NaN) / 1000,
         finishedAt,
       };
     })
-    .filter((r) => r.seconds > 0 && Number.isFinite(r.seconds))
+    .filter((r) => r.seconds >= 0 && Number.isFinite(r.seconds))
     .sort((a, b) => a.finishedAt.getTime() - b.finishedAt.getTime())
     .slice(-MAX_RUNS);
 
@@ -101,7 +102,7 @@ function RunTooltip({ active, payload }: { active?: boolean; payload?: ReadonlyA
       </div>
       <div className="run-chart-tooltip-value">{formatDuration(run.seconds)}</div>
       <div className="run-chart-tooltip-meta">
-        Shell Ø{run.shellId} mm · finished {fullFmt.format(run.finishedAt)}
+        Shell Ã˜{run.shellId} mm Â· finished {fullFmt.format(run.finishedAt)}
       </div>
     </div>
   );
@@ -115,9 +116,9 @@ function RunTooltip({ active, payload }: { active?: boolean; payload?: ReadonlyA
  */
 export function DurationTrendChart({ jobs }: { jobs: JobSummary[] }) {
   const runs = useMemo(() => completedRuns(jobs), [jobs]);
-  const [view, setView] = useState<"chart" | "table">("chart");
+  const [view, setView] = useState<"chart" | "table" | "histogram">("chart");
 
-  if (runs.length === 0) return null;
+  if (runs.length === 0) return <section className="app-cc-panel"><small>05 / DURATION ANALYTICS</small><h2>Submit-to-completion duration</h2><p>No completed jobs with valid submission and completion timestamps in the loaded dataset.</p></section>;
 
   const seconds = runs.map((r) => r.seconds);
   const med = median(seconds);
@@ -130,20 +131,22 @@ export function DurationTrendChart({ jobs }: { jobs: JobSummary[] }) {
     return acc;
   }, []);
   const showChart = runs.length >= 2;
+  const width = Math.max(...seconds, 1) / 5;
+  const bins = Array.from({length:5},(_,i)=>({label:`${formatDuration(i*width)}–${formatDuration((i+1)*width)}`,count:seconds.filter(v=>Math.min(4,Math.floor(v/width))===i).length}));
   const axis = axisTicks(Math.max(...seconds));
 
   return (
     <section className="run-chart-card" aria-labelledby="run-chart-title">
       <header className="run-chart-header">
         <div>
-          <h2 id="run-chart-title" className="run-chart-title">Run time</h2>
+          <h2 id="run-chart-title" className="run-chart-title">Submit-to-completion duration</h2>
           <p className="run-chart-subtitle">
-            Submit to completion, last {runs.length} completed {runs.length === 1 ? "run" : "runs"}
+            Loaded dataset · submit to completion, last {runs.length} completed {runs.length === 1 ? "run" : "runs"}
           </p>
         </div>
         {showChart && (
           <div className="run-chart-toggle" role="group" aria-label="View">
-            {(["chart", "table"] as const).map((v) => (
+            {(["chart", "histogram", "table"] as const).map((v) => (
               <button
                 key={v}
                 type="button"
@@ -151,7 +154,7 @@ export function DurationTrendChart({ jobs }: { jobs: JobSummary[] }) {
                 aria-pressed={view === v}
                 onClick={() => setView(v)}
               >
-                {v === "chart" ? "Chart" : "Table"}
+                {v === "chart" ? "Chart" : v === "histogram" ? "Histogram" : "Table"}
               </button>
             ))}
           </div>
@@ -219,6 +222,7 @@ export function DurationTrendChart({ jobs }: { jobs: JobSummary[] }) {
         </>
       )}
 
+      {showChart && view === "histogram" && <div className="app-cc-histogram" role="img" aria-label={`Submit-to-completion distribution: ${bins.map(b=>`${b.label}: ${b.count} jobs`).join(', ')}`}>{bins.map(b=><div key={b.label}><span style={{height: `${b.count/Math.max(...bins.map(v=>v.count),1)*100}px`}}/><strong>{b.count}</strong><small>{b.label}</small></div>)}</div>}
       {showChart && view === "table" && (
         <div className="run-chart-table-wrap">
           <table className="run-chart-table">
@@ -226,8 +230,8 @@ export function DurationTrendChart({ jobs }: { jobs: JobSummary[] }) {
               <tr>
                 <th scope="col">Job</th>
                 <th scope="col">Module</th>
-                <th scope="col" className="num">Shell Ø</th>
-                <th scope="col" className="num">Run time</th>
+                <th scope="col" className="num">Shell Ã˜</th>
+                <th scope="col" className="num">Submit to completion</th>
                 <th scope="col">Finished</th>
               </tr>
             </thead>

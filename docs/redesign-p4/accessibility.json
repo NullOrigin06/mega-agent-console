@@ -1,0 +1,1024 @@
+{
+  "themes": {
+    "dark": [
+      {
+        "ink": "ink",
+        "bg": "page",
+        "foreground": "#edf0f3",
+        "background": "#1b222c",
+        "ratio": 13.995570491292064,
+        "pass": true
+      },
+      {
+        "ink": "ink",
+        "bg": "plate",
+        "foreground": "#edf0f3",
+        "background": "#262f3c",
+        "ratio": 11.81208412971721,
+        "pass": true
+      },
+      {
+        "ink": "ink",
+        "bg": "raised",
+        "foreground": "#edf0f3",
+        "background": "#303c4b",
+        "ratio": 9.79876493751968,
+        "pass": true
+      },
+      {
+        "ink": "ink",
+        "bg": "inset",
+        "foreground": "#edf0f3",
+        "background": "#202834",
+        "ratio": 12.979081951129984,
+        "pass": true
+      },
+      {
+        "ink": "text",
+        "bg": "page",
+        "foreground": "#c0c9d4",
+        "background": "#1b222c",
+        "ratio": 9.56457222083012,
+        "pass": true
+      },
+      {
+        "ink": "text",
+        "bg": "plate",
+        "foreground": "#c0c9d4",
+        "background": "#262f3c",
+        "ratio": 8.072377743193485,
+        "pass": true
+      },
+      {
+        "ink": "text",
+        "bg": "raised",
+        "foreground": "#c0c9d4",
+        "background": "#303c4b",
+        "ratio": 6.696475501170704,
+        "pass": true
+      },
+      {
+        "ink": "text",
+        "bg": "inset",
+        "foreground": "#c0c9d4",
+        "background": "#202834",
+        "ratio": 8.8699039999044,
+        "pass": true
+      },
+      {
+        "ink": "muted",
+        "bg": "page",
+        "foreground": "#a8b5c5",
+        "background": "#1b222c",
+        "ratio": 7.684775712173095,
+        "pass": true
+      },
+      {
+        "ink": "muted",
+        "bg": "plate",
+        "foreground": "#a8b5c5",
+        "background": "#262f3c",
+        "ratio": 6.48585331242299,
+        "pass": true
+      },
+      {
+        "ink": "muted",
+        "bg": "raised",
+        "foreground": "#a8b5c5",
+        "background": "#303c4b",
+        "ratio": 5.380367370375966,
+        "pass": true
+      },
+      {
+        "ink": "muted",
+        "bg": "inset",
+        "foreground": "#a8b5c5",
+        "background": "#202834",
+        "ratio": 7.126635802835345,
+        "pass": true
+      },
+      {
+        "ink": "blue",
+        "bg": "page",
+        "foreground": "#9bc4ed",
+        "background": "#1b222c",
+        "ratio": 8.776274282134601,
+        "pass": true
+      },
+      {
+        "ink": "blue",
+        "bg": "plate",
+        "foreground": "#9bc4ed",
+        "background": "#262f3c",
+        "ratio": 7.407064272981774,
+        "pass": true
+      },
+      {
+        "ink": "blue",
+        "bg": "raised",
+        "foreground": "#9bc4ed",
+        "background": "#303c4b",
+        "ratio": 6.144561864865936,
+        "pass": true
+      },
+      {
+        "ink": "blue",
+        "bg": "inset",
+        "foreground": "#9bc4ed",
+        "background": "#202834",
+        "ratio": 8.138859591632375,
+        "pass": true
+      },
+      {
+        "ink": "copper",
+        "bg": "page",
+        "foreground": "#cfaa92",
+        "background": "#1b222c",
+        "ratio": 7.484495057383541,
+        "pass": true
+      },
+      {
+        "ink": "copper",
+        "bg": "plate",
+        "foreground": "#cfaa92",
+        "background": "#262f3c",
+        "ratio": 6.316818977924015,
+        "pass": true
+      },
+      {
+        "ink": "copper",
+        "bg": "raised",
+        "foreground": "#cfaa92",
+        "background": "#303c4b",
+        "ratio": 5.240144214839977,
+        "pass": true
+      },
+      {
+        "ink": "copper",
+        "bg": "inset",
+        "foreground": "#cfaa92",
+        "background": "#202834",
+        "ratio": 6.940901392554825,
+        "pass": true
+      },
+      {
+        "ink": "focus",
+        "bg": "page",
+        "foreground": "#a7d3ff",
+        "background": "#1b222c",
+        "ratio": 10.218765534789682,
+        "pass": true
+      },
+      {
+        "ink": "focus",
+        "bg": "plate",
+        "foreground": "#a7d3ff",
+        "background": "#262f3c",
+        "ratio": 8.62450860962703,
+        "pass": true
+      },
+      {
+        "ink": "focus",
+        "bg": "raised",
+        "foreground": "#a7d3ff",
+        "background": "#303c4b",
+        "ratio": 7.1544980241664735,
+        "pass": true
+      },
+      {
+        "ink": "focus",
+        "bg": "inset",
+        "foreground": "#a7d3ff",
+        "background": "#202834",
+        "ratio": 9.476583708962732,
+        "pass": true
+      }
+    ],
+    "light": [
+      {
+        "ink": "ink",
+        "bg": "page",
+        "foreground": "#252e37",
+        "background": "#f2efe8",
+        "ratio": 11.994590121724238,
+        "pass": true
+      },
+      {
+        "ink": "ink",
+        "bg": "plate",
+        "foreground": "#252e37",
+        "background": "#fcfaf5",
+        "ratio": 13.204431233381019,
+        "pass": true
+      },
+      {
+        "ink": "ink",
+        "bg": "raised",
+        "foreground": "#252e37",
+        "background": "#f3f0e9",
+        "ratio": 12.10236858728517,
+        "pass": true
+      },
+      {
+        "ink": "ink",
+        "bg": "inset",
+        "foreground": "#252e37",
+        "background": "#ece9e1",
+        "ratio": 11.353186738297724,
+        "pass": true
+      },
+      {
+        "ink": "text",
+        "bg": "page",
+        "foreground": "#475460",
+        "background": "#f2efe8",
+        "ratio": 6.760666044191657,
+        "pass": true
+      },
+      {
+        "ink": "text",
+        "bg": "plate",
+        "foreground": "#475460",
+        "background": "#fcfaf5",
+        "ratio": 7.442584445690923,
+        "pass": true
+      },
+      {
+        "ink": "text",
+        "bg": "raised",
+        "foreground": "#475460",
+        "background": "#f3f0e9",
+        "ratio": 6.821414615424046,
+        "pass": true
+      },
+      {
+        "ink": "text",
+        "bg": "inset",
+        "foreground": "#475460",
+        "background": "#ece9e1",
+        "ratio": 6.3991435552232785,
+        "pass": true
+      },
+      {
+        "ink": "muted",
+        "bg": "page",
+        "foreground": "#5b6570",
+        "background": "#f2efe8",
+        "ratio": 5.165504120322053,
+        "pass": true
+      },
+      {
+        "ink": "muted",
+        "bg": "plate",
+        "foreground": "#5b6570",
+        "background": "#fcfaf5",
+        "ratio": 5.6865256128263555,
+        "pass": true
+      },
+      {
+        "ink": "muted",
+        "bg": "raised",
+        "foreground": "#5b6570",
+        "background": "#f3f0e9",
+        "ratio": 5.211919220987198,
+        "pass": true
+      },
+      {
+        "ink": "muted",
+        "bg": "inset",
+        "foreground": "#5b6570",
+        "background": "#ece9e1",
+        "ratio": 4.889281941301743,
+        "pass": true
+      },
+      {
+        "ink": "blue",
+        "bg": "page",
+        "foreground": "#305e87",
+        "background": "#f2efe8",
+        "ratio": 5.94397167837864,
+        "pass": true
+      },
+      {
+        "ink": "blue",
+        "bg": "plate",
+        "foreground": "#305e87",
+        "background": "#fcfaf5",
+        "ratio": 6.543513741095851,
+        "pass": true
+      },
+      {
+        "ink": "blue",
+        "bg": "raised",
+        "foreground": "#305e87",
+        "background": "#f3f0e9",
+        "ratio": 5.9973817691222155,
+        "pass": true
+      },
+      {
+        "ink": "blue",
+        "bg": "inset",
+        "foreground": "#305e87",
+        "background": "#ece9e1",
+        "ratio": 5.626121421986937,
+        "pass": true
+      },
+      {
+        "ink": "copper",
+        "bg": "page",
+        "foreground": "#835c42",
+        "background": "#f2efe8",
+        "ratio": 5.115916764905308,
+        "pass": true
+      },
+      {
+        "ink": "copper",
+        "bg": "plate",
+        "foreground": "#835c42",
+        "background": "#fcfaf5",
+        "ratio": 5.631936600780022,
+        "pass": true
+      },
+      {
+        "ink": "copper",
+        "bg": "raised",
+        "foreground": "#835c42",
+        "background": "#f3f0e9",
+        "ratio": 5.161886293939926,
+        "pass": true
+      },
+      {
+        "ink": "copper",
+        "bg": "inset",
+        "foreground": "#835c42",
+        "background": "#ece9e1",
+        "ratio": 4.842346239440201,
+        "pass": true
+      },
+      {
+        "ink": "focus",
+        "bg": "page",
+        "foreground": "#286eaa",
+        "background": "#f2efe8",
+        "ratio": 4.687784807624832,
+        "pass": true
+      },
+      {
+        "ink": "focus",
+        "bg": "plate",
+        "foreground": "#286eaa",
+        "background": "#fcfaf5",
+        "ratio": 5.160620871659449,
+        "pass": true
+      },
+      {
+        "ink": "focus",
+        "bg": "raised",
+        "foreground": "#286eaa",
+        "background": "#f3f0e9",
+        "ratio": 4.729907318550034,
+        "pass": true
+      },
+      {
+        "ink": "focus",
+        "bg": "inset",
+        "foreground": "#286eaa",
+        "background": "#ece9e1",
+        "ratio": 4.437108377178057,
+        "pass": true
+      }
+    ]
+  },
+  "keyboard": [
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "A",
+      "label": "Skip to content",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "MEGA home",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Collapse sidebar",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Command Center",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Heat Exchanger",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Shop Tank",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Site Tank",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Jobs Dashboard",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Open command palette",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "2 workstations online",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Admin requests, 3 pending",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Switch to light theme",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Refresh job status from API",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Account menu for admin@example.test",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "API: No refresh error ⓘ",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Workstation: 2 online ⓘ",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "CAD: not reported ⓘ",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Open latest incomplete job",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Open Heat Exchanger module",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Open Shop Tank module",
+      "outline": "solid"
+    },
+    {
+      "theme": "dark",
+      "step": "palette-escape",
+      "returned": false
+    },
+    {
+      "theme": "dark",
+      "step": "preferences-escape",
+      "returned": true
+    },
+    {
+      "theme": "dark",
+      "step": "sort-enter",
+      "sort": [
+        "ascending",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "theme": "dark",
+      "step": "delete-escape",
+      "focus": "Delete"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "A",
+      "label": "Skip to content",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "MEGA home",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Collapse sidebar",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Command Center",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Heat Exchanger",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Shop Tank",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Site Tank",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Jobs Dashboard",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Open command palette",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "2 workstations online",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Admin requests, 3 pending",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Switch to dark theme",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Refresh job status from API",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Account menu for admin@example.test",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "API: No refresh error ⓘ",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Workstation: 2 online ⓘ",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "CAD: not reported ⓘ",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Open latest incomplete job",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Open Heat Exchanger module",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "shell-tab",
+      "tag": "BUTTON",
+      "label": "Open Shop Tank module",
+      "outline": "solid"
+    },
+    {
+      "theme": "light",
+      "step": "palette-escape",
+      "returned": false
+    },
+    {
+      "theme": "light",
+      "step": "preferences-escape",
+      "returned": true
+    },
+    {
+      "theme": "light",
+      "step": "sort-enter",
+      "sort": [
+        "descending",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "theme": "light",
+      "step": "delete-escape",
+      "focus": "Delete"
+    }
+  ],
+  "flash": [
+    {
+      "theme": "dark",
+      "frames": [
+        {
+          "at": 257.39999999990687,
+          "root": "dark",
+          "app": "dark",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 300.29999999981374,
+          "root": "dark",
+          "app": "dark",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 342.1999999997206,
+          "root": "dark",
+          "app": "dark",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 345.29999999981374,
+          "root": "dark",
+          "app": "dark",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 819.3999999999069,
+          "root": "dark",
+          "app": "dark",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 828.8999999999069,
+          "root": "dark",
+          "app": "dark",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 829.2999999998137,
+          "root": "dark",
+          "app": "dark",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 836.8999999999069,
+          "root": "dark",
+          "app": "dark",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 1363.1000000000931,
+          "root": "dark",
+          "app": "dark",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "frames": [
+        {
+          "at": 60.3000000002794,
+          "root": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 66.60000000009313,
+          "root": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 78.3000000002794,
+          "root": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 108,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 134.60000000009313,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 145.90000000037253,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 181.3000000002794,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 182.70000000018626,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 224.10000000009313,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 224.5,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 233,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 253.5,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 258,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 266.40000000037253,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 274.70000000018626,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 283,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 291.3000000002794,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 299.5,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 308.10000000009313,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 316.20000000018626,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 324.60000000009313,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 332.8000000002794,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 341.10000000009313,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 349.60000000009313,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 357.90000000037253,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 366.10000000009313,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 374.3000000002794,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 382.70000000018626,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 391.20000000018626,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "at": 399.60000000009313,
+          "root": "light",
+          "app": "light",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "expanded": [
+      {
+        "label": "Open navigation",
+        "expanded": "true"
+      },
+      {
+        "label": "Account menu for admin@example.test",
+        "expanded": "false"
+      },
+      {
+        "label": null,
+        "expanded": "false"
+      },
+      {
+        "label": null,
+        "expanded": "false"
+      },
+      {
+        "label": null,
+        "expanded": "false"
+      },
+      {
+        "label": null,
+        "expanded": "false"
+      },
+      {
+        "label": null,
+        "expanded": "false"
+      },
+      {
+        "label": null,
+        "expanded": "false"
+      },
+      {
+        "label": null,
+        "expanded": "false"
+      },
+      {
+        "label": null,
+        "expanded": "false"
+      },
+      {
+        "label": null,
+        "expanded": "false"
+      }
+    ],
+    "scrollWidth": 390,
+    "width": 390,
+    "registerScroll": 360,
+    "registerWidth": 360
+  },
+  "issues": []
+}

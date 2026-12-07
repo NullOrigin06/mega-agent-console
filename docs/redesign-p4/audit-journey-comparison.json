@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "pass": 67,
+    "fail": 4
+  },
+  "audit": {
+    "pass": 67,
+    "fail": 4
+  },
+  "baselineFailures": [
+    "B handoff consumed",
+    "B handoff first frame",
+    "B handoff written before navigation",
+    "finale 375 health"
+  ],
+  "auditFailures": [
+    "B handoff consumed",
+    "B handoff first frame",
+    "B handoff written before navigation",
+    "finale 375 health"
+  ],
+  "newFailuresAgainstMain": [],
+  "note": "Post-review 70/1 run had fewer intermittent baseline failures; this run matches retained origin/main 67/4 exactly."
+}

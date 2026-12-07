@@ -1,60 +1,26 @@
+import { FreshnessChip, rosterSummary, isRealMode } from './PresentationStatus';
+import { useState } from "react";
 import type { JobSummary } from "../../types/engineering";
 import type { PairedAgentInfo } from "../../api";
+import { provenance as provenanceView, type DataProvenance } from "../../data/view";
 
-interface PipelineStatusRailProps {
-  jobs: JobSummary[];
-  agents: PairedAgentInfo[];
-  apiOk: boolean;
-}
-
-type NodeState = "ok" | "active" | "warn" | "error" | "idle";
-
-function Node({ label, detail, state }: { label: string; detail?: string; state: NodeState }) {
-  return (
-    <div className={`pipeline-node ${state !== "idle" ? `pipeline-node-${state}` : ""}`}>
-      <span className="pipeline-node-dot" />
-      <span className="pipeline-node-label">{label}</span>
-      {detail && <span className="pipeline-node-detail">{detail}</span>}
-    </div>
-  );
-}
-
-/**
- * Persistent, live rendering of the system's real topology
- * (Console -> API -> Queue -> Local Agent -> GstarCAD), so "is the pipeline
- * healthy" is answered on every page instead of nowhere.
- */
-export function PipelineStatusRail({ jobs, agents, apiOk }: PipelineStatusRailProps) {
-  const running = jobs.filter((j) => j.status === "running").length;
-  const queued = jobs.filter((j) => j.status === "queued").length;
-  const onlineAgents = agents.filter((a) => a.online).length;
-  const hasAgent = agents.length > 0;
-  const agentOnline = onlineAgents > 0;
-  const queueActive = running > 0 || queued > 0;
-
-  return (
-    <div className="pipeline-rail" role="status" aria-label="System pipeline status">
-      <Node label="CONSOLE" state="ok" />
-      <span className="pipeline-connector" />
-      <Node label="API" detail={apiOk ? "ONLINE" : "UNREACHABLE"} state={apiOk ? "ok" : "error"} />
-      <span className="pipeline-connector" />
-      <Node
-        label="QUEUE"
-        detail={`${running} RUNNING · ${queued} QUEUED`}
-        state={queueActive ? "active" : "idle"}
-      />
-      <span className="pipeline-connector" />
-      <Node
-        label="LOCAL AGENT"
-        detail={hasAgent ? (agentOnline ? "CONNECTED" : "OFFLINE") : "NOT PAIRED"}
-        state={!hasAgent ? "warn" : agentOnline ? "ok" : "error"}
-      />
-      <span className="pipeline-connector" />
-      <Node
-        label="GSTARCAD"
-        detail={hasAgent ? (agentOnline ? "READY" : "UNAVAILABLE") : "—"}
-        state={!hasAgent ? "idle" : agentOnline ? "ok" : "error"}
-      />
-    </div>
-  );
+interface PipelineStatusRailProps { agentsReported?: boolean; jobs: JobSummary[]; agents: PairedAgentInfo[]; apiOk: boolean; provenance?: DataProvenance; }
+export function PipelineStatusRail({ jobs, agents, apiOk, provenance, agentsReported = true }: PipelineStatusRailProps) {
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const online = agentsReported ? rosterSummary(agents).online : undefined;
+  const observation = provenance ?? provenanceView({ hasData: jobs.length > 0 });
+  const nodes = [
+    { label: "API", value: !isRealMode() ? "sample data" : observation.source === "live" && apiOk ? "last refresh succeeded" : observation.error ? "last refresh failed" : "not confirmed", detail: "This is the jobs refresh result. A successful response can include session data and does not by itself establish a live API connection." },
+    { label: "Workstation", value: online === undefined ? "Not reported" : `${online} online`, detail: online === undefined ? `Online status was not reported for the ${agents.length} known Local Agents. Connectivity does not establish CAD readiness.` : `${online} of ${agents.length} known Local Agents report online. Connectivity does not establish CAD readiness.` },
+    { label: "CAD", value: "not reported", detail: "No CAD health probe is available. CAD installation, licence and readiness are not reported by agent connectivity." },
+  ];
+  return <div className="pipeline-rail" aria-label="Pipeline observations">
+    {nodes.map(n => <div className="app-pipeline-observation" key={n.label}>
+      <button className="app-pipeline-button" aria-expanded={expanded === n.label} aria-controls={`app-pipeline-${n.label}`} onClick={() => setExpanded(expanded === n.label ? null : n.label)} onKeyDown={e => { if (e.key === "Escape") setExpanded(null); }}>
+        {n.label}: <span>{n.value}</span><span aria-hidden="true"> ⓘ</span>
+      </button>
+      {expanded === n.label && <div className="app-pipeline-popover" id={`app-pipeline-${n.label}`} role="region" aria-label={`${n.label} explanation`}>{n.detail}</div>}
+    </div>)}
+    <div className="app-pipeline-freshness"><FreshnessChip provenance={observation}/></div>
+  </div>;
 }

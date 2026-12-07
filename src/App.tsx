@@ -1,3 +1,4 @@
+import { presentationJobView, presentationAgentView } from './data/presentation';
 import { claimHandoff } from "./utils/handoff";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,7 +9,7 @@ import { JobList } from "./components/jobs/JobList";
 import { JobDetailView } from "./components/jobs/JobDetailView";
 import { ModulesHome } from "./components/modules/ModulesHome";
 import { ModuleWorkspace } from "./components/modules/ModuleWorkspace";
-import { IconLoader } from "./components/common/Icon";
+import { classifyError, provenance, type QueryEvidence } from "./data/view";
 import { AuthStage } from "./components/auth/AuthStage";
 import { AuthScreen } from "./components/auth/AuthScreen";
 import { LANDING_PATH, shouldShowLanding } from "./utils/landing";
@@ -69,15 +70,25 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
     });
   }, [queryClient, tokenFlow]);
 
-  const {
-    data: jobs = EMPTY_JOBS,
-    isLoading,
-    isRefetching: isRefreshing,
-    isError: jobsErrored,
-    refetch,
-  } = useQuery({
+  const jobsNetworkConfirmed = useRef(false);
+  const jobsQuery = useQuery({
     queryKey: JOBS_QUERY_KEY,
-    queryFn: listJobs,
+    queryFn: async () => {
+      let started = Number.POSITIVE_INFINITY;
+      try { started = performance.now(); } catch { /* Observation is optional. */ }
+      jobsNetworkConfirmed.current = false;
+      const rows = await listJobs();
+      // A resolved query can be the adapter's session fallback. Confirm only
+      // an actual successful jobs response observed during this request.
+      try {
+        jobsNetworkConfirmed.current = Number.isFinite(started) && performance.getEntriesByType('resource').some(entry => {
+          const resource = entry as PerformanceResourceTiming;
+          return resource.startTime >= started && /\/jobs\/?(?:\?|$)/i.test(resource.name)
+            && resource.responseStatus >= 200 && resource.responseStatus < 300;
+        });
+      } catch { jobsNetworkConfirmed.current = false; }
+      return rows;
+    },
     enabled: Boolean(session) && !tokenFlow,
     meta: { errorMessage: "Failed to load jobs" },
     // Poll fast only while something is in flight, so status changes (and the
@@ -87,15 +98,28 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
     refetchIntervalInBackground: false,
   });
 
+  const {
+    data: jobs = EMPTY_JOBS,
+    isRefetching: isRefreshing,
+    isError: jobsErrored,
+    refetch,
+  } = jobsQuery;
+
   // Shared with the pipeline status rail and the sidebar's agent summary —
   // same ["agents"] query key DrawingView uses, so this is a cache hit, not
   // an extra request, once a module workspace has loaded it too.
-  const { data: agents = EMPTY_AGENTS } = useQuery({
+  const agentsQuery = useQuery({
     queryKey: ["agents"],
     queryFn: listAgents,
     enabled: Boolean(session) && !tokenFlow,
     refetchInterval: 15000,
   });
+  const { data: agents = EMPTY_AGENTS } = agentsQuery;
+  const evidence = queryEvidence(jobsQuery, import.meta.env.VITE_API_MODE?.toLowerCase() === "real" && jobsNetworkConfirmed.current);
+  const jobsProvenance = provenance(evidence);
+  const workstationProvenance = provenance(queryEvidence(agentsQuery, import.meta.env.VITE_API_MODE?.toLowerCase() === "real"));
+  const jobViews = Object.fromEntries(jobs.map(job => [job.id, presentationJobView(job)]));
+
 
 
   // Who am I: shows the Requests button to administrators, with how many sign-ups are waiting.
@@ -169,14 +193,7 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
   let content: React.ReactNode;
   // Job detail of a running job: the ambient twin lights that module's region.
   let detailModule: ModuleKind | null = null;
-  if (isLoading) {
-    content = (
-      <div className="job-detail-loading" data-ambient-quiet>
-        <IconLoader size={36} className="text-accent" />
-        <p className="loading-text">Connecting to engineering agent console...</p>
-      </div>
-    );
-  } else if (workspaceModule) {
+  if (workspaceModule) {
     content = (
       <ModuleWorkspace
         module={workspaceModule}
@@ -200,11 +217,17 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
       />
     );
   } else if (page === "modules") {
-    content = <ModulesHome onSelectModule={handleSelectModule} jobs={jobs} />;
+    content = <ModulesHome onSelectModule={handleSelectModule} jobs={jobs}
+      onSelectJob={handleSelectJob} onRetry={() => void refetch()} evidence={evidence}
+      provenance={jobsProvenance} sessionLabel={session.email} jobViews={jobViews}
+      workstations={agentsQuery.data === undefined ? undefined : agents.map(a => ({ id: a.agentId, name: a.name || a.agentId, version: a.version, ...presentationAgentView(a) }))}
+      workstationProvenance={workstationProvenance} />;
   } else {
     content = (
       <JobList
         jobs={jobs}
+        queryEvidence={evidence}
+        onRetry={() => void refetch()}
         agents={agents}
         selectedJobId={selectedJobId}
         onSelectJob={handleSelectJob}
@@ -218,11 +241,14 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
     <AuthStage frame={handoff} active={arrival} success={arrival}>
     <AppShell
       page={page}
+      pageTitle={selectedJobId ? "Job detail" : undefined}
       workspaceModule={workspaceModule}
       detailModule={detailModule}
-      jobsDashboard={!isLoading && !workspaceModule && !selectedJobId && page === "jobs"}
+      jobsDashboard={ !workspaceModule && !selectedJobId && page === "jobs"}
       jobs={jobs}
       agents={agents}
+      provenance={jobsProvenance}
+      agentsReported={agentsQuery.data !== undefined}
       apiOk={!jobsErrored}
       onGoHome={handleGoToModules}
       onNavigate={(p) => (p === "modules" ? handleGoToModules() : handleGoToAllJobs())}
@@ -243,3 +269,14 @@ export function App({ initialToken = readUrlToken() }: { initialToken?: ReturnTy
 }
 
 export default App;
+
+/** Query timestamps are cache observations, never job start times. Jobs success may mask session fallback. */
+export function queryEvidence(q: { data?: unknown; isPending?: boolean; isSuccess?: boolean; isError?: boolean; isFetching?: boolean; dataUpdatedAt?: number; errorUpdatedAt?: number; error?: unknown; failureReason?: unknown; fetchStatus?: 'fetching'|'paused'|'idle' }, canConfirmNetwork: boolean): QueryEvidence {
+  const error = q.error || q.failureReason;
+  const failed = !!q.isError || !!error && (q.isFetching || (q.errorUpdatedAt ?? 0) >= (q.dataUpdatedAt ?? 0));
+  return { hasData: q.data !== undefined, isPending: q.isPending, isError: failed, error,
+    dataUpdatedAt: q.dataUpdatedAt, fetchStatus: q.fetchStatus,
+    offline: !!error && classifyError(error).kind === 'network',
+    confirmedNetwork: canConfirmNetwork && !!q.isSuccess && !failed && !!q.dataUpdatedAt };
+}
+export { presentationJobView } from './data/presentation';

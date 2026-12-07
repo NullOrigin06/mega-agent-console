@@ -1,0 +1,394 @@
+[
+  {
+    "name": "review-command-loading-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-loading-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-empty-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-empty-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-offline-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-offline-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-stale-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-stale-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-error-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-error-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-loading-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-loading-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-empty-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-empty-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-offline-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-offline-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-stale-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-stale-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-error-dark-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-error-dark-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-loading-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-loading-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-empty-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-empty-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-offline-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-offline-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-stale-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-stale-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-error-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-command-error-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data",
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-loading-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-loading-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-empty-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-empty-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-offline-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-offline-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-stale-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-stale-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data",
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-error-light-1440x900",
+    "overflow": false,
+    "chip": [
+      "Sample data"
+    ],
+    "violations": []
+  },
+  {
+    "name": "review-jobs-error-light-1366x657",
+    "overflow": false,
+    "chip": [
+      "Sample data"
+    ],
+    "violations": []
+  }
+]

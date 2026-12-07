@@ -1,0 +1,2 @@
+/* App metadata only: no root styles, classes, or authentication access. */
+(() => { let pref = 'system'; try { const value = localStorage.getItem('mega:app-theme'); if (['light','dark','system'].includes(value)) pref = value; } catch {} const media = window.matchMedia('(prefers-color-scheme: dark)'); document.documentElement.dataset.appTheme = pref === 'system' ? (media.matches ? 'dark' : 'light') : pref; })();

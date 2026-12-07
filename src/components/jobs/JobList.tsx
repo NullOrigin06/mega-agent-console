@@ -1,459 +1,87 @@
-import { useState, useMemo, Fragment } from "react";
-import { VISIBLE_MODULE_OPTIONS } from "../../constants/modules";
-import { moduleGroup } from "../../utils/moduleGroup";
-import { MODULE_SHORT_NAMES } from "../../constants/moduleColors";
-import { AnimatePresence, motion } from "framer-motion";
-import type { JobSummary, ModuleKind, JobStatus } from "../../types/engineering";
-import { StatusBadge, ModuleBadge } from "../common/Badge";
-import { IS_REAL_API, getApiBaseUrl, type PairedAgentInfo } from "../../api";
-import { RunningJobPanel } from "./RunningJobPanel";
-import {
-  IconSearch,
-  IconAlertTriangle,
-  IconExternalLink,
-  IconTrash,
-  IconArrowRight,
-} from "../common/Icon";
+import { presentationJobView } from '../../data/presentation';
+import { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallback, type KeyboardEvent } from 'react';
+import * as D from '@radix-ui/react-dialog';
+import type { JobSummary } from '../../types/engineering';
+import type { PairedAgentInfo } from '../../api';
+import { moduleGroup } from '../../utils/moduleGroup';
+import { getAuthSession } from '../../utils/authSession';
+import { useJobsRegisterState, writeStored, storageKey, type RegisterState } from '../../persistence';
+import { listState, provenance,  type QueryEvidence } from '../../data/view';
+import { Skeleton, EmptyState, CornerTicks } from '../ui';
+import { useAmbientSuspend } from '../ambient/useAmbientBus';
+import { RunningJobPanel } from './RunningJobPanel';
+import { JobFilters } from './JobFilters';
+import { JobsStatistics } from './JobsStatistics';
+import { JobRow } from './JobRow';
+import '../../styles/app/jobs-dashboard.css';
 
 interface JobListProps {
-  jobs: JobSummary[];
-  agents?: PairedAgentInfo[];
-  selectedJobId?: string | null;
-  onSelectJob: (jobId: string) => void;
-  onGoToModules: () => void;
-  onDeleteJob: (jobId: string) => Promise<void>;
+  jobs: JobSummary[]; agents?: PairedAgentInfo[]; selectedJobId?: string | null;
+  onSelectJob: (id: string) => void; onGoToModules: () => void; onDeleteJob: (id: string) => Promise<void>;
+  /** P4 supplies evidence from the existing jobs query; success alone never proves live connectivity. */
+  queryEvidence?: QueryEvidence; accountId?: string; onRetry?: () => void;
 }
-
-export function JobList({
-  jobs,
-  agents = [],
-  selectedJobId,
-  onSelectJob,
-  onGoToModules,
-  onDeleteJob,
-}: JobListProps) {
-  const [selectedModule, setSelectedModule] = useState<ModuleKind | "All">(
-    "All"
-  );
-  const [selectedStatus, setSelectedStatus] = useState<JobStatus | "All">(
-    "All"
-  );
-  const [searchQuery, setSearchQuery] = useState("");
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
-
-  const toggleExpanded = (jobId: string) => {
-    setExpandedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(jobId)) next.delete(jobId);
-      else next.add(jobId);
-      return next;
+const errorMessages = { network: 'API unreachable', auth: 'Sign in required', forbidden: 'Access denied', server: 'The jobs server encountered an error', http: 'The jobs request failed', unknown: 'Unable to load jobs' };
+export function JobList({ jobs, agents = [], selectedJobId, onSelectJob, onGoToModules, onDeleteJob, queryEvidence, accountId, onRetry }: JobListProps) {
+  const account = accountId || getAuthSession()?.userId || 'anonymous';
+  const [state, setState] = useJobsRegisterState(account);
+  const current = useRef(state);
+  useLayoutEffect(() => { current.current = state; }, [state]);
+  const scroll = useRef<HTMLDivElement>(null), search = useRef<HTMLInputElement>(null);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [confirm, setConfirm] = useState<string | null>(null), [deleting, setDeleting] = useState(false), [deleteError, setDeleteError] = useState('');
+  const returnFocus = useRef<HTMLElement | null>(null);
+  const [offline, setOffline] = useState(() => !navigator.onLine);
+  useAmbientSuspend('page', true);
+  useEffect(() => { const update = () => setOffline(!navigator.onLine); window.addEventListener('online', update); window.addEventListener('offline', update); return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); }; }, []);
+  const update = (patch: Partial<RegisterState>) => setState(() => ({ ...current.current, ...patch, scrollTop: patch.scrollTop ?? scroll.current?.scrollTop ?? current.current.scrollTop }));
+  const reset = () => { if (scroll.current) { scroll.current.scrollTop = 0; scroll.current.scrollLeft = 0; } update({ filters: {}, sort: 'submitted-desc', density: 'comfortable', scrollTop: 0 }); };
+  const f = state.filters, reversed = !!(f.from && f.to && f.from > f.to);
+  const filtered = useMemo(() => {
+    const result = jobs.filter(j => {
+      const day = new Date(j.createdAt); const date = Number.isFinite(day.getTime()) ? `${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,'0')}-${String(day.getDate()).padStart(2,'0')}` : '';
+      return (!f.module || f.module === 'All' || moduleGroup(j.module) === f.module) && (!f.status || f.status === 'All' || j.status === f.status) && (!f.drawing || f.drawing === 'All' || presentationJobView(j).drawing === f.drawing) && (!f.q?.trim() || `${j.id} ${j.shellId} ${j.module} ${j.errorMessage || ''}`.toLowerCase().includes(f.q.toLowerCase().trim())) && (reversed || ((!f.from || date >= f.from) && (!f.to || date <= f.to)));
     });
-  };
-
-  // Whichever job is actually running becomes the hero panel - the most
-  // recently started one, if somehow more than one is running at once.
-  const runningJob = useMemo(
-    () =>
-      jobs
-        .filter((j) => j.status === "running")
-        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0],
-    [jobs]
-  );
-
-  const handleDeleteClick = async (jobId: string) => {
-    if (confirmDeleteId !== jobId) {
-      setConfirmDeleteId(jobId);
-      return;
-    }
-    setDeletingId(jobId);
-    try {
-      await onDeleteJob(jobId);
-    } finally {
-      setDeletingId(null);
-      setConfirmDeleteId(null);
-    }
-  };
-
-  const filteredJobs = useMemo(() => {
-    return jobs.filter((job) => {
-      if (selectedModule !== "All" && moduleGroup(job.module) !== selectedModule) {
-        return false;
-      }
-      if (selectedStatus !== "All" && job.status !== selectedStatus) {
-        return false;
-      }
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
-        const matchesId = job.id.toLowerCase().includes(q);
-        const matchesShell = job.shellId.toString().includes(q);
-        const matchesModule = job.module.toLowerCase().includes(q);
-        const matchesError = job.errorMessage?.toLowerCase().includes(q);
-        if (!matchesId && !matchesShell && !matchesModule && !matchesError) {
-          return false;
-        }
-      }
-      return true;
-    });
-  }, [jobs, selectedModule, selectedStatus, searchQuery]);
-
-  const formatTimestamp = (isoString?: string) => {
-    if (!isoString) return "-";
-    try {
-      const date = new Date(isoString);
-      return date.toLocaleString("en-US", {
-        month: "short",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      });
-    } catch {
-      return isoString;
-    }
-  };
-
-  const calculateDuration = (start?: string, end?: string) => {
-    if (!start || !end) return null;
-    try {
-      const ms = new Date(end).getTime() - new Date(start).getTime();
-      if (ms <= 0) return null;
-      const seconds = Math.floor(ms / 1000);
-      if (seconds < 60) return `${seconds}s`;
-      const mins = Math.floor(seconds / 60);
-      const remSecs = seconds % 60;
-      return `${mins}m ${remSecs}s`;
-    } catch {
-      return null;
-    }
-  };
-
-  return (
-    <div className="job-list-view" data-ambient-column>
-      <div className="view-header" data-ambient-header data-ambient-quiet>
-        <div>
-          <h1 className="view-title">Engineering Jobs Dashboard</h1>
-          <p className="view-subtitle">
-            Monitor real-time status of background CAD synthesis and BOM
-            extraction runs
-          </p>
-        </div>
-
-        <div className="view-header-actions">
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={onGoToModules}
-          >
-            + New Generation Job
-          </button>
-        </div>
-      </div>
-
-      {runningJob && (
-        <RunningJobPanel job={runningJob} agents={agents} onView={onSelectJob} />
-      )}
-
-      {/* Control Bar: Filters & Search */}
-      <div className="controls-bar" data-ambient-quiet>
-        <div className="filter-group">
-          <span className="control-label">Module:</span>
-          <div className="segmented-control">
-            {(["All", ...VISIBLE_MODULE_OPTIONS.map((m) => m.kind)] as const).map((mod) => (
-              <button
-                key={mod}
-                type="button"
-                className={`segment-btn ${selectedModule === mod ? "segment-btn-active" : ""}`}
-                onClick={() => setSelectedModule(mod)}
-              >
-                {mod === "All" ? "All Modules" : MODULE_SHORT_NAMES[mod]}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="filter-group">
-          <span className="control-label">Status:</span>
-          <div className="status-pills">
-            {(
-              ["All", "completed", "running", "queued", "failed"] as const
-            ).map((st) => {
-              const count =
-                st === "All"
-                  ? jobs.length
-                  : jobs.filter((j) => j.status === st).length;
-              return (
-                <button
-                  key={st}
-                  type="button"
-                  className={`status-filter-pill status-pill-${st} ${selectedStatus === st ? "status-filter-pill-active" : ""}`}
-                  onClick={() => setSelectedStatus(st)}
-                >
-                  <span className="status-pill-dot" />
-                  <span className="capitalize">{st}</span>
-                  <span className="status-pill-count">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="search-box">
-          <IconSearch size={16} className="search-icon" />
-          <input
-            type="text"
-            className="search-input"
-            placeholder="Search Shell ID, Job ID, or errors..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              className="clear-search-btn"
-              onClick={() => setSearchQuery("")}
-              aria-label="Clear search"
-            >
-              ×
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Jobs Table */}
-      <div className="table-card">
-        <table className="jobs-table" aria-label="Engineering Jobs Table">
-          <thead>
-            <tr>
-              <th aria-label="Expand" />
-              <th>Job ID</th>
-              <th>Module</th>
-              <th>Shell ID</th>
-              <th>Status</th>
-              <th>Created</th>
-              <th>Duration</th>
-              <th>Output / Notes</th>
-              <th className="text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredJobs.length === 0 ? (
-              <tr>
-                <td colSpan={9} className="empty-state-cell">
-                  <div className="empty-state">
-                    <p className="empty-state-title">No matching jobs found</p>
-                    <p className="empty-state-text">
-                      Try adjusting your search query or status filter, or submit
-                      a new job.
-                    </p>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      onClick={() => {
-                        setSelectedModule("All");
-                        setSelectedStatus("All");
-                        setSearchQuery("");
-                      }}
-                    >
-                      Reset Filters
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ) : (
-              filteredJobs.map((job) => {
-                const duration = calculateDuration(
-                  job.createdAt,
-                  job.completedAt
-                );
-                const isSelected = selectedJobId === job.id;
-                const isExpanded = expandedIds.has(job.id);
-
-                return (
-                  <Fragment key={job.id}>
-                  <tr
-                    className={`job-row ${isSelected ? "job-row-selected" : ""} job-row-status-${job.status}`}
-                    onClick={() => onSelectJob(job.id)}
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        onSelectJob(job.id);
-                      }
-                    }}
-                  >
-                    <td className="text-center">
-                      <button
-                        type="button"
-                        className={`job-row-expand-toggle ${isExpanded ? "job-row-expand-toggle-open" : ""}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleExpanded(job.id);
-                        }}
-                        aria-label={isExpanded ? "Collapse row" : "Expand row"}
-                        aria-expanded={isExpanded}
-                      >
-                        <IconArrowRight size={13} />
-                      </button>
-                    </td>
-                    <td className="job-id-cell">
-                      <span className="text-mono job-id-text">{job.id}</span>
-                    </td>
-                    <td>
-                      <ModuleBadge module={job.module} />
-                    </td>
-                    <td className="text-mono font-medium">
-                      {job.shellId}{" "}
-                      <span className="unit-dim">mm</span>
-                    </td>
-                    <td>
-                      <StatusBadge status={job.status} />
-                    </td>
-                    <td className="text-dim text-sm">
-                      {formatTimestamp(job.createdAt)}
-                    </td>
-                    <td className="text-mono text-sm text-dim">
-                      {duration ? (
-                        <span className="duration-tag">{duration}</span>
-                      ) : job.status === "running" ? (
-                        <span className="duration-tag duration-tag-active">
-                          In progress
-                        </span>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                    <td className="output-cell">
-                      {job.status === "failed" && job.errorMessage ? (
-                        <div
-                          className="error-message-chip"
-                          title={job.errorMessage}
-                        >
-                          <IconAlertTriangle size={13} />
-                          <span className="error-text-truncate">
-                            {job.errorMessage}
-                          </span>
-                        </div>
-                      ) : job.status === "completed" ? (
-                        <span className="text-success text-sm flex-center">
-                          ✓ BOM & Drawing Ready
-                        </span>
-                      ) : job.status === "running" ? (
-                        <span className="text-accent text-sm flex-center">
-                          ⚙ Processing geometry...
-                        </span>
-                      ) : (
-                        <span className="text-dim text-sm">
-                          ⏳ Waiting in execution queue
-                        </span>
-                      )}
-                    </td>
-                    <td className="text-right">
-                      <div className="job-row-actions">
-                        <button
-                          type="button"
-                          className="btn btn-outline-sm"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onSelectJob(job.id);
-                          }}
-                        >
-                          <span>View</span>
-                          <IconExternalLink size={13} />
-                        </button>
-                        <button
-                          type="button"
-                          className={`btn btn-outline-sm btn-danger-sm ${confirmDeleteId === job.id ? "btn-danger-confirm" : ""}`}
-                          disabled={deletingId === job.id}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleDeleteClick(job.id);
-                          }}
-                          onBlur={() => setConfirmDeleteId((id) => (id === job.id ? null : id))}
-                          title={confirmDeleteId === job.id ? "Click again to confirm delete" : "Delete job"}
-                        >
-                          <IconTrash size={13} />
-                          {confirmDeleteId === job.id && <span>Confirm?</span>}
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  <AnimatePresence>
-                  {isExpanded && (
-                    <motion.tr
-                      className="job-row-expanded-detail"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.12 }}
-                    >
-                      <td colSpan={9}>
-                        <div className="job-row-expanded-grid">
-                          <div className="job-row-expanded-field">
-                            <span className="job-row-expanded-label">Created</span>
-                            <span className="job-row-expanded-value text-mono">
-                              {formatTimestamp(job.createdAt)}
-                            </span>
-                          </div>
-                          <div className="job-row-expanded-field">
-                            <span className="job-row-expanded-label">Completed</span>
-                            <span className="job-row-expanded-value text-mono">
-                              {job.completedAt ? formatTimestamp(job.completedAt) : "—"}
-                            </span>
-                          </div>
-                          <div className="job-row-expanded-field">
-                            <span className="job-row-expanded-label">Drawing Status</span>
-                            <span className="job-row-expanded-value">
-                              {job.drawingStatus === "generated"
-                                ? "Generated"
-                                : job.drawingStatus === "generating"
-                                  ? "Generating..."
-                                  : job.drawingStatus === "failed"
-                                    ? "Failed"
-                                    : "Not generated yet"}
-                            </span>
-                          </div>
-                          {job.errorMessage && (
-                            <div className="job-row-expanded-field">
-                              <span className="job-row-expanded-label">Error</span>
-                              <span className="job-row-expanded-value text-mono">{job.errorMessage}</span>
-                            </div>
-                          )}
-                        </div>
-                        <div className="job-row-expanded-actions">
-                          <button
-                            type="button"
-                            className="btn btn-secondary btn-sm"
-                            onClick={() => onSelectJob(job.id)}
-                          >
-                            <span>Open Full Detail</span>
-                            <IconExternalLink size={13} />
-                          </button>
-                        </div>
-                      </td>
-                    </motion.tr>
-                  )}
-                  </AnimatePresence>
-                  </Fragment>
-                );
-              })
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="table-footer-meta">
-        <span>
-          Showing <strong>{filteredJobs.length}</strong> of{" "}
-          <strong>{jobs.length}</strong> total jobs
-        </span>
-        <span className="text-dim">
-          {IS_REAL_API
-            ? `Connected to ${new URL(getApiBaseUrl(), window.location.origin).origin}`
-            : "Mock API delay: 400ms"}{" "}
-          • Contract source: <code>src/types/engineering.ts</code>
-        </span>
-      </div>
-    </div>
-  );
+    const [key, dir] = state.sort.split('-');
+    const value = (j: JobSummary) => key === 'submitted' ? Date.parse(j.createdAt) || 0 : key === 'drawing' ? presentationJobView(j).drawing : key === 'shell' ? j.shellId : key === 'status' ? j.status : key === 'module' ? j.module : j.id;
+    return result.sort((a,b) => { const x = value(a), y = value(b); return (typeof x === 'number' && typeof y === 'number' ? x-y : String(x).localeCompare(String(y))) * (dir === 'desc' ? -1 : 1) || a.id.localeCompare(b.id); });
+  }, [jobs, f, state.sort, reversed]);
+  const evidence = { hasData: true, ...queryEvidence, offline: offline || queryEvidence?.offline };
+  const status = listState(evidence, jobs.length, filtered.length), source = provenance(evidence);
+  const paginated = filtered.length > 200;
+  const page = paginated ? Math.max(0, Math.min(Math.ceil(filtered.length / 100) - 1, Number(f._page) || 0)) : 0;
+  const visible = paginated ? filtered.slice(page * 100, (page + 1) * 100) : filtered;
+  const initialLoading = status.state === 'initialLoading', loadError = status.state === 'error';
+  const toggle = useCallback((id: string) => setExpanded(prev => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next; }), []);
+  useLayoutEffect(() => { if (scroll.current) { scroll.current.scrollTop = current.current.scrollTop; scroll.current.scrollLeft = Number(current.current.filters._scrollLeft) || 0; } const y = Number(current.current.filters._windowY); if (y > 0) window.scrollTo(0, y); }, [account, initialLoading, loadError, page]);
+  useEffect(() => { const saveWindow = () => { const next = { ...current.current, filters: { ...current.current.filters, _windowY: String(window.scrollY) } }; current.current = next; writeStored('session', storageKey(account, 'jobs-register'), next); }; window.addEventListener('scroll', saveWindow, { passive: true }); return () => window.removeEventListener('scroll', saveWindow); }, [account]);
+  useEffect(() => {
+    const key = (e: globalThis.KeyboardEvent) => {
+      const editing = e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]');
+      if (e.key === '/' && !editing && !confirm && !e.ctrlKey && !e.metaKey) { e.preventDefault(); search.current?.focus(); }
+      if (e.key === 'Escape' && !confirm) { setExpanded(new Set()); document.querySelectorAll<HTMLDetailsElement>('.app-jobs-toolbar details[open]').forEach(d => { d.open = false; d.querySelector('summary')?.focus(); }); }
+    }; document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key);
+  }, [confirm]);
+  const navigate = useCallback((e: KeyboardEvent<HTMLTableRowElement>) => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); const rows = [...(scroll.current?.querySelectorAll<HTMLTableRowElement>('[data-job-row]') || [])]; const i = rows.indexOf(e.currentTarget); rows[Math.max(0, Math.min(rows.length-1, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus(); }, []);
+  const deleteJob = async (id: string) => { if (deleting) return; setDeleting(true); setDeleteError(''); try { await onDeleteJob(id); setConfirm(null); } catch (e) { setDeleteError(e instanceof Error ? e.message : 'Unable to delete job. Try again.'); } finally { setDeleting(false); } };
+  const requestDelete = (id: string) => { if (confirm === id) { void deleteJob(id); return; } returnFocus.current = [...(scroll.current?.querySelectorAll<HTMLButtonElement>('button[title]') || [])].find(b => b.title === `Delete ${id}`) || document.activeElement as HTMLElement; setDeleteError(''); setConfirm(id); };
+  const terminal = status.state === 'initialLoading' || (status.state === 'error') || (status.state === 'offline' && (!evidence.hasData || jobs.length === 0));
+  const running = useMemo(() => jobs.filter(j => j.status === 'running').sort((a,b) => b.createdAt.localeCompare(a.createdAt)), [jobs]);
+  return <div className="app-jobs" data-ambient-quiet>
+    <header className="app-jobs-heading"><div><span className="app-jobs-caption">OPERATIONS / JOB REGISTER</span><h1>Every run, accounted for.</h1><p>Calculation and drawing records, independently reported.</p></div><button className="app-jobs-primary" onClick={onGoToModules}>New job ↗</button></header>
+    {['staleAfterFailedRefresh','offline'].includes(status.state) && <div role="status" className="app-jobs-notice">{status.state === 'offline' ? 'Offline · Showing available records.' : 'Refresh failed · Showing stale records.'} {source.error && errorMessages[source.error.kind]} {onRetry && <button onClick={onRetry}>Retry</button>}</div>}
+    {terminal ? status.state === 'initialLoading' ? <section aria-label="Loading jobs" className="app-jobs-loading">{Array.from({length:6}, (_,i) => <Skeleton key={i} label={i === 0 ? 'Loading jobs register' : 'Loading record'}/>)}</section> : <div role="alert"><EmptyState title={status.state === 'offline' ? 'Offline' : errorMessages[status.error?.kind || 'unknown']} description={status.state === 'offline' ? 'Connect to a network to load jobs.' : 'Your jobs could not be loaded. Try again when the service is available.'} action={onRetry && <button onClick={onRetry}>Retry</button>}/></div> : <>
+      <JobsStatistics jobs={jobs} provenance={source}/>
+      {running.length > 0 && <section className="app-jobs-active" aria-label="Active calculations"><div className="app-jobs-active-label"><span className="app-jobs-caption">ACTIVE CALCULATIONS</span><p>Elapsed since submission</p></div>{running.map(job => <RunningJobPanel key={job.id} job={job} agents={agents} onView={onSelectJob}/>)}</section>}
+      <JobFilters state={state} update={update} reset={reset} searchRef={search}/>
+      <section className="app-jobs-register"><CornerTicks/><div className="app-jobs-table-caption"><span role="status">{filtered.length} of {jobs.length} loaded jobs</span><span>Calculation and drawing reported separately</span></div>
+      {paginated && <nav className="app-jobs-pagination" aria-label="Register pages"><button disabled={page === 0} onClick={() => update({filters:{...f,_page:String(page-1)},scrollTop:0})}>Previous</button><span>Page {page+1} of {Math.ceil(filtered.length/100)}  /  100 rows per page</span><button disabled={(page+1)*100 >= filtered.length} onClick={() => update({filters:{...f,_page:String(page+1)},scrollTop:0})}>Next</button></nav>}
+      <div className="app-jobs-scroll" ref={scroll} onScroll={e => { const next = { ...current.current, scrollTop: e.currentTarget.scrollTop, filters: { ...current.current.filters, _scrollLeft: String(e.currentTarget.scrollLeft) } }; current.current = next; writeStored('session', storageKey(account, 'jobs-register'), next); }}>
+        <table aria-label="Engineering Jobs Table" data-density={state.density}><thead><tr>{[['id','Job identifier'],['module','Module / workflow'],['shell','Shell ID mm'],['status','Calculation'],['drawing','Drawing'],['submitted','Submitted']].map(([key,label]) => <th key={key} scope="col" aria-sort={state.sort.startsWith(`${key}-`) ? state.sort.endsWith('-desc') ? 'descending' : 'ascending' : 'none'}><button onClick={() => update({sort:`${key}-${state.sort === `${key}-asc` ? 'desc' : 'asc'}`})}>{label}{state.sort.startsWith(`${key}-`) ? state.sort.endsWith('-desc') ? ' ↓' : ' ↑' : ''}</button></th>)}<th scope="col">Actions</th></tr></thead><tbody>
+        {visible.map(job => <JobRow key={job.id} job={job} expanded={expanded.has(job.id)} selected={selectedJobId === job.id} onView={onSelectJob} onExpand={toggle} onDelete={requestDelete} onNavigate={navigate}/>)}
+        {filtered.length === 0 && <tr className="app-jobs-empty"><td colSpan={7}><EmptyState title={jobs.length ? 'No matching jobs' : 'Your first run starts here'} description={jobs.length ? 'Try another search, module, status or date range.' : 'Submit an engineering job to begin your register.'} action={<button onClick={jobs.length ? reset : onGoToModules}>{jobs.length ? 'Reset filters' : 'New job'}</button>}/></td></tr>}
+        </tbody></table></div><footer className="app-jobs-table-caption"><span>↑ ↓ Navigate rows · Enter expand · Esc close · / Search</span><span>MEGA / ENGINEERING REGISTER</span></footer></section>
+    </>}
+    <D.Root open={confirm !== null} onOpenChange={open => { if (!open && !deleting) setConfirm(null); }}><D.Portal container={document.querySelector('.app-jobs')}><D.Overlay className="app-jobs-dialog-overlay"/><D.Content className="app-jobs-dialog" onCloseAutoFocus={e => { e.preventDefault(); returnFocus.current?.focus(); }}><D.Title>Delete {confirm}?</D.Title><D.Description>This will permanently delete the job shown below.</D.Description><p className="app-jobs-full-id">{confirm}</p>{deleteError && <p role="alert">{deleteError}</p>}<div><D.Close asChild><button disabled={deleting}>Keep job</button></D.Close><button className="app-jobs-danger" disabled={deleting} onClick={() => confirm && void deleteJob(confirm)}>{deleting ? 'Deleting…' : 'Delete job'}</button></div></D.Content></D.Portal></D.Root>
+  </div>;
 }
