@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { JobSummary, NozzleItem, ProjectInfo, TankModuleKind } from "../../types/engineering";
 import { submitJob } from "../../api";
 import { ApiFieldError } from "../../api/errors";
@@ -7,9 +7,6 @@ import { TANK_FIELDS, buildTankInputs, defaultTankProjectInfo, defaultTankValues
 import { getDefaultTankNozzles } from "../../constants/tankNozzles";
 import { JobDetailView } from "../jobs/JobDetailView";
 import { TankNozzleEditor } from "../jobs/TankNozzleEditor";
-import { TankHologram } from "../cad/TankHologram";
-import { tankWireFromValues } from "../cad/tankHologramGeometry";
-import { useTankActivity } from "./useTankActivity";
 
 import { IconArrowLeft, IconLoader } from "../common/Icon";
 
@@ -42,7 +39,7 @@ const PROJECT_FIELDS: Array<[keyof ProjectInfo, string]> = [
  * sizes from Shell I.D. and height, Site Tank from required volume and H/D -
  * and the nozzle schedule has the desktop form's columns and default rows.
  */
-export function TankWorkspace({ module, jobs = [], onBackToModules, onGoToAllJobs, onJobSubmitted, onRefreshList, onDeleteJob }: TankWorkspaceProps) {
+export function TankWorkspace({ module, onBackToModules, onGoToAllJobs, onJobSubmitted, onRefreshList, onDeleteJob }: TankWorkspaceProps) {
   const [job, setJob] = useState<JobSummary | null>(null);
   const [values, setValues] = useState<Record<string, string>>(() => defaultTankValues(module));
   const [projectInfo, setProjectInfo] = useState<ProjectInfo>(() => defaultTankProjectInfo(module));
@@ -55,9 +52,6 @@ export function TankWorkspace({ module, jobs = [], onBackToModules, onGoToAllJob
   const ModuleIcon = moduleInfo.icon;
   const fields = TANK_FIELDS[module];
   const derived = tankDerived(module, values);
-  const wire = useMemo(() => tankWireFromValues(module, values), [module, values]);
-  const activity = useTankActivity(module, jobs);
-  const hologram = <TankHologram wire={wire} running={activity.running} event={activity.event} className={`tank-hologram-${module}`} />;
 
   const setValue = (key: string, value: string) => {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -99,7 +93,6 @@ export function TankWorkspace({ module, jobs = [], onBackToModules, onGoToAllJob
   if (job) {
     return (
       <div className="module-workspace tank-workspace">
-        {hologram}
         <div className="module-workspace-subnav">
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => setJob(null)}>
             <IconArrowLeft size={16} />
@@ -124,7 +117,6 @@ export function TankWorkspace({ module, jobs = [], onBackToModules, onGoToAllJob
 
   return (
     <div className="module-workspace tank-workspace" data-ambient-column>
-      {hologram}
       <div className="module-workspace-subnav" data-ambient-quiet>
         <button type="button" className="btn btn-secondary btn-sm" onClick={onBackToModules}>
           <IconArrowLeft size={16} />
