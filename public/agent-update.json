@@ -1,10 +1,10 @@
 {
-  "version": "1.3.0",
-  "url": "https://github.com/NullOrigin06/mega-agent-console/releases/download/agent-v1.3.0/MegaLocalAgent.zip",
-  "sha256": "621D0D73C3807A780620142BB78F2BAC334C523EE055CC60B4A67218187686AF",
-  "notes": "New Precision Station look for the Local Agent: light, dark and system themes, a clearer connection display, an activity ledger with search and filters, and a copyable diagnostics summary. The window now shows Generating as soon as a drawing starts. No change to drawing generation.",
-  "size": 50772074,
-  "signature": "QodB2Apy25qTMCco8qWkui7MNdCerxhMIf4W0gExa5bYN5U9Cn9QDvRA/IW0YMCb/m7yilQNSZFtC6Aaoy8hXw==",
-  "signedAt": "2026-12-10T14:15:54Z",
+  "version": "1.3.1",
+  "url": "https://github.com/NullOrigin06/mega-agent-console/releases/download/agent-v1.3.1/MegaLocalAgent.zip",
+  "sha256": "8C057B3901003A72AACC169B43A0888094B0F5600DF787D320572D254F8AFB5B",
+  "notes": "The activity ledger now follows the newest entry, so drawing jobs and updates appear as they happen. Scrolling up to read older lines is not interrupted. No change to drawing generation.",
+  "size": 50772396,
+  "signature": "qntakXnVCWIz49+Sv88EERiDBUjmG3OVg/LvJVoBrpLNlBeNn57UAiUG0YdCQrbXj9CawPST9ots0QtTDdDm+A==",
+  "signedAt": "2026-12-11T02:25:36Z",
   "keyId": "9634299695640E27"
 }
